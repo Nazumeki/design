@@ -1,0 +1,6423 @@
+{
+  "$description": "Satin Prism — Dual Light (Macaron) & Dark (Morandi) 12-Style OKLCH Design Tokens. Auto-synced from palette/themes.css.",
+  "$extensions": {
+    "nazumeki.prism": {
+      "name": "Satin Prism",
+      "source": "palette/themes.css",
+      "defaultBase": "alabaster",
+      "bases": [
+        "alabaster",
+        "opal",
+        "wisteria"
+      ],
+      "styles": [
+        {
+          "index": 1,
+          "name": "Alabaster",
+          "slug": "alabaster",
+          "lightAnchor": "50",
+          "darkAnchor": "50"
+        },
+        {
+          "index": 2,
+          "name": "Opal",
+          "slug": "opal",
+          "lightAnchor": "50",
+          "darkAnchor": "50"
+        },
+        {
+          "index": 3,
+          "name": "Wisteria",
+          "slug": "wisteria",
+          "lightAnchor": "200",
+          "darkAnchor": "200"
+        },
+        {
+          "index": 4,
+          "name": "Iris",
+          "slug": "iris",
+          "lightAnchor": "300",
+          "darkAnchor": "600"
+        },
+        {
+          "index": 5,
+          "name": "Cornflower",
+          "slug": "cornflower",
+          "lightAnchor": "300",
+          "darkAnchor": "600"
+        },
+        {
+          "index": 6,
+          "name": "Aurora",
+          "slug": "aurora",
+          "lightAnchor": "300",
+          "darkAnchor": "600"
+        },
+        {
+          "index": 7,
+          "name": "Mint",
+          "slug": "mint",
+          "lightAnchor": "300",
+          "darkAnchor": "600"
+        },
+        {
+          "index": 8,
+          "name": "Matcha",
+          "slug": "matcha",
+          "lightAnchor": "300",
+          "darkAnchor": "600"
+        },
+        {
+          "index": 9,
+          "name": "Sunbeam",
+          "slug": "sunbeam",
+          "lightAnchor": "300",
+          "darkAnchor": "600"
+        },
+        {
+          "index": 10,
+          "name": "Caramel",
+          "slug": "caramel",
+          "lightAnchor": "300",
+          "darkAnchor": "600"
+        },
+        {
+          "index": 11,
+          "name": "Vermilion",
+          "slug": "vermilion",
+          "lightAnchor": "300",
+          "darkAnchor": "600"
+        },
+        {
+          "index": 12,
+          "name": "Bubblegum",
+          "slug": "bubblegum",
+          "lightAnchor": "300",
+          "darkAnchor": "600"
+        }
+      ]
+    }
+  },
+  "color": {
+    "light": {
+      "$type": "color",
+      "alabaster": {
+        "50": {
+          "$value": "#F8F7F2",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(97.6% 0.007 97)",
+              "rgb": [
+                248,
+                247,
+                242
+              ],
+              "cssVar": "--alabaster-light-50",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 1.07,
+                "vsObsidian": 17.17,
+                "vsCanvas": 1
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#EDEBE3",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(93.9% 0.011 95)",
+              "rgb": [
+                237,
+                235,
+                227
+              ],
+              "cssVar": "--alabaster-light-100",
+              "contrast": {
+                "vsWhite": 1.19,
+                "vsObsidian": 15.43,
+                "vsCanvas": 1.11
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#DEDBD1",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(89.1% 0.014 93)",
+              "rgb": [
+                222,
+                219,
+                209
+              ],
+              "cssVar": "--alabaster-light-200",
+              "contrast": {
+                "vsWhite": 1.39,
+                "vsObsidian": 13.3,
+                "vsCanvas": 1.29
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#C7C4B8",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(81.9% 0.017 95)",
+              "rgb": [
+                199,
+                196,
+                184
+              ],
+              "cssVar": "--alabaster-light-300",
+              "contrast": {
+                "vsWhite": 1.75,
+                "vsObsidian": 10.54,
+                "vsCanvas": 1.63
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#ABA79A",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(72.8% 0.019 93)",
+              "rgb": [
+                171,
+                167,
+                154
+              ],
+              "cssVar": "--alabaster-light-400",
+              "contrast": {
+                "vsWhite": 2.41,
+                "vsObsidian": 7.65,
+                "vsCanvas": 2.24
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#8C887B",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(62.6% 0.020 93)",
+              "rgb": [
+                140,
+                136,
+                123
+              ],
+              "cssVar": "--alabaster-light-500",
+              "contrast": {
+                "vsWhite": 3.55,
+                "vsObsidian": 5.2,
+                "vsCanvas": 3.31
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#6C685C",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(51.7% 0.019 92)",
+              "rgb": [
+                108,
+                104,
+                92
+              ],
+              "cssVar": "--alabaster-light-600",
+              "contrast": {
+                "vsWhite": 5.57,
+                "vsObsidian": 3.31,
+                "vsCanvas": 5.19
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#504C41",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(41.7% 0.018 90)",
+              "rgb": [
+                80,
+                76,
+                65
+              ],
+              "cssVar": "--alabaster-light-700",
+              "contrast": {
+                "vsWhite": 8.57,
+                "vsObsidian": 2.15,
+                "vsCanvas": 7.99
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#35322A",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(31.8% 0.014 90)",
+              "rgb": [
+                53,
+                50,
+                42
+              ],
+              "cssVar": "--alabaster-light-800",
+              "contrast": {
+                "vsWhite": 12.8,
+                "vsObsidian": 1.44,
+                "vsCanvas": 11.93
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#201E19",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(23.5% 0.010 89)",
+              "rgb": [
+                32,
+                30,
+                25
+              ],
+              "cssVar": "--alabaster-light-900",
+              "contrast": {
+                "vsWhite": 16.65,
+                "vsObsidian": 1.11,
+                "vsCanvas": 15.52
+              }
+            }
+          }
+        }
+      },
+      "opal": {
+        "50": {
+          "$value": "#F7F3FF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(97.1% 0.016 301)",
+              "rgb": [
+                247,
+                243,
+                255
+              ],
+              "cssVar": "--opal-light-50",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 1.09,
+                "vsObsidian": 16.86,
+                "vsCanvas": 1.02
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#ECE9F6",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(94.0% 0.018 297)",
+              "rgb": [
+                236,
+                233,
+                246
+              ],
+              "cssVar": "--opal-light-100",
+              "contrast": {
+                "vsWhite": 1.2,
+                "vsObsidian": 15.4,
+                "vsCanvas": 1.12
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#DBD7E7",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(88.7% 0.022 297)",
+              "rgb": [
+                219,
+                215,
+                231
+              ],
+              "cssVar": "--opal-light-200",
+              "contrast": {
+                "vsWhite": 1.41,
+                "vsObsidian": 13.06,
+                "vsCanvas": 1.32
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#C4C0D0",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(81.6% 0.023 297)",
+              "rgb": [
+                196,
+                192,
+                208
+              ],
+              "cssVar": "--opal-light-300",
+              "contrast": {
+                "vsWhite": 1.78,
+                "vsObsidian": 10.35,
+                "vsCanvas": 1.66
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#A6A3B4",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(72.3% 0.025 294)",
+              "rgb": [
+                166,
+                163,
+                180
+              ],
+              "cssVar": "--opal-light-400",
+              "contrast": {
+                "vsWhite": 2.46,
+                "vsObsidian": 7.47,
+                "vsCanvas": 2.3
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#878494",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(62.1% 0.024 294)",
+              "rgb": [
+                135,
+                132,
+                148
+              ],
+              "cssVar": "--opal-light-500",
+              "contrast": {
+                "vsWhite": 3.65,
+                "vsObsidian": 5.05,
+                "vsCanvas": 3.4
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#676574",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(51.4% 0.024 292)",
+              "rgb": [
+                103,
+                101,
+                116
+              ],
+              "cssVar": "--opal-light-600",
+              "contrast": {
+                "vsWhite": 5.69,
+                "vsObsidian": 3.24,
+                "vsCanvas": 5.31
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#4B4956",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(41.2% 0.022 292)",
+              "rgb": [
+                75,
+                73,
+                86
+              ],
+              "cssVar": "--opal-light-700",
+              "contrast": {
+                "vsWhite": 8.8,
+                "vsObsidian": 2.09,
+                "vsCanvas": 8.2
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#302F3A",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(31.1% 0.020 289)",
+              "rgb": [
+                48,
+                47,
+                58
+              ],
+              "cssVar": "--opal-light-800",
+              "contrast": {
+                "vsWhite": 13.18,
+                "vsObsidian": 1.4,
+                "vsCanvas": 12.29
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#1A1922",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(21.9% 0.018 290)",
+              "rgb": [
+                26,
+                25,
+                34
+              ],
+              "cssVar": "--opal-light-900",
+              "contrast": {
+                "vsWhite": 17.41,
+                "vsObsidian": 1.06,
+                "vsCanvas": 16.23
+              }
+            }
+          }
+        }
+      },
+      "wisteria": {
+        "50": {
+          "$value": "#F6F4FF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(97.2% 0.015 294)",
+              "rgb": [
+                246,
+                244,
+                255
+              ],
+              "cssVar": "--wisteria-light-50",
+              "contrast": {
+                "vsWhite": 1.09,
+                "vsObsidian": 16.93,
+                "vsCanvas": 1.01
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#ECE7FF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(93.9% 0.033 295)",
+              "rgb": [
+                236,
+                231,
+                255
+              ],
+              "cssVar": "--wisteria-light-100",
+              "contrast": {
+                "vsWhite": 1.2,
+                "vsObsidian": 15.3,
+                "vsCanvas": 1.12
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#DDD5FF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(89.3% 0.058 294)",
+              "rgb": [
+                221,
+                213,
+                255
+              ],
+              "cssVar": "--wisteria-light-200",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 1.4,
+                "vsObsidian": 13.19,
+                "vsCanvas": 1.3
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#C6BCED",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(82.0% 0.069 294)",
+              "rgb": [
+                198,
+                188,
+                237
+              ],
+              "cssVar": "--wisteria-light-300",
+              "contrast": {
+                "vsWhite": 1.78,
+                "vsObsidian": 10.37,
+                "vsCanvas": 1.66
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#A99FD2",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(72.9% 0.074 293)",
+              "rgb": [
+                169,
+                159,
+                210
+              ],
+              "cssVar": "--wisteria-light-400",
+              "contrast": {
+                "vsWhite": 2.45,
+                "vsObsidian": 7.52,
+                "vsCanvas": 2.28
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#8980B2",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(62.7% 0.075 292)",
+              "rgb": [
+                137,
+                128,
+                178
+              ],
+              "cssVar": "--wisteria-light-500",
+              "contrast": {
+                "vsWhite": 3.62,
+                "vsObsidian": 5.08,
+                "vsCanvas": 3.38
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#69618F",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(51.9% 0.072 292)",
+              "rgb": [
+                105,
+                97,
+                143
+              ],
+              "cssVar": "--wisteria-light-600",
+              "contrast": {
+                "vsWhite": 5.66,
+                "vsObsidian": 3.25,
+                "vsCanvas": 5.28
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#4C456E",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(41.6% 0.068 291)",
+              "rgb": [
+                76,
+                69,
+                110
+              ],
+              "cssVar": "--wisteria-light-700",
+              "contrast": {
+                "vsWhite": 8.81,
+                "vsObsidian": 2.09,
+                "vsCanvas": 8.21
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#322C4E",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(31.6% 0.060 291)",
+              "rgb": [
+                50,
+                44,
+                78
+              ],
+              "cssVar": "--wisteria-light-800",
+              "contrast": {
+                "vsWhite": 13.08,
+                "vsObsidian": 1.41,
+                "vsCanvas": 12.19
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#1B1631",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(22.2% 0.052 290)",
+              "rgb": [
+                27,
+                22,
+                49
+              ],
+              "cssVar": "--wisteria-light-900",
+              "contrast": {
+                "vsWhite": 17.42,
+                "vsObsidian": 1.06,
+                "vsCanvas": 16.24
+              }
+            }
+          }
+        }
+      },
+      "iris": {
+        "50": {
+          "$value": "#F5F5FF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(97.3% 0.013 286)",
+              "rgb": [
+                245,
+                245,
+                255
+              ],
+              "cssVar": "--iris-light-50",
+              "contrast": {
+                "vsWhite": 1.08,
+                "vsObsidian": 17.01,
+                "vsCanvas": 1.01
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#E6E6FF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(93.2% 0.034 286)",
+              "rgb": [
+                230,
+                230,
+                255
+              ],
+              "cssVar": "--iris-light-100",
+              "contrast": {
+                "vsWhite": 1.23,
+                "vsObsidian": 15.03,
+                "vsCanvas": 1.14
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#D0CDFF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(86.7% 0.069 288)",
+              "rgb": [
+                208,
+                205,
+                255
+              ],
+              "cssVar": "--iris-light-200",
+              "contrast": {
+                "vsWhite": 1.52,
+                "vsObsidian": 12.16,
+                "vsCanvas": 1.41
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#B4ACFF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(78.2% 0.117 288)",
+              "rgb": [
+                180,
+                172,
+                255
+              ],
+              "cssVar": "--iris-light-300",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 2.04,
+                "vsObsidian": 9.02,
+                "vsCanvas": 1.9
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#9B87FF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(69.5% 0.171 289)",
+              "rgb": [
+                155,
+                135,
+                255
+              ],
+              "cssVar": "--iris-light-400",
+              "contrast": {
+                "vsWhite": 2.88,
+                "vsObsidian": 6.41,
+                "vsCanvas": 2.68
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#8168E2",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(60.1% 0.178 289)",
+              "rgb": [
+                129,
+                104,
+                226
+              ],
+              "cssVar": "--iris-light-500",
+              "contrast": {
+                "vsWhite": 4.19,
+                "vsObsidian": 4.4,
+                "vsCanvas": 3.91
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#684EBD",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(51.0% 0.167 290)",
+              "rgb": [
+                104,
+                78,
+                189
+              ],
+              "cssVar": "--iris-light-600",
+              "contrast": {
+                "vsWhite": 6.15,
+                "vsObsidian": 2.99,
+                "vsCanvas": 5.74
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#503797",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(42.1% 0.150 290)",
+              "rgb": [
+                80,
+                55,
+                151
+              ],
+              "cssVar": "--iris-light-700",
+              "contrast": {
+                "vsWhite": 9,
+                "vsObsidian": 2.05,
+                "vsCanvas": 8.39
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#38226E",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(32.8% 0.125 291)",
+              "rgb": [
+                56,
+                34,
+                110
+              ],
+              "cssVar": "--iris-light-800",
+              "contrast": {
+                "vsWhite": 12.95,
+                "vsObsidian": 1.42,
+                "vsCanvas": 12.07
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#211145",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(23.6% 0.092 292)",
+              "rgb": [
+                33,
+                17,
+                69
+              ],
+              "cssVar": "--iris-light-900",
+              "contrast": {
+                "vsWhite": 17.06,
+                "vsObsidian": 1.08,
+                "vsCanvas": 15.91
+              }
+            }
+          }
+        }
+      },
+      "cornflower": {
+        "50": {
+          "$value": "#F1F7FF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(97.4% 0.012 256)",
+              "rgb": [
+                241,
+                247,
+                255
+              ],
+              "cssVar": "--cornflower-light-50",
+              "contrast": {
+                "vsWhite": 1.08,
+                "vsObsidian": 17.1,
+                "vsCanvas": 1
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#D9EAFF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(93.1% 0.034 254)",
+              "rgb": [
+                217,
+                234,
+                255
+              ],
+              "cssVar": "--cornflower-light-100",
+              "contrast": {
+                "vsWhite": 1.22,
+                "vsObsidian": 15.06,
+                "vsCanvas": 1.14
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#B7D7FF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(86.9% 0.065 254)",
+              "rgb": [
+                183,
+                215,
+                255
+              ],
+              "cssVar": "--cornflower-light-200",
+              "contrast": {
+                "vsWhite": 1.48,
+                "vsObsidian": 12.44,
+                "vsCanvas": 1.38
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#8BBEFF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(79.1% 0.108 255)",
+              "rgb": [
+                139,
+                190,
+                255
+              ],
+              "cssVar": "--cornflower-light-300",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 1.93,
+                "vsObsidian": 9.57,
+                "vsCanvas": 1.79
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#5D9FFA",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(70.0% 0.150 257)",
+              "rgb": [
+                93,
+                159,
+                250
+              ],
+              "cssVar": "--cornflower-light-400",
+              "contrast": {
+                "vsWhite": 2.69,
+                "vsObsidian": 6.85,
+                "vsCanvas": 2.51
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#3F81DD",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(60.6% 0.155 257)",
+              "rgb": [
+                63,
+                129,
+                221
+              ],
+              "cssVar": "--cornflower-light-500",
+              "contrast": {
+                "vsWhite": 3.89,
+                "vsObsidian": 4.73,
+                "vsCanvas": 3.63
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#2C64B9",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(51.2% 0.147 259)",
+              "rgb": [
+                44,
+                100,
+                185
+              ],
+              "cssVar": "--cornflower-light-600",
+              "contrast": {
+                "vsWhite": 5.78,
+                "vsObsidian": 3.18,
+                "vsCanvas": 5.39
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#1C4A93",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(42.1% 0.131 259)",
+              "rgb": [
+                28,
+                74,
+                147
+              ],
+              "cssVar": "--cornflower-light-700",
+              "contrast": {
+                "vsWhite": 8.57,
+                "vsObsidian": 2.15,
+                "vsCanvas": 7.99
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#10316C",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(32.8% 0.110 261)",
+              "rgb": [
+                16,
+                49,
+                108
+              ],
+              "cssVar": "--cornflower-light-800",
+              "contrast": {
+                "vsWhite": 12.52,
+                "vsObsidian": 1.47,
+                "vsCanvas": 11.67
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#071C44",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(23.8% 0.080 262)",
+              "rgb": [
+                7,
+                28,
+                68
+              ],
+              "cssVar": "--cornflower-light-900",
+              "contrast": {
+                "vsWhite": 16.69,
+                "vsObsidian": 1.1,
+                "vsCanvas": 15.56
+              }
+            }
+          }
+        }
+      },
+      "aurora": {
+        "50": {
+          "$value": "#EBFBFF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(97.7% 0.018 214)",
+              "rgb": [
+                235,
+                251,
+                255
+              ],
+              "cssVar": "--aurora-light-50",
+              "contrast": {
+                "vsWhite": 1.06,
+                "vsObsidian": 17.35,
+                "vsCanvas": 1.01
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#CCF4FE",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(94.2% 0.043 215)",
+              "rgb": [
+                204,
+                244,
+                254
+              ],
+              "cssVar": "--aurora-light-100",
+              "contrast": {
+                "vsWhite": 1.17,
+                "vsObsidian": 15.74,
+                "vsCanvas": 1.09
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#A1E9FD",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(89.3% 0.076 217)",
+              "rgb": [
+                161,
+                233,
+                253
+              ],
+              "cssVar": "--aurora-light-200",
+              "contrast": {
+                "vsWhite": 1.35,
+                "vsObsidian": 13.68,
+                "vsCanvas": 1.26
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#67DAFA",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(83.4% 0.113 219)",
+              "rgb": [
+                103,
+                218,
+                250
+              ],
+              "cssVar": "--aurora-light-300",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 1.62,
+                "vsObsidian": 11.39,
+                "vsCanvas": 1.51
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#2ABFE5",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(74.7% 0.128 220)",
+              "rgb": [
+                42,
+                191,
+                229
+              ],
+              "cssVar": "--aurora-light-400",
+              "contrast": {
+                "vsWhite": 2.17,
+                "vsObsidian": 8.49,
+                "vsCanvas": 2.02
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#009FC3",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(65.1% 0.120 222)",
+              "rgb": [
+                0,
+                159,
+                195
+              ],
+              "cssVar": "--aurora-light-500",
+              "contrast": {
+                "vsWhite": 3.11,
+                "vsObsidian": 5.92,
+                "vsCanvas": 2.9
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#007F9E",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(55.3% 0.103 223)",
+              "rgb": [
+                0,
+                127,
+                158
+              ],
+              "cssVar": "--aurora-light-600",
+              "contrast": {
+                "vsWhite": 4.64,
+                "vsObsidian": 3.97,
+                "vsCanvas": 4.32
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#00607A",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(45.5% 0.086 225)",
+              "rgb": [
+                0,
+                96,
+                122
+              ],
+              "cssVar": "--aurora-light-700",
+              "contrast": {
+                "vsWhite": 7.11,
+                "vsObsidian": 2.59,
+                "vsCanvas": 6.63
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#004357",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(35.6% 0.068 226)",
+              "rgb": [
+                0,
+                67,
+                87
+              ],
+              "cssVar": "--aurora-light-800",
+              "contrast": {
+                "vsWhite": 10.82,
+                "vsObsidian": 1.7,
+                "vsCanvas": 10.09
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#002836",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(25.8% 0.050 227)",
+              "rgb": [
+                0,
+                40,
+                54
+              ],
+              "cssVar": "--aurora-light-900",
+              "contrast": {
+                "vsWhite": 15.48,
+                "vsObsidian": 1.19,
+                "vsCanvas": 14.43
+              }
+            }
+          }
+        }
+      },
+      "mint": {
+        "50": {
+          "$value": "#ECFCF5",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(97.7% 0.019 168)",
+              "rgb": [
+                236,
+                252,
+                245
+              ],
+              "cssVar": "--mint-light-50",
+              "contrast": {
+                "vsWhite": 1.06,
+                "vsObsidian": 17.38,
+                "vsCanvas": 1.01
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#D3F6E7",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(94.4% 0.041 168)",
+              "rgb": [
+                211,
+                246,
+                231
+              ],
+              "cssVar": "--mint-light-100",
+              "contrast": {
+                "vsWhite": 1.16,
+                "vsObsidian": 15.88,
+                "vsCanvas": 1.08
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#ADEED5",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(89.9% 0.074 169)",
+              "rgb": [
+                173,
+                238,
+                213
+              ],
+              "cssVar": "--mint-light-200",
+              "contrast": {
+                "vsWhite": 1.32,
+                "vsObsidian": 14.01,
+                "vsCanvas": 1.23
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#7CE3C1",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(84.4% 0.109 170)",
+              "rgb": [
+                124,
+                227,
+                193
+              ],
+              "cssVar": "--mint-light-300",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 1.54,
+                "vsObsidian": 11.94,
+                "vsCanvas": 1.44
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#49CAA6",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(75.9% 0.125 171)",
+              "rgb": [
+                73,
+                202,
+                166
+              ],
+              "cssVar": "--mint-light-400",
+              "contrast": {
+                "vsWhite": 2.04,
+                "vsObsidian": 9.02,
+                "vsCanvas": 1.9
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#15AB8B",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(66.2% 0.124 173)",
+              "rgb": [
+                21,
+                171,
+                139
+              ],
+              "cssVar": "--mint-light-500",
+              "contrast": {
+                "vsWhite": 2.9,
+                "vsObsidian": 6.34,
+                "vsCanvas": 2.71
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#008870",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(55.9% 0.106 174)",
+              "rgb": [
+                0,
+                136,
+                112
+              ],
+              "cssVar": "--mint-light-600",
+              "contrast": {
+                "vsWhite": 4.42,
+                "vsObsidian": 4.17,
+                "vsCanvas": 4.12
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#006756",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(45.9% 0.086 176)",
+              "rgb": [
+                0,
+                103,
+                86
+              ],
+              "cssVar": "--mint-light-700",
+              "contrast": {
+                "vsWhite": 6.83,
+                "vsObsidian": 2.7,
+                "vsCanvas": 6.37
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#00483C",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(35.9% 0.067 177)",
+              "rgb": [
+                0,
+                72,
+                60
+              ],
+              "cssVar": "--mint-light-800",
+              "contrast": {
+                "vsWhite": 10.54,
+                "vsObsidian": 1.75,
+                "vsCanvas": 9.83
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#002B24",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(25.9% 0.047 179)",
+              "rgb": [
+                0,
+                43,
+                36
+              ],
+              "cssVar": "--mint-light-900",
+              "contrast": {
+                "vsWhite": 15.32,
+                "vsObsidian": 1.2,
+                "vsCanvas": 14.28
+              }
+            }
+          }
+        }
+      },
+      "matcha": {
+        "50": {
+          "$value": "#F5FDF1",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(98.5% 0.018 135)",
+              "rgb": [
+                245,
+                253,
+                241
+              ],
+              "cssVar": "--matcha-light-50",
+              "contrast": {
+                "vsWhite": 1.04,
+                "vsObsidian": 17.72,
+                "vsCanvas": 1.03
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#E5F6DD",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(95.4% 0.038 135)",
+              "rgb": [
+                229,
+                246,
+                221
+              ],
+              "cssVar": "--matcha-light-100",
+              "contrast": {
+                "vsWhite": 1.13,
+                "vsObsidian": 16.28,
+                "vsCanvas": 1.05
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#CFEDC1",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(91.3% 0.067 136)",
+              "rgb": [
+                207,
+                237,
+                193
+              ],
+              "cssVar": "--matcha-light-200",
+              "contrast": {
+                "vsWhite": 1.27,
+                "vsObsidian": 14.51,
+                "vsCanvas": 1.18
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#B5E0A3",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(86.1% 0.094 137)",
+              "rgb": [
+                181,
+                224,
+                163
+              ],
+              "cssVar": "--matcha-light-300",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 1.48,
+                "vsObsidian": 12.42,
+                "vsCanvas": 1.38
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#97C786",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(77.9% 0.103 138)",
+              "rgb": [
+                151,
+                199,
+                134
+              ],
+              "cssVar": "--matcha-light-400",
+              "contrast": {
+                "vsWhite": 1.94,
+                "vsObsidian": 9.5,
+                "vsCanvas": 1.81
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#77AA6A",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(68.6% 0.106 139)",
+              "rgb": [
+                119,
+                170,
+                106
+              ],
+              "cssVar": "--matcha-light-500",
+              "contrast": {
+                "vsWhite": 2.71,
+                "vsObsidian": 6.79,
+                "vsCanvas": 2.53
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#5A8950",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(58.1% 0.098 140)",
+              "rgb": [
+                90,
+                137,
+                80
+              ],
+              "cssVar": "--matcha-light-600",
+              "contrast": {
+                "vsWhite": 4.09,
+                "vsObsidian": 4.5,
+                "vsCanvas": 3.82
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#3E6938",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(47.6% 0.090 141)",
+              "rgb": [
+                62,
+                105,
+                56
+              ],
+              "cssVar": "--matcha-light-700",
+              "contrast": {
+                "vsWhite": 6.4,
+                "vsObsidian": 2.88,
+                "vsCanvas": 5.96
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#274A25",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(37.2% 0.074 143)",
+              "rgb": [
+                39,
+                74,
+                37
+              ],
+              "cssVar": "--matcha-light-800",
+              "contrast": {
+                "vsWhite": 10.04,
+                "vsObsidian": 1.84,
+                "vsCanvas": 9.36
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#132D14",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(26.9% 0.055 145)",
+              "rgb": [
+                19,
+                45,
+                20
+              ],
+              "cssVar": "--matcha-light-900",
+              "contrast": {
+                "vsWhite": 14.86,
+                "vsObsidian": 1.24,
+                "vsCanvas": 13.85
+              }
+            }
+          }
+        }
+      },
+      "sunbeam": {
+        "50": {
+          "$value": "#FFFCEE",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(99.0% 0.019 97)",
+              "rgb": [
+                255,
+                252,
+                238
+              ],
+              "cssVar": "--sunbeam-light-50",
+              "contrast": {
+                "vsWhite": 1.03,
+                "vsObsidian": 17.91,
+                "vsCanvas": 1.04
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#FDF7D5",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(97.2% 0.045 99)",
+              "rgb": [
+                253,
+                247,
+                213
+              ],
+              "cssVar": "--sunbeam-light-100",
+              "contrast": {
+                "vsWhite": 1.08,
+                "vsObsidian": 17.06,
+                "vsCanvas": 1.01
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#FEF1B1",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(95.3% 0.082 98)",
+              "rgb": [
+                254,
+                241,
+                177
+              ],
+              "cssVar": "--sunbeam-light-200",
+              "contrast": {
+                "vsWhite": 1.14,
+                "vsObsidian": 16.17,
+                "vsCanvas": 1.06
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#FFE989",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(93.2% 0.119 97)",
+              "rgb": [
+                255,
+                233,
+                137
+              ],
+              "cssVar": "--sunbeam-light-300",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 1.22,
+                "vsObsidian": 15.15,
+                "vsCanvas": 1.13
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#F5DA6C",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(88.9% 0.133 96)",
+              "rgb": [
+                245,
+                218,
+                108
+              ],
+              "cssVar": "--sunbeam-light-400",
+              "contrast": {
+                "vsWhite": 1.39,
+                "vsObsidian": 13.27,
+                "vsCanvas": 1.29
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#E1C24D",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(81.9% 0.138 94)",
+              "rgb": [
+                225,
+                194,
+                77
+              ],
+              "cssVar": "--sunbeam-light-500",
+              "contrast": {
+                "vsWhite": 1.75,
+                "vsObsidian": 10.55,
+                "vsCanvas": 1.63
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#C5A533",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(73.1% 0.132 93)",
+              "rgb": [
+                197,
+                165,
+                51
+              ],
+              "cssVar": "--sunbeam-light-600",
+              "contrast": {
+                "vsWhite": 2.39,
+                "vsObsidian": 7.72,
+                "vsCanvas": 2.22
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#A48519",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(62.8% 0.121 91)",
+              "rgb": [
+                164,
+                133,
+                25
+              ],
+              "cssVar": "--sunbeam-light-700",
+              "contrast": {
+                "vsWhite": 3.53,
+                "vsObsidian": 5.22,
+                "vsCanvas": 3.29
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#7F6402",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(51.6% 0.105 90)",
+              "rgb": [
+                127,
+                100,
+                2
+              ],
+              "cssVar": "--sunbeam-light-800",
+              "contrast": {
+                "vsWhite": 5.64,
+                "vsObsidian": 3.27,
+                "vsCanvas": 5.25
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#554000",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(38.4% 0.078 88)",
+              "rgb": [
+                85,
+                64,
+                0
+              ],
+              "cssVar": "--sunbeam-light-900",
+              "contrast": {
+                "vsWhite": 9.91,
+                "vsObsidian": 1.86,
+                "vsCanvas": 9.24
+              }
+            }
+          }
+        }
+      },
+      "caramel": {
+        "50": {
+          "$value": "#FFF7ED",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(98.0% 0.016 74)",
+              "rgb": [
+                255,
+                247,
+                237
+              ],
+              "cssVar": "--caramel-light-50",
+              "contrast": {
+                "vsWhite": 1.06,
+                "vsObsidian": 17.35,
+                "vsCanvas": 1.01
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#FFE9CE",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(94.5% 0.043 73)",
+              "rgb": [
+                255,
+                233,
+                206
+              ],
+              "cssVar": "--caramel-light-100",
+              "contrast": {
+                "vsWhite": 1.18,
+                "vsObsidian": 15.61,
+                "vsCanvas": 1.1
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#FED3A3",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(89.2% 0.079 70)",
+              "rgb": [
+                254,
+                211,
+                163
+              ],
+              "cssVar": "--caramel-light-200",
+              "contrast": {
+                "vsWhite": 1.39,
+                "vsObsidian": 13.21,
+                "vsCanvas": 1.3
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#F5B56C",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(81.8% 0.117 69)",
+              "rgb": [
+                245,
+                181,
+                108
+              ],
+              "cssVar": "--caramel-light-300",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 1.79,
+                "vsObsidian": 10.27,
+                "vsCanvas": 1.67
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#DF9440",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(72.7% 0.133 66)",
+              "rgb": [
+                223,
+                148,
+                64
+              ],
+              "cssVar": "--caramel-light-400",
+              "contrast": {
+                "vsWhite": 2.49,
+                "vsObsidian": 7.41,
+                "vsCanvas": 2.32
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#C27517",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(63.2% 0.136 64)",
+              "rgb": [
+                194,
+                117,
+                23
+              ],
+              "cssVar": "--caramel-light-500",
+              "contrast": {
+                "vsWhite": 3.59,
+                "vsObsidian": 5.13,
+                "vsCanvas": 3.35
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#9F5900",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(53.4% 0.124 61)",
+              "rgb": [
+                159,
+                89,
+                0
+              ],
+              "cssVar": "--caramel-light-600",
+              "contrast": {
+                "vsWhite": 5.38,
+                "vsObsidian": 3.42,
+                "vsCanvas": 5.02
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#7B4100",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(43.9% 0.104 59)",
+              "rgb": [
+                123,
+                65,
+                0
+              ],
+              "cssVar": "--caramel-light-700",
+              "contrast": {
+                "vsWhite": 8.08,
+                "vsObsidian": 2.28,
+                "vsCanvas": 7.53
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#582B00",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(34.3% 0.083 57)",
+              "rgb": [
+                88,
+                43,
+                0
+              ],
+              "cssVar": "--caramel-light-800",
+              "contrast": {
+                "vsWhite": 11.93,
+                "vsObsidian": 1.54,
+                "vsCanvas": 11.12
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#371700",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(24.8% 0.062 54)",
+              "rgb": [
+                55,
+                23,
+                0
+              ],
+              "cssVar": "--caramel-light-900",
+              "contrast": {
+                "vsWhite": 16.34,
+                "vsObsidian": 1.13,
+                "vsCanvas": 15.24
+              }
+            }
+          }
+        }
+      },
+      "vermilion": {
+        "50": {
+          "$value": "#FFF5F4",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(97.8% 0.011 24)",
+              "rgb": [
+                255,
+                245,
+                244
+              ],
+              "cssVar": "--vermilion-light-50",
+              "contrast": {
+                "vsWhite": 1.07,
+                "vsObsidian": 17.21,
+                "vsCanvas": 1
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#FFE2DE",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(93.5% 0.033 27)",
+              "rgb": [
+                255,
+                226,
+                222
+              ],
+              "cssVar": "--vermilion-light-100",
+              "contrast": {
+                "vsWhite": 1.22,
+                "vsObsidian": 15.08,
+                "vsCanvas": 1.14
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#FFC6BF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(87.5% 0.066 27)",
+              "rgb": [
+                255,
+                198,
+                191
+              ],
+              "cssVar": "--vermilion-light-200",
+              "contrast": {
+                "vsWhite": 1.49,
+                "vsObsidian": 12.35,
+                "vsCanvas": 1.39
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#FF9D93",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(79.4% 0.119 26)",
+              "rgb": [
+                255,
+                157,
+                147
+              ],
+              "cssVar": "--vermilion-light-300",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 2,
+                "vsObsidian": 9.21,
+                "vsCanvas": 1.87
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#F47269",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(70.5% 0.162 26)",
+              "rgb": [
+                244,
+                114,
+                105
+              ],
+              "cssVar": "--vermilion-light-400",
+              "contrast": {
+                "vsWhite": 2.82,
+                "vsObsidian": 6.54,
+                "vsCanvas": 2.63
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#D84C48",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(60.8% 0.177 25)",
+              "rgb": [
+                216,
+                76,
+                72
+              ],
+              "cssVar": "--vermilion-light-500",
+              "contrast": {
+                "vsWhite": 4.16,
+                "vsObsidian": 4.43,
+                "vsCanvas": 3.88
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#B32F31",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(51.1% 0.169 25)",
+              "rgb": [
+                179,
+                47,
+                49
+              ],
+              "cssVar": "--vermilion-light-600",
+              "contrast": {
+                "vsWhite": 6.24,
+                "vsObsidian": 2.95,
+                "vsCanvas": 5.81
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#8D181F",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(41.9% 0.151 24)",
+              "rgb": [
+                141,
+                24,
+                31
+              ],
+              "cssVar": "--vermilion-light-700",
+              "contrast": {
+                "vsWhite": 9.2,
+                "vsObsidian": 2,
+                "vsCanvas": 8.58
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#660A12",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(32.9% 0.123 24)",
+              "rgb": [
+                102,
+                10,
+                18
+              ],
+              "cssVar": "--vermilion-light-800",
+              "contrast": {
+                "vsWhite": 12.99,
+                "vsObsidian": 1.42,
+                "vsCanvas": 12.11
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#400207",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(23.7% 0.092 23)",
+              "rgb": [
+                64,
+                2,
+                7
+              ],
+              "cssVar": "--vermilion-light-900",
+              "contrast": {
+                "vsWhite": 17.08,
+                "vsObsidian": 1.08,
+                "vsCanvas": 15.92
+              }
+            }
+          }
+        }
+      },
+      "bubblegum": {
+        "50": {
+          "$value": "#FFF4F8",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(97.7% 0.013 353)",
+              "rgb": [
+                255,
+                244,
+                248
+              ],
+              "cssVar": "--bubblegum-light-50",
+              "contrast": {
+                "vsWhite": 1.07,
+                "vsObsidian": 17.15,
+                "vsCanvas": 1
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#FFDFEA",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(93.3% 0.038 355)",
+              "rgb": [
+                255,
+                223,
+                234
+              ],
+              "cssVar": "--bubblegum-light-100",
+              "contrast": {
+                "vsWhite": 1.24,
+                "vsObsidian": 14.91,
+                "vsCanvas": 1.15
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#FFC3D8",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(87.7% 0.073 356)",
+              "rgb": [
+                255,
+                195,
+                216
+              ],
+              "cssVar": "--bubblegum-light-200",
+              "contrast": {
+                "vsWhite": 1.49,
+                "vsObsidian": 12.33,
+                "vsCanvas": 1.39
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#FF99BF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(79.9% 0.129 357)",
+              "rgb": [
+                255,
+                153,
+                191
+              ],
+              "cssVar": "--bubblegum-light-300",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 1.99,
+                "vsObsidian": 9.26,
+                "vsCanvas": 1.85
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#F66BA3",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(71.3% 0.179 357)",
+              "rgb": [
+                246,
+                107,
+                163
+              ],
+              "cssVar": "--bubblegum-light-400",
+              "contrast": {
+                "vsWhite": 2.78,
+                "vsObsidian": 6.62,
+                "vsCanvas": 2.59
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#D84985",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(61.9% 0.186 358)",
+              "rgb": [
+                216,
+                73,
+                133
+              ],
+              "cssVar": "--bubblegum-light-500",
+              "contrast": {
+                "vsWhite": 4.03,
+                "vsObsidian": 4.57,
+                "vsCanvas": 3.76
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#B52C67",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(52.5% 0.179 359)",
+              "rgb": [
+                181,
+                44,
+                103
+              ],
+              "cssVar": "--bubblegum-light-600",
+              "contrast": {
+                "vsWhite": 5.96,
+                "vsObsidian": 3.09,
+                "vsCanvas": 5.56
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#8F144B",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(43.0% 0.160 1)",
+              "rgb": [
+                143,
+                20,
+                75
+              ],
+              "cssVar": "--bubblegum-light-700",
+              "contrast": {
+                "vsWhite": 8.86,
+                "vsObsidian": 2.08,
+                "vsCanvas": 8.26
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#680232",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(33.6% 0.134 2)",
+              "rgb": [
+                104,
+                2,
+                50
+              ],
+              "cssVar": "--bubblegum-light-800",
+              "contrast": {
+                "vsWhite": 12.78,
+                "vsObsidian": 1.44,
+                "vsCanvas": 11.91
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#41001B",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(24.2% 0.097 3)",
+              "rgb": [
+                65,
+                0,
+                27
+              ],
+              "cssVar": "--bubblegum-light-900",
+              "contrast": {
+                "vsWhite": 16.93,
+                "vsObsidian": 1.09,
+                "vsCanvas": 15.78
+              }
+            }
+          }
+        }
+      }
+    },
+    "dark": {
+      "$type": "color",
+      "alabaster": {
+        "50": {
+          "$value": "#12110F",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(17.8% 0.004 85)",
+              "rgb": [
+                18,
+                17,
+                15
+              ],
+              "cssVar": "--alabaster-dark-50",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 18.87,
+                "vsObsidian": 1.02,
+                "vsCanvas": 1
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#1C1A17",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(21.9% 0.007 78)",
+              "rgb": [
+                28,
+                26,
+                23
+              ],
+              "cssVar": "--alabaster-dark-100",
+              "contrast": {
+                "vsWhite": 17.36,
+                "vsObsidian": 1.06,
+                "vsCanvas": 1.09
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#27241F",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(26.2% 0.010 81)",
+              "rgb": [
+                39,
+                36,
+                31
+              ],
+              "cssVar": "--alabaster-dark-200",
+              "contrast": {
+                "vsWhite": 15.46,
+                "vsObsidian": 1.19,
+                "vsCanvas": 1.22
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#37342C",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(32.5% 0.014 90)",
+              "rgb": [
+                55,
+                52,
+                44
+              ],
+              "cssVar": "--alabaster-dark-300",
+              "contrast": {
+                "vsWhite": 12.43,
+                "vsObsidian": 1.48,
+                "vsCanvas": 1.52
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#514E43",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(42.3% 0.018 94)",
+              "rgb": [
+                81,
+                78,
+                67
+              ],
+              "cssVar": "--alabaster-dark-400",
+              "contrast": {
+                "vsWhite": 8.33,
+                "vsObsidian": 2.21,
+                "vsCanvas": 2.27
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#716D62",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(53.5% 0.017 90)",
+              "rgb": [
+                113,
+                109,
+                98
+              ],
+              "cssVar": "--alabaster-dark-500",
+              "contrast": {
+                "vsWhite": 5.16,
+                "vsObsidian": 3.57,
+                "vsCanvas": 3.65
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#969388",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(66.3% 0.016 94)",
+              "rgb": [
+                150,
+                147,
+                136
+              ],
+              "cssVar": "--alabaster-dark-600",
+              "contrast": {
+                "vsWhite": 3.08,
+                "vsObsidian": 5.99,
+                "vsCanvas": 6.13
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#BAB7AE",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(77.9% 0.013 92)",
+              "rgb": [
+                186,
+                183,
+                174
+              ],
+              "cssVar": "--alabaster-dark-700",
+              "contrast": {
+                "vsWhite": 2.01,
+                "vsObsidian": 9.19,
+                "vsCanvas": 9.41
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#DAD8D1",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(88.2% 0.010 94)",
+              "rgb": [
+                218,
+                216,
+                209
+              ],
+              "cssVar": "--alabaster-dark-800",
+              "contrast": {
+                "vsWhite": 1.43,
+                "vsObsidian": 12.92,
+                "vsCanvas": 13.23
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#F3F1EB",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(95.8% 0.008 91)",
+              "rgb": [
+                243,
+                241,
+                235
+              ],
+              "cssVar": "--alabaster-dark-900",
+              "contrast": {
+                "vsWhite": 1.13,
+                "vsObsidian": 16.31,
+                "vsCanvas": 16.71
+              }
+            }
+          }
+        }
+      },
+      "opal": {
+        "50": {
+          "$value": "#110E1B",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(17.5% 0.027 294)",
+              "rgb": [
+                17,
+                14,
+                27
+              ],
+              "cssVar": "--opal-dark-50",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 19.05,
+                "vsObsidian": 1.03,
+                "vsCanvas": 1.01
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#171622",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(20.7% 0.024 288)",
+              "rgb": [
+                23,
+                22,
+                34
+              ],
+              "cssVar": "--opal-dark-100",
+              "contrast": {
+                "vsWhite": 17.88,
+                "vsObsidian": 1.03,
+                "vsCanvas": 1.06
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#22202F",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(25.3% 0.028 290)",
+              "rgb": [
+                34,
+                32,
+                47
+              ],
+              "cssVar": "--opal-dark-200",
+              "contrast": {
+                "vsWhite": 15.96,
+                "vsObsidian": 1.15,
+                "vsCanvas": 1.18
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#343141",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(32.3% 0.028 293)",
+              "rgb": [
+                52,
+                49,
+                65
+              ],
+              "cssVar": "--opal-dark-300",
+              "contrast": {
+                "vsWhite": 12.64,
+                "vsObsidian": 1.46,
+                "vsCanvas": 1.49
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#4E4B5B",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(42.2% 0.027 294)",
+              "rgb": [
+                78,
+                75,
+                91
+              ],
+              "cssVar": "--opal-dark-400",
+              "contrast": {
+                "vsWhite": 8.46,
+                "vsObsidian": 2.18,
+                "vsCanvas": 2.23
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#6E6C7C",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(53.9% 0.025 291)",
+              "rgb": [
+                110,
+                108,
+                124
+              ],
+              "cssVar": "--opal-dark-500",
+              "contrast": {
+                "vsWhite": 5.12,
+                "vsObsidian": 3.6,
+                "vsCanvas": 3.68
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#9491A0",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(66.4% 0.022 295)",
+              "rgb": [
+                148,
+                145,
+                160
+              ],
+              "cssVar": "--opal-dark-600",
+              "contrast": {
+                "vsWhite": 3.08,
+                "vsObsidian": 5.98,
+                "vsCanvas": 6.13
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#B8B6C2",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(78.2% 0.017 294)",
+              "rgb": [
+                184,
+                182,
+                194
+              ],
+              "cssVar": "--opal-dark-700",
+              "contrast": {
+                "vsWhite": 2,
+                "vsObsidian": 9.22,
+                "vsCanvas": 9.44
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#D9D7DF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(88.3% 0.011 298)",
+              "rgb": [
+                217,
+                215,
+                223
+              ],
+              "cssVar": "--opal-dark-800",
+              "contrast": {
+                "vsWhite": 1.43,
+                "vsObsidian": 12.93,
+                "vsCanvas": 13.24
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#F1EFF5",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(95.5% 0.008 301)",
+              "rgb": [
+                241,
+                239,
+                245
+              ],
+              "cssVar": "--opal-dark-900",
+              "contrast": {
+                "vsWhite": 1.14,
+                "vsObsidian": 16.15,
+                "vsCanvas": 16.54
+              }
+            }
+          }
+        }
+      },
+      "wisteria": {
+        "50": {
+          "$value": "#100D1F",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(17.4% 0.037 290)",
+              "rgb": [
+                16,
+                13,
+                31
+              ],
+              "cssVar": "--wisteria-dark-50",
+              "contrast": {
+                "vsWhite": 19.1,
+                "vsObsidian": 1.04,
+                "vsCanvas": 1.01
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#1A162C",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(21.7% 0.043 291)",
+              "rgb": [
+                26,
+                22,
+                44
+              ],
+              "cssVar": "--wisteria-dark-100",
+              "contrast": {
+                "vsWhite": 17.57,
+                "vsObsidian": 1.05,
+                "vsCanvas": 1.07
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#26213D",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(26.8% 0.051 291)",
+              "rgb": [
+                38,
+                33,
+                61
+              ],
+              "cssVar": "--wisteria-dark-200",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 15.36,
+                "vsObsidian": 1.2,
+                "vsCanvas": 1.23
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#393453",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(34.5% 0.054 291)",
+              "rgb": [
+                57,
+                52,
+                83
+              ],
+              "cssVar": "--wisteria-dark-300",
+              "contrast": {
+                "vsWhite": 11.73,
+                "vsObsidian": 1.57,
+                "vsCanvas": 1.61
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#554F71",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(44.7% 0.055 292)",
+              "rgb": [
+                85,
+                79,
+                113
+              ],
+              "cssVar": "--wisteria-dark-400",
+              "contrast": {
+                "vsWhite": 7.66,
+                "vsObsidian": 2.41,
+                "vsCanvas": 2.47
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#777193",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(56.7% 0.052 293)",
+              "rgb": [
+                119,
+                113,
+                147
+              ],
+              "cssVar": "--wisteria-dark-500",
+              "contrast": {
+                "vsWhite": 4.6,
+                "vsObsidian": 4.01,
+                "vsCanvas": 4.1
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#9D97B7",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(69.2% 0.047 294)",
+              "rgb": [
+                157,
+                151,
+                183
+              ],
+              "cssVar": "--wisteria-dark-600",
+              "contrast": {
+                "vsWhite": 2.78,
+                "vsObsidian": 6.62,
+                "vsCanvas": 6.78
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#BFBAD4",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(80.1% 0.037 294)",
+              "rgb": [
+                191,
+                186,
+                212
+              ],
+              "cssVar": "--wisteria-dark-700",
+              "contrast": {
+                "vsWhite": 1.88,
+                "vsObsidian": 9.82,
+                "vsCanvas": 10.06
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#DBD8EA",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(89.0% 0.025 294)",
+              "rgb": [
+                219,
+                216,
+                234
+              ],
+              "cssVar": "--wisteria-dark-800",
+              "contrast": {
+                "vsWhite": 1.4,
+                "vsObsidian": 13.18,
+                "vsCanvas": 13.5
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#F0EEF8",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(95.4% 0.013 295)",
+              "rgb": [
+                240,
+                238,
+                248
+              ],
+              "cssVar": "--wisteria-dark-900",
+              "contrast": {
+                "vsWhite": 1.15,
+                "vsObsidian": 16.05,
+                "vsCanvas": 16.44
+              }
+            }
+          }
+        }
+      },
+      "iris": {
+        "50": {
+          "$value": "#100E1A",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(17.3% 0.025 291)",
+              "rgb": [
+                16,
+                14,
+                26
+              ],
+              "cssVar": "--iris-dark-50",
+              "contrast": {
+                "vsWhite": 19.1,
+                "vsObsidian": 1.04,
+                "vsCanvas": 1.01
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#1A162A",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(21.6% 0.039 292)",
+              "rgb": [
+                26,
+                22,
+                42
+              ],
+              "cssVar": "--iris-dark-100",
+              "contrast": {
+                "vsWhite": 17.62,
+                "vsObsidian": 1.05,
+                "vsCanvas": 1.07
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#282340",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(27.7% 0.053 290)",
+              "rgb": [
+                40,
+                35,
+                64
+              ],
+              "cssVar": "--iris-dark-200",
+              "contrast": {
+                "vsWhite": 14.95,
+                "vsObsidian": 1.23,
+                "vsCanvas": 1.26
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#3C365F",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(35.9% 0.070 289)",
+              "rgb": [
+                60,
+                54,
+                95
+              ],
+              "cssVar": "--iris-dark-300",
+              "contrast": {
+                "vsWhite": 11.14,
+                "vsObsidian": 1.65,
+                "vsCanvas": 1.69
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#595287",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(46.9% 0.085 289)",
+              "rgb": [
+                89,
+                82,
+                135
+              ],
+              "cssVar": "--iris-dark-400",
+              "contrast": {
+                "vsWhite": 7.04,
+                "vsObsidian": 2.62,
+                "vsCanvas": 2.68
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#7C77B4",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(59.8% 0.092 287)",
+              "rgb": [
+                124,
+                119,
+                180
+              ],
+              "cssVar": "--iris-dark-500",
+              "contrast": {
+                "vsWhite": 4.07,
+                "vsObsidian": 4.52,
+                "vsCanvas": 4.63
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#A29FDB",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(72.7% 0.086 286)",
+              "rgb": [
+                162,
+                159,
+                219
+              ],
+              "cssVar": "--iris-dark-600",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 2.47,
+                "vsObsidian": 7.47,
+                "vsCanvas": 7.65
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#BFBEED",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(81.8% 0.066 286)",
+              "rgb": [
+                191,
+                190,
+                237
+              ],
+              "cssVar": "--iris-dark-700",
+              "contrast": {
+                "vsWhite": 1.78,
+                "vsObsidian": 10.35,
+                "vsCanvas": 10.61
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#D7D7F6",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(88.9% 0.042 286)",
+              "rgb": [
+                215,
+                215,
+                246
+              ],
+              "cssVar": "--iris-dark-800",
+              "contrast": {
+                "vsWhite": 1.41,
+                "vsObsidian": 13.11,
+                "vsCanvas": 13.43
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#EDEDFB",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(95.0% 0.019 286)",
+              "rgb": [
+                237,
+                237,
+                251
+              ],
+              "cssVar": "--iris-dark-900",
+              "contrast": {
+                "vsWhite": 1.16,
+                "vsObsidian": 15.89,
+                "vsCanvas": 16.27
+              }
+            }
+          }
+        }
+      },
+      "cornflower": {
+        "50": {
+          "$value": "#09101B",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(17.2% 0.026 259)",
+              "rgb": [
+                9,
+                16,
+                27
+              ],
+              "cssVar": "--cornflower-dark-50",
+              "contrast": {
+                "vsWhite": 19.06,
+                "vsObsidian": 1.03,
+                "vsCanvas": 1.01
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#0F1A2B",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(21.7% 0.037 259)",
+              "rgb": [
+                15,
+                26,
+                43
+              ],
+              "cssVar": "--cornflower-dark-100",
+              "contrast": {
+                "vsWhite": 17.46,
+                "vsObsidian": 1.06,
+                "vsCanvas": 1.08
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#172841",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(27.6% 0.052 258)",
+              "rgb": [
+                23,
+                40,
+                65
+              ],
+              "cssVar": "--cornflower-dark-200",
+              "contrast": {
+                "vsWhite": 14.83,
+                "vsObsidian": 1.24,
+                "vsCanvas": 1.27
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#263E60",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(36.1% 0.066 257)",
+              "rgb": [
+                38,
+                62,
+                96
+              ],
+              "cssVar": "--cornflower-dark-300",
+              "contrast": {
+                "vsWhite": 10.82,
+                "vsObsidian": 1.7,
+                "vsCanvas": 1.74
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#3C5D89",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(47.3% 0.082 256)",
+              "rgb": [
+                60,
+                93,
+                137
+              ],
+              "cssVar": "--cornflower-dark-400",
+              "contrast": {
+                "vsWhite": 6.73,
+                "vsObsidian": 2.74,
+                "vsCanvas": 2.8
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#5D84B6",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(60.5% 0.088 255)",
+              "rgb": [
+                93,
+                132,
+                182
+              ],
+              "cssVar": "--cornflower-dark-500",
+              "contrast": {
+                "vsWhite": 3.86,
+                "vsObsidian": 4.77,
+                "vsCanvas": 4.89
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#86AFDF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(74.2% 0.083 253)",
+              "rgb": [
+                134,
+                175,
+                223
+              ],
+              "cssVar": "--cornflower-dark-600",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 2.28,
+                "vsObsidian": 8.08,
+                "vsCanvas": 8.28
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#AACAEF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(82.8% 0.063 252)",
+              "rgb": [
+                170,
+                202,
+                239
+              ],
+              "cssVar": "--cornflower-dark-700",
+              "contrast": {
+                "vsWhite": 1.69,
+                "vsObsidian": 10.88,
+                "vsCanvas": 11.15
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#CADFF7",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(89.6% 0.040 252)",
+              "rgb": [
+                202,
+                223,
+                247
+              ],
+              "cssVar": "--cornflower-dark-800",
+              "contrast": {
+                "vsWhite": 1.36,
+                "vsObsidian": 13.52,
+                "vsCanvas": 13.85
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#E7F0FB",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(95.2% 0.018 253)",
+              "rgb": [
+                231,
+                240,
+                251
+              ],
+              "cssVar": "--cornflower-dark-900",
+              "contrast": {
+                "vsWhite": 1.15,
+                "vsObsidian": 16.01,
+                "vsCanvas": 16.4
+              }
+            }
+          }
+        }
+      },
+      "aurora": {
+        "50": {
+          "$value": "#051116",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(16.8% 0.021 225)",
+              "rgb": [
+                5,
+                17,
+                22
+              ],
+              "cssVar": "--aurora-dark-50",
+              "contrast": {
+                "vsWhite": 19.12,
+                "vsObsidian": 1.04,
+                "vsCanvas": 1.01
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#071D25",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(21.7% 0.032 225)",
+              "rgb": [
+                7,
+                29,
+                37
+              ],
+              "cssVar": "--aurora-dark-100",
+              "contrast": {
+                "vsWhite": 17.33,
+                "vsObsidian": 1.06,
+                "vsCanvas": 1.09
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#092D38",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(27.8% 0.044 222)",
+              "rgb": [
+                9,
+                45,
+                56
+              ],
+              "cssVar": "--aurora-dark-200",
+              "contrast": {
+                "vsWhite": 14.54,
+                "vsObsidian": 1.27,
+                "vsCanvas": 1.3
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#134655",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(36.8% 0.058 222)",
+              "rgb": [
+                19,
+                70,
+                85
+              ],
+              "cssVar": "--aurora-dark-300",
+              "contrast": {
+                "vsWhite": 10.32,
+                "vsObsidian": 1.79,
+                "vsCanvas": 1.83
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#29697A",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(48.7% 0.070 218)",
+              "rgb": [
+                41,
+                105,
+                122
+              ],
+              "cssVar": "--aurora-dark-400",
+              "contrast": {
+                "vsWhite": 6.18,
+                "vsObsidian": 2.98,
+                "vsCanvas": 3.05
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#4D93A6",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(62.5% 0.076 218)",
+              "rgb": [
+                77,
+                147,
+                166
+              ],
+              "cssVar": "--aurora-dark-500",
+              "contrast": {
+                "vsWhite": 3.48,
+                "vsObsidian": 5.3,
+                "vsCanvas": 5.43
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#80C2D3",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(77.6% 0.071 216)",
+              "rgb": [
+                128,
+                194,
+                211
+              ],
+              "cssVar": "--aurora-dark-600",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 1.99,
+                "vsObsidian": 9.28,
+                "vsCanvas": 9.5
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#A8D9E5",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(85.5% 0.053 214)",
+              "rgb": [
+                168,
+                217,
+                229
+              ],
+              "cssVar": "--aurora-dark-700",
+              "contrast": {
+                "vsWhite": 1.53,
+                "vsObsidian": 12.04,
+                "vsCanvas": 12.33
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#CAE8EF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(91.1% 0.033 213)",
+              "rgb": [
+                202,
+                232,
+                239
+              ],
+              "cssVar": "--aurora-dark-800",
+              "contrast": {
+                "vsWhite": 1.29,
+                "vsObsidian": 14.3,
+                "vsCanvas": 14.65
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#E6F4F7",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(95.8% 0.015 212)",
+              "rgb": [
+                230,
+                244,
+                247
+              ],
+              "cssVar": "--aurora-dark-900",
+              "contrast": {
+                "vsWhite": 1.13,
+                "vsObsidian": 16.36,
+                "vsCanvas": 16.76
+              }
+            }
+          }
+        }
+      },
+      "mint": {
+        "50": {
+          "$value": "#05120F",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(16.8% 0.021 178)",
+              "rgb": [
+                5,
+                18,
+                15
+              ],
+              "cssVar": "--mint-dark-50",
+              "contrast": {
+                "vsWhite": 19.09,
+                "vsObsidian": 1.04,
+                "vsCanvas": 1.01
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#071E19",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(21.5% 0.031 177)",
+              "rgb": [
+                7,
+                30,
+                25
+              ],
+              "cssVar": "--mint-dark-100",
+              "contrast": {
+                "vsWhite": 17.37,
+                "vsObsidian": 1.06,
+                "vsCanvas": 1.09
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#0C2F27",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(27.7% 0.043 175)",
+              "rgb": [
+                12,
+                47,
+                39
+              ],
+              "cssVar": "--mint-dark-200",
+              "contrast": {
+                "vsWhite": 14.47,
+                "vsObsidian": 1.27,
+                "vsCanvas": 1.3
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#18493D",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(36.8% 0.057 174)",
+              "rgb": [
+                24,
+                73,
+                61
+              ],
+              "cssVar": "--mint-dark-300",
+              "contrast": {
+                "vsWhite": 10.2,
+                "vsObsidian": 1.81,
+                "vsCanvas": 1.85
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#316C5C",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(48.7% 0.067 173)",
+              "rgb": [
+                49,
+                108,
+                92
+              ],
+              "cssVar": "--mint-dark-400",
+              "contrast": {
+                "vsWhite": 6.12,
+                "vsObsidian": 3.01,
+                "vsCanvas": 3.08
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#579883",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(63.0% 0.075 171)",
+              "rgb": [
+                87,
+                152,
+                131
+              ],
+              "cssVar": "--mint-dark-500",
+              "contrast": {
+                "vsWhite": 3.37,
+                "vsObsidian": 5.46,
+                "vsCanvas": 5.59
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#8BC7B1",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(78.2% 0.070 170)",
+              "rgb": [
+                139,
+                199,
+                177
+              ],
+              "cssVar": "--mint-dark-600",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 1.93,
+                "vsObsidian": 9.56,
+                "vsCanvas": 9.8
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#B0DCCA",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(85.8% 0.052 168)",
+              "rgb": [
+                176,
+                220,
+                202
+              ],
+              "cssVar": "--mint-dark-700",
+              "contrast": {
+                "vsWhite": 1.51,
+                "vsObsidian": 12.23,
+                "vsCanvas": 12.52
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#CFEADE",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(91.4% 0.033 167)",
+              "rgb": [
+                207,
+                234,
+                222
+              ],
+              "cssVar": "--mint-dark-800",
+              "contrast": {
+                "vsWhite": 1.27,
+                "vsObsidian": 14.45,
+                "vsCanvas": 14.81
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#E9F5EF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(96.0% 0.015 165)",
+              "rgb": [
+                233,
+                245,
+                239
+              ],
+              "cssVar": "--mint-dark-900",
+              "contrast": {
+                "vsWhite": 1.12,
+                "vsObsidian": 16.47,
+                "vsCanvas": 16.87
+              }
+            }
+          }
+        }
+      },
+      "matcha": {
+        "50": {
+          "$value": "#0A120A",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(17.1% 0.020 145)",
+              "rgb": [
+                10,
+                18,
+                10
+              ],
+              "cssVar": "--matcha-dark-50",
+              "contrast": {
+                "vsWhite": 19.02,
+                "vsObsidian": 1.03,
+                "vsCanvas": 1.01
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#121E11",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(21.9% 0.030 143)",
+              "rgb": [
+                18,
+                30,
+                17
+              ],
+              "cssVar": "--matcha-dark-100",
+              "contrast": {
+                "vsWhite": 17.22,
+                "vsObsidian": 1.07,
+                "vsCanvas": 1.1
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#1E2E1C",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(28.1% 0.039 142)",
+              "rgb": [
+                30,
+                46,
+                28
+              ],
+              "cssVar": "--matcha-dark-200",
+              "contrast": {
+                "vsWhite": 14.36,
+                "vsObsidian": 1.28,
+                "vsCanvas": 1.31
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#32482D",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(37.5% 0.053 140)",
+              "rgb": [
+                50,
+                72,
+                45
+              ],
+              "cssVar": "--matcha-dark-300",
+              "contrast": {
+                "vsWhite": 10,
+                "vsObsidian": 1.84,
+                "vsCanvas": 1.89
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#4F6A48",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(49.3% 0.062 139)",
+              "rgb": [
+                79,
+                106,
+                72
+              ],
+              "cssVar": "--matcha-dark-400",
+              "contrast": {
+                "vsWhite": 6.02,
+                "vsObsidian": 3.06,
+                "vsCanvas": 3.13
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#77966D",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(63.8% 0.069 138)",
+              "rgb": [
+                119,
+                150,
+                109
+              ],
+              "cssVar": "--matcha-dark-500",
+              "contrast": {
+                "vsWhite": 3.3,
+                "vsObsidian": 5.59,
+                "vsCanvas": 5.72
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#A8C59C",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(79.1% 0.065 137)",
+              "rgb": [
+                168,
+                197,
+                156
+              ],
+              "cssVar": "--matcha-dark-600",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 1.89,
+                "vsObsidian": 9.77,
+                "vsCanvas": 10
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#C5DABB",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(86.4% 0.048 135)",
+              "rgb": [
+                197,
+                218,
+                187
+              ],
+              "cssVar": "--matcha-dark-700",
+              "contrast": {
+                "vsWhite": 1.49,
+                "vsObsidian": 12.39,
+                "vsCanvas": 12.69
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#DCE9D5",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(91.9% 0.030 134)",
+              "rgb": [
+                220,
+                233,
+                213
+              ],
+              "cssVar": "--matcha-dark-800",
+              "contrast": {
+                "vsWhite": 1.26,
+                "vsObsidian": 14.61,
+                "vsCanvas": 14.97
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#EFF5EB",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(96.3% 0.015 132)",
+              "rgb": [
+                239,
+                245,
+                235
+              ],
+              "cssVar": "--matcha-dark-900",
+              "contrast": {
+                "vsWhite": 1.11,
+                "vsObsidian": 16.61,
+                "vsCanvas": 17.01
+              }
+            }
+          }
+        }
+      },
+      "sunbeam": {
+        "50": {
+          "$value": "#151005",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(17.6% 0.023 87)",
+              "rgb": [
+                21,
+                16,
+                5
+              ],
+              "cssVar": "--sunbeam-dark-50",
+              "contrast": {
+                "vsWhite": 18.95,
+                "vsObsidian": 1.03,
+                "vsCanvas": 1
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#231C07",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(22.9% 0.036 91)",
+              "rgb": [
+                35,
+                28,
+                7
+              ],
+              "cssVar": "--sunbeam-dark-100",
+              "contrast": {
+                "vsWhite": 16.93,
+                "vsObsidian": 1.09,
+                "vsCanvas": 1.11
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#372D0E",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(30.1% 0.049 91)",
+              "rgb": [
+                55,
+                45,
+                14
+              ],
+              "cssVar": "--sunbeam-dark-200",
+              "contrast": {
+                "vsWhite": 13.6,
+                "vsObsidian": 1.35,
+                "vsCanvas": 1.39
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#55481C",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(40.5% 0.064 93)",
+              "rgb": [
+                85,
+                72,
+                28
+              ],
+              "cssVar": "--sunbeam-dark-300",
+              "contrast": {
+                "vsWhite": 9.01,
+                "vsObsidian": 2.04,
+                "vsCanvas": 2.09
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#7C6D35",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(53.6% 0.078 95)",
+              "rgb": [
+                124,
+                109,
+                53
+              ],
+              "cssVar": "--sunbeam-dark-400",
+              "contrast": {
+                "vsWhite": 5.13,
+                "vsObsidian": 3.59,
+                "vsCanvas": 3.68
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#AB9A5C",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(68.7% 0.084 95)",
+              "rgb": [
+                171,
+                154,
+                92
+              ],
+              "cssVar": "--sunbeam-dark-500",
+              "contrast": {
+                "vsWhite": 2.8,
+                "vsObsidian": 6.59,
+                "vsCanvas": 6.75
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#DACC91",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(84.3% 0.078 96)",
+              "rgb": [
+                218,
+                204,
+                145
+              ],
+              "cssVar": "--sunbeam-dark-600",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 1.61,
+                "vsObsidian": 11.43,
+                "vsCanvas": 11.71
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#E8DEB3",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(89.8% 0.057 96)",
+              "rgb": [
+                232,
+                222,
+                179
+              ],
+              "cssVar": "--sunbeam-dark-700",
+              "contrast": {
+                "vsWhite": 1.35,
+                "vsObsidian": 13.62,
+                "vsCanvas": 13.96
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#F1ECD1",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(94.0% 0.036 98)",
+              "rgb": [
+                241,
+                236,
+                209
+              ],
+              "cssVar": "--sunbeam-dark-800",
+              "contrast": {
+                "vsWhite": 1.19,
+                "vsObsidian": 15.49,
+                "vsCanvas": 15.87
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#F8F6EB",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(97.2% 0.015 98)",
+              "rgb": [
+                248,
+                246,
+                235
+              ],
+              "cssVar": "--sunbeam-dark-900",
+              "contrast": {
+                "vsWhite": 1.08,
+                "vsObsidian": 17,
+                "vsCanvas": 17.41
+              }
+            }
+          }
+        }
+      },
+      "caramel": {
+        "50": {
+          "$value": "#180D06",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(17.2% 0.024 55)",
+              "rgb": [
+                24,
+                13,
+                6
+              ],
+              "cssVar": "--caramel-dark-50",
+              "contrast": {
+                "vsWhite": 19.11,
+                "vsObsidian": 1.04,
+                "vsCanvas": 1.01
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#271508",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(21.7% 0.037 55)",
+              "rgb": [
+                39,
+                21,
+                8
+              ],
+              "cssVar": "--caramel-dark-100",
+              "contrast": {
+                "vsWhite": 17.54,
+                "vsObsidian": 1.05,
+                "vsCanvas": 1.08
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#3B220C",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(27.9% 0.051 60)",
+              "rgb": [
+                59,
+                34,
+                12
+              ],
+              "cssVar": "--caramel-dark-200",
+              "contrast": {
+                "vsWhite": 14.79,
+                "vsObsidian": 1.25,
+                "vsCanvas": 1.28
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#583616",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(36.7% 0.067 61)",
+              "rgb": [
+                88,
+                54,
+                22
+              ],
+              "cssVar": "--caramel-dark-300",
+              "contrast": {
+                "vsWhite": 10.75,
+                "vsObsidian": 1.71,
+                "vsCanvas": 1.76
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#7F542A",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(48.4% 0.081 63)",
+              "rgb": [
+                127,
+                84,
+                42
+              ],
+              "cssVar": "--caramel-dark-400",
+              "contrast": {
+                "vsWhite": 6.55,
+                "vsObsidian": 2.81,
+                "vsCanvas": 2.88
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#AB7B4A",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(62.0% 0.089 65)",
+              "rgb": [
+                171,
+                123,
+                74
+              ],
+              "cssVar": "--caramel-dark-500",
+              "contrast": {
+                "vsWhite": 3.71,
+                "vsObsidian": 4.97,
+                "vsCanvas": 5.09
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#D5A778",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(76.0% 0.083 67)",
+              "rgb": [
+                213,
+                167,
+                120
+              ],
+              "cssVar": "--caramel-dark-600",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 2.18,
+                "vsObsidian": 8.45,
+                "vsCanvas": 8.65
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#E6C5A0",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(84.3% 0.062 70)",
+              "rgb": [
+                230,
+                197,
+                160
+              ],
+              "cssVar": "--caramel-dark-700",
+              "contrast": {
+                "vsWhite": 1.63,
+                "vsObsidian": 11.28,
+                "vsCanvas": 11.56
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#F0DCC4",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(90.4% 0.039 72)",
+              "rgb": [
+                240,
+                220,
+                196
+              ],
+              "cssVar": "--caramel-dark-800",
+              "contrast": {
+                "vsWhite": 1.33,
+                "vsObsidian": 13.81,
+                "vsCanvas": 14.14
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#F8EFE4",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(95.6% 0.018 73)",
+              "rgb": [
+                248,
+                239,
+                228
+              ],
+              "cssVar": "--caramel-dark-900",
+              "contrast": {
+                "vsWhite": 1.14,
+                "vsObsidian": 16.19,
+                "vsCanvas": 16.59
+              }
+            }
+          }
+        }
+      },
+      "vermilion": {
+        "50": {
+          "$value": "#190C0B",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(17.3% 0.023 25)",
+              "rgb": [
+                25,
+                12,
+                11
+              ],
+              "cssVar": "--vermilion-dark-50",
+              "contrast": {
+                "vsWhite": 19.11,
+                "vsObsidian": 1.04,
+                "vsCanvas": 1.01
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#281311",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(21.6% 0.035 26)",
+              "rgb": [
+                40,
+                19,
+                17
+              ],
+              "cssVar": "--vermilion-dark-100",
+              "contrast": {
+                "vsWhite": 17.63,
+                "vsObsidian": 1.05,
+                "vsCanvas": 1.07
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#3D1D1C",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(27.5% 0.050 23)",
+              "rgb": [
+                61,
+                29,
+                28
+              ],
+              "cssVar": "--vermilion-dark-200",
+              "contrast": {
+                "vsWhite": 15.1,
+                "vsObsidian": 1.22,
+                "vsCanvas": 1.25
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#5B2E2B",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(35.9% 0.066 25)",
+              "rgb": [
+                91,
+                46,
+                43
+              ],
+              "cssVar": "--vermilion-dark-300",
+              "contrast": {
+                "vsWhite": 11.23,
+                "vsObsidian": 1.64,
+                "vsCanvas": 1.68
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#824844",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(47.0% 0.080 25)",
+              "rgb": [
+                130,
+                72,
+                68
+              ],
+              "cssVar": "--vermilion-dark-400",
+              "contrast": {
+                "vsWhite": 7.1,
+                "vsObsidian": 2.6,
+                "vsCanvas": 2.66
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#AD6B64",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(59.8% 0.086 26)",
+              "rgb": [
+                173,
+                107,
+                100
+              ],
+              "cssVar": "--vermilion-dark-500",
+              "contrast": {
+                "vsWhite": 4.15,
+                "vsObsidian": 4.44,
+                "vsCanvas": 4.55
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#D5948C",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(72.8% 0.080 27)",
+              "rgb": [
+                213,
+                148,
+                140
+              ],
+              "cssVar": "--vermilion-dark-600",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 2.49,
+                "vsObsidian": 7.41,
+                "vsCanvas": 7.59
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#E9B6AF",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(82.0% 0.060 27)",
+              "rgb": [
+                233,
+                182,
+                175
+              ],
+              "cssVar": "--vermilion-dark-700",
+              "contrast": {
+                "vsWhite": 1.78,
+                "vsObsidian": 10.33,
+                "vsCanvas": 10.58
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#F4D3CE",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(89.3% 0.038 28)",
+              "rgb": [
+                244,
+                211,
+                206
+              ],
+              "cssVar": "--vermilion-dark-800",
+              "contrast": {
+                "vsWhite": 1.39,
+                "vsObsidian": 13.21,
+                "vsCanvas": 13.53
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#FBEBE9",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(95.2% 0.018 26)",
+              "rgb": [
+                251,
+                235,
+                233
+              ],
+              "cssVar": "--vermilion-dark-900",
+              "contrast": {
+                "vsWhite": 1.16,
+                "vsObsidian": 15.93,
+                "vsCanvas": 16.32
+              }
+            }
+          }
+        }
+      },
+      "bubblegum": {
+        "50": {
+          "$value": "#190B0F",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(17.2% 0.025 2)",
+              "rgb": [
+                25,
+                11,
+                15
+              ],
+              "cssVar": "--bubblegum-dark-50",
+              "contrast": {
+                "vsWhite": 19.16,
+                "vsObsidian": 1.04,
+                "vsCanvas": 1.02
+              }
+            }
+          }
+        },
+        "100": {
+          "$value": "#281218",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(21.7% 0.037 3)",
+              "rgb": [
+                40,
+                18,
+                24
+              ],
+              "cssVar": "--bubblegum-dark-100",
+              "contrast": {
+                "vsWhite": 17.65,
+                "vsObsidian": 1.04,
+                "vsCanvas": 1.07
+              }
+            }
+          }
+        },
+        "200": {
+          "$value": "#3C1C26",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(27.5% 0.052 1)",
+              "rgb": [
+                60,
+                28,
+                38
+              ],
+              "cssVar": "--bubblegum-dark-200",
+              "contrast": {
+                "vsWhite": 15.15,
+                "vsObsidian": 1.22,
+                "vsCanvas": 1.25
+              }
+            }
+          }
+        },
+        "300": {
+          "$value": "#5A2E3C",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(36.3% 0.067 1)",
+              "rgb": [
+                90,
+                46,
+                60
+              ],
+              "cssVar": "--bubblegum-dark-300",
+              "contrast": {
+                "vsWhite": 11.11,
+                "vsObsidian": 1.66,
+                "vsCanvas": 1.7
+              }
+            }
+          }
+        },
+        "400": {
+          "$value": "#80485B",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(47.4% 0.080 359)",
+              "rgb": [
+                128,
+                72,
+                91
+              ],
+              "cssVar": "--bubblegum-dark-400",
+              "contrast": {
+                "vsWhite": 7.01,
+                "vsObsidian": 2.63,
+                "vsCanvas": 2.69
+              }
+            }
+          }
+        },
+        "500": {
+          "$value": "#AC6B81",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(60.4% 0.087 358)",
+              "rgb": [
+                172,
+                107,
+                129
+              ],
+              "cssVar": "--bubblegum-dark-500",
+              "contrast": {
+                "vsWhite": 4.06,
+                "vsObsidian": 4.54,
+                "vsCanvas": 4.65
+              }
+            }
+          }
+        },
+        "600": {
+          "$value": "#D796AC",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(74.3% 0.083 357)",
+              "rgb": [
+                215,
+                150,
+                172
+              ],
+              "cssVar": "--bubblegum-dark-600",
+              "anchor": true,
+              "contrast": {
+                "vsWhite": 2.37,
+                "vsObsidian": 7.76,
+                "vsCanvas": 7.95
+              }
+            }
+          }
+        },
+        "700": {
+          "$value": "#E9B7C8",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(82.9% 0.062 356)",
+              "rgb": [
+                233,
+                183,
+                200
+              ],
+              "cssVar": "--bubblegum-dark-700",
+              "contrast": {
+                "vsWhite": 1.74,
+                "vsObsidian": 10.59,
+                "vsCanvas": 10.85
+              }
+            }
+          }
+        },
+        "800": {
+          "$value": "#F3D3DE",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(89.7% 0.038 355)",
+              "rgb": [
+                243,
+                211,
+                222
+              ],
+              "cssVar": "--bubblegum-dark-800",
+              "contrast": {
+                "vsWhite": 1.38,
+                "vsObsidian": 13.32,
+                "vsCanvas": 13.64
+              }
+            }
+          }
+        },
+        "900": {
+          "$value": "#FAEBF0",
+          "$extensions": {
+            "nazumeki.prism": {
+              "oklch": "oklch(95.3% 0.017 355)",
+              "rgb": [
+                250,
+                235,
+                240
+              ],
+              "cssVar": "--bubblegum-dark-900",
+              "contrast": {
+                "vsWhite": 1.15,
+                "vsObsidian": 15.97,
+                "vsCanvas": 16.36
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "semantic": {
+    "light": {
+      "$type": "color",
+      "canvas": {
+        "$value": "{color.light.neutral.50}"
+      },
+      "surface": {
+        "$value": "{color.light.neutral.100}"
+      },
+      "elevated": {
+        "$value": "{color.light.neutral.200}"
+      },
+      "surfaceRaised": {
+        "$value": "#FFFFFF"
+      },
+      "surfaceSunken": {
+        "$value": "{color.light.alabaster.100}"
+      },
+      "surfaceInverse": {
+        "$value": "{color.light.neutral.900}"
+      },
+      "surfaceGlass": {
+        "$value": "rgb(248 247 242 / 0.78)"
+      },
+      "surfaceGlassStrong": {
+        "$value": "rgb(248 247 242 / 0.90)"
+      },
+      "scrim": {
+        "$value": "rgb(32 30 25 / 0.42)"
+      },
+      "borderSubtle": {
+        "$value": "rgb(32 30 25 / 0.08)"
+      },
+      "border": {
+        "$value": "{color.light.neutral.200}"
+      },
+      "borderStrong": {
+        "$value": "{color.light.neutral.300}"
+      },
+      "borderFocus": {
+        "$value": "{color.light.alabaster.700}"
+      },
+      "muted": {
+        "$value": "{color.light.neutral.600}"
+      },
+      "inkSecondary": {
+        "$value": "{color.light.neutral.700}"
+      },
+      "inkSubtle": {
+        "$value": "{color.light.neutral.500}"
+      },
+      "inkInverse": {
+        "$value": "{color.light.neutral.50}"
+      },
+      "ink": {
+        "$value": "{color.light.neutral.900}"
+      },
+      "link": {
+        "$value": "{color.light.cornflower.700}"
+      },
+      "linkHover": {
+        "$value": "{color.light.cornflower.800}"
+      },
+      "ring": {
+        "$value": "rgb(80 76 65 / 0.34)"
+      },
+      "feedback": {
+        "info": {
+          "accent": {
+            "$value": "{color.light.cornflower.300}"
+          },
+          "solid": {
+            "$value": "{color.light.cornflower.700}"
+          },
+          "soft": {
+            "$value": "{color.light.cornflower.100}"
+          },
+          "border": {
+            "$value": "{color.light.cornflower.300}"
+          },
+          "text": {
+            "$value": "{color.light.cornflower.700}"
+          },
+          "ink": {
+            "$value": "{color.light.alabaster.900}"
+          },
+          "onSolid": {
+            "$value": "#FFFFFF"
+          }
+        },
+        "success": {
+          "accent": {
+            "$value": "{color.light.mint.300}"
+          },
+          "solid": {
+            "$value": "{color.light.mint.700}"
+          },
+          "soft": {
+            "$value": "{color.light.mint.100}"
+          },
+          "border": {
+            "$value": "{color.light.mint.300}"
+          },
+          "text": {
+            "$value": "{color.light.mint.700}"
+          },
+          "ink": {
+            "$value": "{color.light.alabaster.900}"
+          },
+          "onSolid": {
+            "$value": "#FFFFFF"
+          }
+        },
+        "warning": {
+          "accent": {
+            "$value": "{color.light.caramel.300}"
+          },
+          "solid": {
+            "$value": "{color.light.caramel.700}"
+          },
+          "soft": {
+            "$value": "{color.light.caramel.100}"
+          },
+          "border": {
+            "$value": "{color.light.caramel.300}"
+          },
+          "text": {
+            "$value": "{color.light.caramel.700}"
+          },
+          "ink": {
+            "$value": "{color.light.alabaster.900}"
+          },
+          "onSolid": {
+            "$value": "#FFFFFF"
+          }
+        },
+        "danger": {
+          "accent": {
+            "$value": "{color.light.vermilion.300}"
+          },
+          "solid": {
+            "$value": "{color.light.vermilion.700}"
+          },
+          "soft": {
+            "$value": "{color.light.vermilion.100}"
+          },
+          "border": {
+            "$value": "{color.light.vermilion.300}"
+          },
+          "text": {
+            "$value": "{color.light.vermilion.700}"
+          },
+          "ink": {
+            "$value": "{color.light.alabaster.900}"
+          },
+          "onSolid": {
+            "$value": "#FFFFFF"
+          }
+        }
+      },
+      "chart": {
+        "1": {
+          "$value": "{color.light.chart.1}"
+        },
+        "2": {
+          "$value": "{color.light.chart.2}"
+        },
+        "3": {
+          "$value": "{color.light.chart.3}"
+        },
+        "4": {
+          "$value": "{color.light.chart.4}"
+        },
+        "5": {
+          "$value": "{color.light.chart.5}"
+        },
+        "6": {
+          "$value": "{color.light.chart.6}"
+        },
+        "7": {
+          "$value": "{color.light.chart.7}"
+        },
+        "8": {
+          "$value": "{color.light.chart.8}"
+        },
+        "9": {
+          "$value": "{color.light.chart.9}"
+        }
+      }
+    },
+    "dark": {
+      "$type": "color",
+      "canvas": {
+        "$value": "{color.dark.neutral.50}"
+      },
+      "surface": {
+        "$value": "{color.dark.neutral.100}"
+      },
+      "elevated": {
+        "$value": "{color.dark.neutral.200}"
+      },
+      "surfaceRaised": {
+        "$value": "{color.dark.alabaster.200}"
+      },
+      "surfaceSunken": {
+        "$value": "#0A0908"
+      },
+      "surfaceInverse": {
+        "$value": "{color.dark.neutral.900}"
+      },
+      "surfaceGlass": {
+        "$value": "rgb(28 26 23 / 0.76)"
+      },
+      "surfaceGlassStrong": {
+        "$value": "rgb(28 26 23 / 0.88)"
+      },
+      "scrim": {
+        "$value": "rgb(0 0 0 / 0.64)"
+      },
+      "borderSubtle": {
+        "$value": "rgb(243 241 235 / 0.10)"
+      },
+      "border": {
+        "$value": "{color.dark.neutral.200}"
+      },
+      "borderStrong": {
+        "$value": "{color.dark.neutral.300}"
+      },
+      "borderFocus": {
+        "$value": "{color.dark.alabaster.700}"
+      },
+      "muted": {
+        "$value": "{color.dark.neutral.600}"
+      },
+      "inkSecondary": {
+        "$value": "{color.dark.neutral.700}"
+      },
+      "inkSubtle": {
+        "$value": "{color.dark.neutral.500}"
+      },
+      "inkInverse": {
+        "$value": "{color.dark.neutral.50}"
+      },
+      "ink": {
+        "$value": "{color.dark.neutral.900}"
+      },
+      "link": {
+        "$value": "{color.dark.cornflower.600}"
+      },
+      "linkHover": {
+        "$value": "{color.dark.cornflower.700}"
+      },
+      "ring": {
+        "$value": "rgb(186 183 174 / 0.42)"
+      },
+      "feedback": {
+        "info": {
+          "accent": {
+            "$value": "{color.dark.cornflower.600}"
+          },
+          "solid": {
+            "$value": "{color.dark.cornflower.600}"
+          },
+          "soft": {
+            "$value": "{color.dark.cornflower.100}"
+          },
+          "border": {
+            "$value": "{color.dark.cornflower.300}"
+          },
+          "text": {
+            "$value": "{color.dark.cornflower.600}"
+          },
+          "ink": {
+            "$value": "{color.dark.alabaster.50}"
+          },
+          "onSolid": {
+            "$value": "{color.dark.alabaster.50}"
+          }
+        },
+        "success": {
+          "accent": {
+            "$value": "{color.dark.mint.600}"
+          },
+          "solid": {
+            "$value": "{color.dark.mint.600}"
+          },
+          "soft": {
+            "$value": "{color.dark.mint.100}"
+          },
+          "border": {
+            "$value": "{color.dark.mint.300}"
+          },
+          "text": {
+            "$value": "{color.dark.mint.600}"
+          },
+          "ink": {
+            "$value": "{color.dark.alabaster.50}"
+          },
+          "onSolid": {
+            "$value": "{color.dark.alabaster.50}"
+          }
+        },
+        "warning": {
+          "accent": {
+            "$value": "{color.dark.caramel.600}"
+          },
+          "solid": {
+            "$value": "{color.dark.caramel.600}"
+          },
+          "soft": {
+            "$value": "{color.dark.caramel.100}"
+          },
+          "border": {
+            "$value": "{color.dark.caramel.300}"
+          },
+          "text": {
+            "$value": "{color.dark.caramel.600}"
+          },
+          "ink": {
+            "$value": "{color.dark.alabaster.50}"
+          },
+          "onSolid": {
+            "$value": "{color.dark.alabaster.50}"
+          }
+        },
+        "danger": {
+          "accent": {
+            "$value": "{color.dark.vermilion.600}"
+          },
+          "solid": {
+            "$value": "{color.dark.vermilion.600}"
+          },
+          "soft": {
+            "$value": "{color.dark.vermilion.100}"
+          },
+          "border": {
+            "$value": "{color.dark.vermilion.300}"
+          },
+          "text": {
+            "$value": "{color.dark.vermilion.600}"
+          },
+          "ink": {
+            "$value": "{color.dark.alabaster.50}"
+          },
+          "onSolid": {
+            "$value": "{color.dark.alabaster.50}"
+          }
+        }
+      },
+      "chart": {
+        "1": {
+          "$value": "{color.dark.chart.1}"
+        },
+        "2": {
+          "$value": "{color.dark.chart.2}"
+        },
+        "3": {
+          "$value": "{color.dark.chart.3}"
+        },
+        "4": {
+          "$value": "{color.dark.chart.4}"
+        },
+        "5": {
+          "$value": "{color.dark.chart.5}"
+        },
+        "6": {
+          "$value": "{color.dark.chart.6}"
+        },
+        "7": {
+          "$value": "{color.dark.chart.7}"
+        },
+        "8": {
+          "$value": "{color.dark.chart.8}"
+        },
+        "9": {
+          "$value": "{color.dark.chart.9}"
+        }
+      }
+    }
+  },
+  "styles": {
+    "light": {
+      "alabaster": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.light.alabaster.700}"
+        },
+        "accentHover": {
+          "$value": "{color.light.alabaster.800}"
+        },
+        "accentActive": {
+          "$value": "{color.light.alabaster.900}"
+        },
+        "solid": {
+          "$value": "{color.light.alabaster.700}"
+        },
+        "solidHover": {
+          "$value": "{color.light.alabaster.800}"
+        },
+        "solidActive": {
+          "$value": "{color.light.alabaster.900}"
+        },
+        "soft": {
+          "$value": "{color.light.alabaster.100}"
+        },
+        "softHover": {
+          "$value": "{color.light.alabaster.200}"
+        },
+        "softActive": {
+          "$value": "{color.light.alabaster.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.light.alabaster.200}"
+        },
+        "border": {
+          "$value": "{color.light.alabaster.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.light.alabaster.400}"
+        },
+        "text": {
+          "$value": "{color.light.alabaster.700}"
+        },
+        "textStrong": {
+          "$value": "{color.light.alabaster.800}"
+        },
+        "ink": {
+          "$value": "#FFFFFF"
+        },
+        "onSolid": {
+          "$value": "#FFFFFF"
+        },
+        "ring": {
+          "$value": "rgb(80 76 65 / 0.34)"
+        }
+      },
+      "opal": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.light.opal.700}"
+        },
+        "accentHover": {
+          "$value": "{color.light.opal.800}"
+        },
+        "accentActive": {
+          "$value": "{color.light.opal.900}"
+        },
+        "solid": {
+          "$value": "{color.light.opal.700}"
+        },
+        "solidHover": {
+          "$value": "{color.light.opal.800}"
+        },
+        "solidActive": {
+          "$value": "{color.light.opal.900}"
+        },
+        "soft": {
+          "$value": "{color.light.opal.100}"
+        },
+        "softHover": {
+          "$value": "{color.light.opal.200}"
+        },
+        "softActive": {
+          "$value": "{color.light.opal.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.light.opal.200}"
+        },
+        "border": {
+          "$value": "{color.light.opal.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.light.opal.400}"
+        },
+        "text": {
+          "$value": "{color.light.opal.700}"
+        },
+        "textStrong": {
+          "$value": "{color.light.opal.800}"
+        },
+        "ink": {
+          "$value": "#FFFFFF"
+        },
+        "onSolid": {
+          "$value": "#FFFFFF"
+        },
+        "ring": {
+          "$value": "rgb(75 73 86 / 0.34)"
+        }
+      },
+      "wisteria": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.light.wisteria.700}"
+        },
+        "accentHover": {
+          "$value": "{color.light.wisteria.800}"
+        },
+        "accentActive": {
+          "$value": "{color.light.wisteria.900}"
+        },
+        "solid": {
+          "$value": "{color.light.wisteria.700}"
+        },
+        "solidHover": {
+          "$value": "{color.light.wisteria.800}"
+        },
+        "solidActive": {
+          "$value": "{color.light.wisteria.900}"
+        },
+        "soft": {
+          "$value": "{color.light.wisteria.100}"
+        },
+        "softHover": {
+          "$value": "{color.light.wisteria.200}"
+        },
+        "softActive": {
+          "$value": "{color.light.wisteria.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.light.wisteria.200}"
+        },
+        "border": {
+          "$value": "{color.light.wisteria.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.light.wisteria.400}"
+        },
+        "text": {
+          "$value": "{color.light.wisteria.700}"
+        },
+        "textStrong": {
+          "$value": "{color.light.wisteria.800}"
+        },
+        "ink": {
+          "$value": "#FFFFFF"
+        },
+        "onSolid": {
+          "$value": "#FFFFFF"
+        },
+        "ring": {
+          "$value": "rgb(76 69 110 / 0.34)"
+        }
+      },
+      "iris": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.light.iris.300}"
+        },
+        "accentHover": {
+          "$value": "{color.light.iris.400}"
+        },
+        "accentActive": {
+          "$value": "{color.light.iris.500}"
+        },
+        "solid": {
+          "$value": "{color.light.iris.700}"
+        },
+        "solidHover": {
+          "$value": "{color.light.iris.800}"
+        },
+        "solidActive": {
+          "$value": "{color.light.iris.900}"
+        },
+        "soft": {
+          "$value": "{color.light.iris.100}"
+        },
+        "softHover": {
+          "$value": "{color.light.iris.200}"
+        },
+        "softActive": {
+          "$value": "{color.light.iris.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.light.iris.200}"
+        },
+        "border": {
+          "$value": "{color.light.iris.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.light.iris.400}"
+        },
+        "text": {
+          "$value": "{color.light.iris.700}"
+        },
+        "textStrong": {
+          "$value": "{color.light.iris.800}"
+        },
+        "ink": {
+          "$value": "{color.light.alabaster.900}"
+        },
+        "onSolid": {
+          "$value": "#FFFFFF"
+        },
+        "ring": {
+          "$value": "rgb(180 172 255 / 0.34)"
+        }
+      },
+      "cornflower": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.light.cornflower.300}"
+        },
+        "accentHover": {
+          "$value": "{color.light.cornflower.400}"
+        },
+        "accentActive": {
+          "$value": "{color.light.cornflower.500}"
+        },
+        "solid": {
+          "$value": "{color.light.cornflower.700}"
+        },
+        "solidHover": {
+          "$value": "{color.light.cornflower.800}"
+        },
+        "solidActive": {
+          "$value": "{color.light.cornflower.900}"
+        },
+        "soft": {
+          "$value": "{color.light.cornflower.100}"
+        },
+        "softHover": {
+          "$value": "{color.light.cornflower.200}"
+        },
+        "softActive": {
+          "$value": "{color.light.cornflower.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.light.cornflower.200}"
+        },
+        "border": {
+          "$value": "{color.light.cornflower.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.light.cornflower.400}"
+        },
+        "text": {
+          "$value": "{color.light.cornflower.700}"
+        },
+        "textStrong": {
+          "$value": "{color.light.cornflower.800}"
+        },
+        "ink": {
+          "$value": "{color.light.alabaster.900}"
+        },
+        "onSolid": {
+          "$value": "#FFFFFF"
+        },
+        "ring": {
+          "$value": "rgb(139 190 255 / 0.34)"
+        }
+      },
+      "aurora": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.light.aurora.300}"
+        },
+        "accentHover": {
+          "$value": "{color.light.aurora.400}"
+        },
+        "accentActive": {
+          "$value": "{color.light.aurora.500}"
+        },
+        "solid": {
+          "$value": "{color.light.aurora.700}"
+        },
+        "solidHover": {
+          "$value": "{color.light.aurora.800}"
+        },
+        "solidActive": {
+          "$value": "{color.light.aurora.900}"
+        },
+        "soft": {
+          "$value": "{color.light.aurora.100}"
+        },
+        "softHover": {
+          "$value": "{color.light.aurora.200}"
+        },
+        "softActive": {
+          "$value": "{color.light.aurora.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.light.aurora.200}"
+        },
+        "border": {
+          "$value": "{color.light.aurora.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.light.aurora.400}"
+        },
+        "text": {
+          "$value": "{color.light.aurora.700}"
+        },
+        "textStrong": {
+          "$value": "{color.light.aurora.800}"
+        },
+        "ink": {
+          "$value": "{color.light.alabaster.900}"
+        },
+        "onSolid": {
+          "$value": "#FFFFFF"
+        },
+        "ring": {
+          "$value": "rgb(103 218 250 / 0.34)"
+        }
+      },
+      "mint": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.light.mint.300}"
+        },
+        "accentHover": {
+          "$value": "{color.light.mint.400}"
+        },
+        "accentActive": {
+          "$value": "{color.light.mint.500}"
+        },
+        "solid": {
+          "$value": "{color.light.mint.700}"
+        },
+        "solidHover": {
+          "$value": "{color.light.mint.800}"
+        },
+        "solidActive": {
+          "$value": "{color.light.mint.900}"
+        },
+        "soft": {
+          "$value": "{color.light.mint.100}"
+        },
+        "softHover": {
+          "$value": "{color.light.mint.200}"
+        },
+        "softActive": {
+          "$value": "{color.light.mint.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.light.mint.200}"
+        },
+        "border": {
+          "$value": "{color.light.mint.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.light.mint.400}"
+        },
+        "text": {
+          "$value": "{color.light.mint.700}"
+        },
+        "textStrong": {
+          "$value": "{color.light.mint.800}"
+        },
+        "ink": {
+          "$value": "{color.light.alabaster.900}"
+        },
+        "onSolid": {
+          "$value": "#FFFFFF"
+        },
+        "ring": {
+          "$value": "rgb(124 227 193 / 0.34)"
+        }
+      },
+      "matcha": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.light.matcha.300}"
+        },
+        "accentHover": {
+          "$value": "{color.light.matcha.400}"
+        },
+        "accentActive": {
+          "$value": "{color.light.matcha.500}"
+        },
+        "solid": {
+          "$value": "{color.light.matcha.700}"
+        },
+        "solidHover": {
+          "$value": "{color.light.matcha.800}"
+        },
+        "solidActive": {
+          "$value": "{color.light.matcha.900}"
+        },
+        "soft": {
+          "$value": "{color.light.matcha.100}"
+        },
+        "softHover": {
+          "$value": "{color.light.matcha.200}"
+        },
+        "softActive": {
+          "$value": "{color.light.matcha.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.light.matcha.200}"
+        },
+        "border": {
+          "$value": "{color.light.matcha.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.light.matcha.400}"
+        },
+        "text": {
+          "$value": "{color.light.matcha.700}"
+        },
+        "textStrong": {
+          "$value": "{color.light.matcha.800}"
+        },
+        "ink": {
+          "$value": "{color.light.alabaster.900}"
+        },
+        "onSolid": {
+          "$value": "#FFFFFF"
+        },
+        "ring": {
+          "$value": "rgb(181 224 163 / 0.34)"
+        }
+      },
+      "sunbeam": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.light.sunbeam.300}"
+        },
+        "accentHover": {
+          "$value": "{color.light.sunbeam.400}"
+        },
+        "accentActive": {
+          "$value": "{color.light.sunbeam.500}"
+        },
+        "solid": {
+          "$value": "{color.light.sunbeam.800}"
+        },
+        "solidHover": {
+          "$value": "{color.light.sunbeam.900}"
+        },
+        "solidActive": {
+          "$value": "{color.light.sunbeam.900}"
+        },
+        "soft": {
+          "$value": "{color.light.sunbeam.100}"
+        },
+        "softHover": {
+          "$value": "{color.light.sunbeam.200}"
+        },
+        "softActive": {
+          "$value": "{color.light.sunbeam.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.light.sunbeam.200}"
+        },
+        "border": {
+          "$value": "{color.light.sunbeam.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.light.sunbeam.400}"
+        },
+        "text": {
+          "$value": "{color.light.sunbeam.800}"
+        },
+        "textStrong": {
+          "$value": "{color.light.sunbeam.900}"
+        },
+        "ink": {
+          "$value": "{color.light.alabaster.900}"
+        },
+        "onSolid": {
+          "$value": "#FFFFFF"
+        },
+        "ring": {
+          "$value": "rgb(255 233 137 / 0.34)"
+        }
+      },
+      "caramel": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.light.caramel.300}"
+        },
+        "accentHover": {
+          "$value": "{color.light.caramel.400}"
+        },
+        "accentActive": {
+          "$value": "{color.light.caramel.500}"
+        },
+        "solid": {
+          "$value": "{color.light.caramel.700}"
+        },
+        "solidHover": {
+          "$value": "{color.light.caramel.800}"
+        },
+        "solidActive": {
+          "$value": "{color.light.caramel.900}"
+        },
+        "soft": {
+          "$value": "{color.light.caramel.100}"
+        },
+        "softHover": {
+          "$value": "{color.light.caramel.200}"
+        },
+        "softActive": {
+          "$value": "{color.light.caramel.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.light.caramel.200}"
+        },
+        "border": {
+          "$value": "{color.light.caramel.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.light.caramel.400}"
+        },
+        "text": {
+          "$value": "{color.light.caramel.700}"
+        },
+        "textStrong": {
+          "$value": "{color.light.caramel.800}"
+        },
+        "ink": {
+          "$value": "{color.light.alabaster.900}"
+        },
+        "onSolid": {
+          "$value": "#FFFFFF"
+        },
+        "ring": {
+          "$value": "rgb(245 181 108 / 0.34)"
+        }
+      },
+      "vermilion": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.light.vermilion.300}"
+        },
+        "accentHover": {
+          "$value": "{color.light.vermilion.400}"
+        },
+        "accentActive": {
+          "$value": "{color.light.vermilion.500}"
+        },
+        "solid": {
+          "$value": "{color.light.vermilion.700}"
+        },
+        "solidHover": {
+          "$value": "{color.light.vermilion.800}"
+        },
+        "solidActive": {
+          "$value": "{color.light.vermilion.900}"
+        },
+        "soft": {
+          "$value": "{color.light.vermilion.100}"
+        },
+        "softHover": {
+          "$value": "{color.light.vermilion.200}"
+        },
+        "softActive": {
+          "$value": "{color.light.vermilion.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.light.vermilion.200}"
+        },
+        "border": {
+          "$value": "{color.light.vermilion.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.light.vermilion.400}"
+        },
+        "text": {
+          "$value": "{color.light.vermilion.700}"
+        },
+        "textStrong": {
+          "$value": "{color.light.vermilion.800}"
+        },
+        "ink": {
+          "$value": "{color.light.alabaster.900}"
+        },
+        "onSolid": {
+          "$value": "#FFFFFF"
+        },
+        "ring": {
+          "$value": "rgb(255 157 147 / 0.34)"
+        }
+      },
+      "bubblegum": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.light.bubblegum.300}"
+        },
+        "accentHover": {
+          "$value": "{color.light.bubblegum.400}"
+        },
+        "accentActive": {
+          "$value": "{color.light.bubblegum.500}"
+        },
+        "solid": {
+          "$value": "{color.light.bubblegum.700}"
+        },
+        "solidHover": {
+          "$value": "{color.light.bubblegum.800}"
+        },
+        "solidActive": {
+          "$value": "{color.light.bubblegum.900}"
+        },
+        "soft": {
+          "$value": "{color.light.bubblegum.100}"
+        },
+        "softHover": {
+          "$value": "{color.light.bubblegum.200}"
+        },
+        "softActive": {
+          "$value": "{color.light.bubblegum.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.light.bubblegum.200}"
+        },
+        "border": {
+          "$value": "{color.light.bubblegum.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.light.bubblegum.400}"
+        },
+        "text": {
+          "$value": "{color.light.bubblegum.700}"
+        },
+        "textStrong": {
+          "$value": "{color.light.bubblegum.800}"
+        },
+        "ink": {
+          "$value": "{color.light.alabaster.900}"
+        },
+        "onSolid": {
+          "$value": "#FFFFFF"
+        },
+        "ring": {
+          "$value": "rgb(255 153 191 / 0.34)"
+        }
+      }
+    },
+    "dark": {
+      "alabaster": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.dark.alabaster.700}"
+        },
+        "accentHover": {
+          "$value": "{color.dark.alabaster.800}"
+        },
+        "accentActive": {
+          "$value": "{color.dark.alabaster.600}"
+        },
+        "solid": {
+          "$value": "{color.dark.alabaster.700}"
+        },
+        "solidHover": {
+          "$value": "{color.dark.alabaster.800}"
+        },
+        "solidActive": {
+          "$value": "{color.dark.alabaster.600}"
+        },
+        "soft": {
+          "$value": "{color.dark.alabaster.100}"
+        },
+        "softHover": {
+          "$value": "{color.dark.alabaster.200}"
+        },
+        "softActive": {
+          "$value": "{color.dark.alabaster.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.dark.alabaster.200}"
+        },
+        "border": {
+          "$value": "{color.dark.alabaster.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.dark.alabaster.400}"
+        },
+        "text": {
+          "$value": "{color.dark.alabaster.700}"
+        },
+        "textStrong": {
+          "$value": "{color.dark.alabaster.800}"
+        },
+        "ink": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "onSolid": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "ring": {
+          "$value": "rgb(186 183 174 / 0.42)"
+        }
+      },
+      "opal": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.dark.opal.700}"
+        },
+        "accentHover": {
+          "$value": "{color.dark.opal.800}"
+        },
+        "accentActive": {
+          "$value": "{color.dark.opal.600}"
+        },
+        "solid": {
+          "$value": "{color.dark.opal.700}"
+        },
+        "solidHover": {
+          "$value": "{color.dark.opal.800}"
+        },
+        "solidActive": {
+          "$value": "{color.dark.opal.600}"
+        },
+        "soft": {
+          "$value": "{color.dark.opal.100}"
+        },
+        "softHover": {
+          "$value": "{color.dark.opal.200}"
+        },
+        "softActive": {
+          "$value": "{color.dark.opal.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.dark.opal.200}"
+        },
+        "border": {
+          "$value": "{color.dark.opal.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.dark.opal.400}"
+        },
+        "text": {
+          "$value": "{color.dark.opal.700}"
+        },
+        "textStrong": {
+          "$value": "{color.dark.opal.800}"
+        },
+        "ink": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "onSolid": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "ring": {
+          "$value": "rgb(184 182 194 / 0.42)"
+        }
+      },
+      "wisteria": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.dark.wisteria.700}"
+        },
+        "accentHover": {
+          "$value": "{color.dark.wisteria.800}"
+        },
+        "accentActive": {
+          "$value": "{color.dark.wisteria.600}"
+        },
+        "solid": {
+          "$value": "{color.dark.wisteria.700}"
+        },
+        "solidHover": {
+          "$value": "{color.dark.wisteria.800}"
+        },
+        "solidActive": {
+          "$value": "{color.dark.wisteria.600}"
+        },
+        "soft": {
+          "$value": "{color.dark.wisteria.100}"
+        },
+        "softHover": {
+          "$value": "{color.dark.wisteria.200}"
+        },
+        "softActive": {
+          "$value": "{color.dark.wisteria.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.dark.wisteria.200}"
+        },
+        "border": {
+          "$value": "{color.dark.wisteria.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.dark.wisteria.400}"
+        },
+        "text": {
+          "$value": "{color.dark.wisteria.700}"
+        },
+        "textStrong": {
+          "$value": "{color.dark.wisteria.800}"
+        },
+        "ink": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "onSolid": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "ring": {
+          "$value": "rgb(191 186 212 / 0.42)"
+        }
+      },
+      "iris": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.dark.iris.600}"
+        },
+        "accentHover": {
+          "$value": "{color.dark.iris.700}"
+        },
+        "accentActive": {
+          "$value": "{color.dark.iris.500}"
+        },
+        "solid": {
+          "$value": "{color.dark.iris.600}"
+        },
+        "solidHover": {
+          "$value": "{color.dark.iris.700}"
+        },
+        "solidActive": {
+          "$value": "{color.dark.iris.500}"
+        },
+        "soft": {
+          "$value": "{color.dark.iris.100}"
+        },
+        "softHover": {
+          "$value": "{color.dark.iris.200}"
+        },
+        "softActive": {
+          "$value": "{color.dark.iris.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.dark.iris.200}"
+        },
+        "border": {
+          "$value": "{color.dark.iris.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.dark.iris.400}"
+        },
+        "text": {
+          "$value": "{color.dark.iris.600}"
+        },
+        "textStrong": {
+          "$value": "{color.dark.iris.700}"
+        },
+        "ink": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "onSolid": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "ring": {
+          "$value": "rgb(162 159 219 / 0.42)"
+        }
+      },
+      "cornflower": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.dark.cornflower.600}"
+        },
+        "accentHover": {
+          "$value": "{color.dark.cornflower.700}"
+        },
+        "accentActive": {
+          "$value": "{color.dark.cornflower.500}"
+        },
+        "solid": {
+          "$value": "{color.dark.cornflower.600}"
+        },
+        "solidHover": {
+          "$value": "{color.dark.cornflower.700}"
+        },
+        "solidActive": {
+          "$value": "{color.dark.cornflower.500}"
+        },
+        "soft": {
+          "$value": "{color.dark.cornflower.100}"
+        },
+        "softHover": {
+          "$value": "{color.dark.cornflower.200}"
+        },
+        "softActive": {
+          "$value": "{color.dark.cornflower.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.dark.cornflower.200}"
+        },
+        "border": {
+          "$value": "{color.dark.cornflower.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.dark.cornflower.400}"
+        },
+        "text": {
+          "$value": "{color.dark.cornflower.600}"
+        },
+        "textStrong": {
+          "$value": "{color.dark.cornflower.700}"
+        },
+        "ink": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "onSolid": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "ring": {
+          "$value": "rgb(134 175 223 / 0.42)"
+        }
+      },
+      "aurora": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.dark.aurora.600}"
+        },
+        "accentHover": {
+          "$value": "{color.dark.aurora.700}"
+        },
+        "accentActive": {
+          "$value": "{color.dark.aurora.500}"
+        },
+        "solid": {
+          "$value": "{color.dark.aurora.600}"
+        },
+        "solidHover": {
+          "$value": "{color.dark.aurora.700}"
+        },
+        "solidActive": {
+          "$value": "{color.dark.aurora.500}"
+        },
+        "soft": {
+          "$value": "{color.dark.aurora.100}"
+        },
+        "softHover": {
+          "$value": "{color.dark.aurora.200}"
+        },
+        "softActive": {
+          "$value": "{color.dark.aurora.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.dark.aurora.200}"
+        },
+        "border": {
+          "$value": "{color.dark.aurora.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.dark.aurora.400}"
+        },
+        "text": {
+          "$value": "{color.dark.aurora.600}"
+        },
+        "textStrong": {
+          "$value": "{color.dark.aurora.700}"
+        },
+        "ink": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "onSolid": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "ring": {
+          "$value": "rgb(128 194 211 / 0.42)"
+        }
+      },
+      "mint": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.dark.mint.600}"
+        },
+        "accentHover": {
+          "$value": "{color.dark.mint.700}"
+        },
+        "accentActive": {
+          "$value": "{color.dark.mint.500}"
+        },
+        "solid": {
+          "$value": "{color.dark.mint.600}"
+        },
+        "solidHover": {
+          "$value": "{color.dark.mint.700}"
+        },
+        "solidActive": {
+          "$value": "{color.dark.mint.500}"
+        },
+        "soft": {
+          "$value": "{color.dark.mint.100}"
+        },
+        "softHover": {
+          "$value": "{color.dark.mint.200}"
+        },
+        "softActive": {
+          "$value": "{color.dark.mint.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.dark.mint.200}"
+        },
+        "border": {
+          "$value": "{color.dark.mint.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.dark.mint.400}"
+        },
+        "text": {
+          "$value": "{color.dark.mint.600}"
+        },
+        "textStrong": {
+          "$value": "{color.dark.mint.700}"
+        },
+        "ink": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "onSolid": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "ring": {
+          "$value": "rgb(139 199 177 / 0.42)"
+        }
+      },
+      "matcha": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.dark.matcha.600}"
+        },
+        "accentHover": {
+          "$value": "{color.dark.matcha.700}"
+        },
+        "accentActive": {
+          "$value": "{color.dark.matcha.500}"
+        },
+        "solid": {
+          "$value": "{color.dark.matcha.600}"
+        },
+        "solidHover": {
+          "$value": "{color.dark.matcha.700}"
+        },
+        "solidActive": {
+          "$value": "{color.dark.matcha.500}"
+        },
+        "soft": {
+          "$value": "{color.dark.matcha.100}"
+        },
+        "softHover": {
+          "$value": "{color.dark.matcha.200}"
+        },
+        "softActive": {
+          "$value": "{color.dark.matcha.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.dark.matcha.200}"
+        },
+        "border": {
+          "$value": "{color.dark.matcha.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.dark.matcha.400}"
+        },
+        "text": {
+          "$value": "{color.dark.matcha.600}"
+        },
+        "textStrong": {
+          "$value": "{color.dark.matcha.700}"
+        },
+        "ink": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "onSolid": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "ring": {
+          "$value": "rgb(168 197 156 / 0.42)"
+        }
+      },
+      "sunbeam": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.dark.sunbeam.600}"
+        },
+        "accentHover": {
+          "$value": "{color.dark.sunbeam.700}"
+        },
+        "accentActive": {
+          "$value": "{color.dark.sunbeam.500}"
+        },
+        "solid": {
+          "$value": "{color.dark.sunbeam.600}"
+        },
+        "solidHover": {
+          "$value": "{color.dark.sunbeam.700}"
+        },
+        "solidActive": {
+          "$value": "{color.dark.sunbeam.500}"
+        },
+        "soft": {
+          "$value": "{color.dark.sunbeam.100}"
+        },
+        "softHover": {
+          "$value": "{color.dark.sunbeam.200}"
+        },
+        "softActive": {
+          "$value": "{color.dark.sunbeam.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.dark.sunbeam.200}"
+        },
+        "border": {
+          "$value": "{color.dark.sunbeam.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.dark.sunbeam.400}"
+        },
+        "text": {
+          "$value": "{color.dark.sunbeam.600}"
+        },
+        "textStrong": {
+          "$value": "{color.dark.sunbeam.700}"
+        },
+        "ink": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "onSolid": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "ring": {
+          "$value": "rgb(218 204 145 / 0.42)"
+        }
+      },
+      "caramel": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.dark.caramel.600}"
+        },
+        "accentHover": {
+          "$value": "{color.dark.caramel.700}"
+        },
+        "accentActive": {
+          "$value": "{color.dark.caramel.500}"
+        },
+        "solid": {
+          "$value": "{color.dark.caramel.600}"
+        },
+        "solidHover": {
+          "$value": "{color.dark.caramel.700}"
+        },
+        "solidActive": {
+          "$value": "{color.dark.caramel.500}"
+        },
+        "soft": {
+          "$value": "{color.dark.caramel.100}"
+        },
+        "softHover": {
+          "$value": "{color.dark.caramel.200}"
+        },
+        "softActive": {
+          "$value": "{color.dark.caramel.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.dark.caramel.200}"
+        },
+        "border": {
+          "$value": "{color.dark.caramel.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.dark.caramel.400}"
+        },
+        "text": {
+          "$value": "{color.dark.caramel.600}"
+        },
+        "textStrong": {
+          "$value": "{color.dark.caramel.700}"
+        },
+        "ink": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "onSolid": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "ring": {
+          "$value": "rgb(213 167 120 / 0.42)"
+        }
+      },
+      "vermilion": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.dark.vermilion.600}"
+        },
+        "accentHover": {
+          "$value": "{color.dark.vermilion.700}"
+        },
+        "accentActive": {
+          "$value": "{color.dark.vermilion.500}"
+        },
+        "solid": {
+          "$value": "{color.dark.vermilion.600}"
+        },
+        "solidHover": {
+          "$value": "{color.dark.vermilion.700}"
+        },
+        "solidActive": {
+          "$value": "{color.dark.vermilion.500}"
+        },
+        "soft": {
+          "$value": "{color.dark.vermilion.100}"
+        },
+        "softHover": {
+          "$value": "{color.dark.vermilion.200}"
+        },
+        "softActive": {
+          "$value": "{color.dark.vermilion.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.dark.vermilion.200}"
+        },
+        "border": {
+          "$value": "{color.dark.vermilion.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.dark.vermilion.400}"
+        },
+        "text": {
+          "$value": "{color.dark.vermilion.600}"
+        },
+        "textStrong": {
+          "$value": "{color.dark.vermilion.700}"
+        },
+        "ink": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "onSolid": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "ring": {
+          "$value": "rgb(213 148 140 / 0.42)"
+        }
+      },
+      "bubblegum": {
+        "$type": "color",
+        "accent": {
+          "$value": "{color.dark.bubblegum.600}"
+        },
+        "accentHover": {
+          "$value": "{color.dark.bubblegum.700}"
+        },
+        "accentActive": {
+          "$value": "{color.dark.bubblegum.500}"
+        },
+        "solid": {
+          "$value": "{color.dark.bubblegum.600}"
+        },
+        "solidHover": {
+          "$value": "{color.dark.bubblegum.700}"
+        },
+        "solidActive": {
+          "$value": "{color.dark.bubblegum.500}"
+        },
+        "soft": {
+          "$value": "{color.dark.bubblegum.100}"
+        },
+        "softHover": {
+          "$value": "{color.dark.bubblegum.200}"
+        },
+        "softActive": {
+          "$value": "{color.dark.bubblegum.300}"
+        },
+        "borderSubtle": {
+          "$value": "{color.dark.bubblegum.200}"
+        },
+        "border": {
+          "$value": "{color.dark.bubblegum.300}"
+        },
+        "borderStrong": {
+          "$value": "{color.dark.bubblegum.400}"
+        },
+        "text": {
+          "$value": "{color.dark.bubblegum.600}"
+        },
+        "textStrong": {
+          "$value": "{color.dark.bubblegum.700}"
+        },
+        "ink": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "onSolid": {
+          "$value": "{color.dark.alabaster.50}"
+        },
+        "ring": {
+          "$value": "rgb(215 150 172 / 0.42)"
+        }
+      }
+    }
+  }
+}

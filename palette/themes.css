@@ -1,0 +1,2616 @@
+/* ===========================================================================
+ * Satin Prism — Universal Dual Light & Dark 12-Style Theme System
+ * Default Base: Alabaster (01/12)
+ * Styles: Alabaster, Opal, Wisteria, Iris, Cornflower, Aurora,
+ *         Mint, Matcha, Sunbeam, Caramel, Vermilion, Bubblegum
+ *
+ * Architecture:
+ *   - All 12 families are symmetric color styles (not fixed status silos).
+ *   - Light Mode follows Macaron aesthetics (luminous pastel-confectionery
+ *     accents paired with crisp high-contrast ink; 50 lightest -> 900 deepest).
+ *   - Dark Mode follows Morandi aesthetics (velvety muted chroma for zero
+ *     halation and universal WCAG AAA legibility; 50 obsidian -> 900 highlight).
+ *   - Pure CSS custom properties + color-scheme only (zero element resets or
+ *     side effects; drop-in safe for plain CSS, Tailwind, React, Vue, Svelte,
+ *     Shadow DOM, and desktop WebViews).
+ *
+ * Usage:
+ *   - Theme mode (nestable on <html> or any container):
+ *       Light (default) : :root | data-theme="light" | :root.light | .theme-light
+ *       Dark            : data-theme="dark" | :root.dark | .theme-dark
+ *       Auto (OS pref)  : data-theme="auto" | data-theme="system" | .theme-auto
+ *   - Neutral canvas base (optional; defaults to alabaster):
+ *       data-base="alabaster" | "opal" | "wisteria"
+ *   - Color style scope (works across Light, Dark, Auto, and nested themes):
+ *       data-style="<slug>" on <html> or any container/component
+ *   - Alpha composition:
+ *       rgb(var(--style-accent-rgb) / 0.18)  (CSS Color 4 & Tailwind <alpha-value>)
+ *
+ * Sections:
+ *   1. Explicit Mode-Pinned Primitives, RGB Channels & OKLCH Anchors (:root)
+ *   2. Light Mode Theme (Default — Macaron Light)
+ *   3. Dark Mode Theme (Morandi Dark — Explicit & OS Auto)
+ *   4. Neutral Canvas Base Overrides (data-base)
+ *   5. Symmetric 12-Style Scopes (data-style)
+ *   6. High-Contrast Preference Adjustments (@media prefers-contrast: more)
+ * =========================================================================== */
+
+/* ---------------------------------------------------------------------------
+ * 1. Explicit Mode-Pinned Primitives, RGB Channels & OKLCH Anchors (:root)
+ * --------------------------------------------------------------------------- */
+:root {
+  /* ---- Light Mode 12-Style Ramps (50-900) ---- */
+  /* 01/12 Alabaster Light — anchor: 50 */
+  --alabaster-light-50: #F8F7F2; /* oklch(97.6% 0.007 97) */
+  --alabaster-light-100: #EDEBE3; /* oklch(93.9% 0.011 95) */
+  --alabaster-light-200: #DEDBD1; /* oklch(89.1% 0.014 93) */
+  --alabaster-light-300: #C7C4B8; /* oklch(81.9% 0.017 95) */
+  --alabaster-light-400: #ABA79A; /* oklch(72.8% 0.019 93) */
+  --alabaster-light-500: #8C887B; /* oklch(62.6% 0.020 93) */
+  --alabaster-light-600: #6C685C; /* oklch(51.7% 0.019 92) */
+  --alabaster-light-700: #504C41; /* oklch(41.7% 0.018 90) */
+  --alabaster-light-800: #35322A; /* oklch(31.8% 0.014 90) */
+  --alabaster-light-900: #201E19; /* oklch(23.5% 0.010 89) */
+  /* 02/12 Opal Light — anchor: 50 */
+  --opal-light-50: #F7F3FF; /* oklch(97.1% 0.016 301) */
+  --opal-light-100: #ECE9F6; /* oklch(94.0% 0.018 297) */
+  --opal-light-200: #DBD7E7; /* oklch(88.7% 0.022 297) */
+  --opal-light-300: #C4C0D0; /* oklch(81.6% 0.023 297) */
+  --opal-light-400: #A6A3B4; /* oklch(72.3% 0.025 294) */
+  --opal-light-500: #878494; /* oklch(62.1% 0.024 294) */
+  --opal-light-600: #676574; /* oklch(51.4% 0.024 292) */
+  --opal-light-700: #4B4956; /* oklch(41.2% 0.022 292) */
+  --opal-light-800: #302F3A; /* oklch(31.1% 0.020 289) */
+  --opal-light-900: #1A1922; /* oklch(21.9% 0.018 290) */
+  /* 03/12 Wisteria Light — anchor: 200 */
+  --wisteria-light-50: #F6F4FF; /* oklch(97.2% 0.015 294) */
+  --wisteria-light-100: #ECE7FF; /* oklch(93.9% 0.033 295) */
+  --wisteria-light-200: #DDD5FF; /* oklch(89.3% 0.058 294) */
+  --wisteria-light-300: #C6BCED; /* oklch(82.0% 0.069 294) */
+  --wisteria-light-400: #A99FD2; /* oklch(72.9% 0.074 293) */
+  --wisteria-light-500: #8980B2; /* oklch(62.7% 0.075 292) */
+  --wisteria-light-600: #69618F; /* oklch(51.9% 0.072 292) */
+  --wisteria-light-700: #4C456E; /* oklch(41.6% 0.068 291) */
+  --wisteria-light-800: #322C4E; /* oklch(31.6% 0.060 291) */
+  --wisteria-light-900: #1B1631; /* oklch(22.2% 0.052 290) */
+  /* 04/12 Iris Light — anchor: 300 */
+  --iris-light-50: #F5F5FF; /* oklch(97.3% 0.013 286) */
+  --iris-light-100: #E6E6FF; /* oklch(93.2% 0.034 286) */
+  --iris-light-200: #D0CDFF; /* oklch(86.7% 0.069 288) */
+  --iris-light-300: #B4ACFF; /* oklch(78.2% 0.117 288) */
+  --iris-light-400: #9B87FF; /* oklch(69.5% 0.171 289) */
+  --iris-light-500: #8168E2; /* oklch(60.1% 0.178 289) */
+  --iris-light-600: #684EBD; /* oklch(51.0% 0.167 290) */
+  --iris-light-700: #503797; /* oklch(42.1% 0.150 290) */
+  --iris-light-800: #38226E; /* oklch(32.8% 0.125 291) */
+  --iris-light-900: #211145; /* oklch(23.6% 0.092 292) */
+  /* 05/12 Cornflower Light — anchor: 300 */
+  --cornflower-light-50: #F1F7FF; /* oklch(97.4% 0.012 256) */
+  --cornflower-light-100: #D9EAFF; /* oklch(93.1% 0.034 254) */
+  --cornflower-light-200: #B7D7FF; /* oklch(86.9% 0.065 254) */
+  --cornflower-light-300: #8BBEFF; /* oklch(79.1% 0.108 255) */
+  --cornflower-light-400: #5D9FFA; /* oklch(70.0% 0.150 257) */
+  --cornflower-light-500: #3F81DD; /* oklch(60.6% 0.155 257) */
+  --cornflower-light-600: #2C64B9; /* oklch(51.2% 0.147 259) */
+  --cornflower-light-700: #1C4A93; /* oklch(42.1% 0.131 259) */
+  --cornflower-light-800: #10316C; /* oklch(32.8% 0.110 261) */
+  --cornflower-light-900: #071C44; /* oklch(23.8% 0.080 262) */
+  /* 06/12 Aurora Light — anchor: 300 */
+  --aurora-light-50: #EBFBFF; /* oklch(97.7% 0.018 214) */
+  --aurora-light-100: #CCF4FE; /* oklch(94.2% 0.043 215) */
+  --aurora-light-200: #A1E9FD; /* oklch(89.3% 0.076 217) */
+  --aurora-light-300: #67DAFA; /* oklch(83.4% 0.113 219) */
+  --aurora-light-400: #2ABFE5; /* oklch(74.7% 0.128 220) */
+  --aurora-light-500: #009FC3; /* oklch(65.1% 0.120 222) */
+  --aurora-light-600: #007F9E; /* oklch(55.3% 0.103 223) */
+  --aurora-light-700: #00607A; /* oklch(45.5% 0.086 225) */
+  --aurora-light-800: #004357; /* oklch(35.6% 0.068 226) */
+  --aurora-light-900: #002836; /* oklch(25.8% 0.050 227) */
+  /* 07/12 Mint Light — anchor: 300 */
+  --mint-light-50: #ECFCF5; /* oklch(97.7% 0.019 168) */
+  --mint-light-100: #D3F6E7; /* oklch(94.4% 0.041 168) */
+  --mint-light-200: #ADEED5; /* oklch(89.9% 0.074 169) */
+  --mint-light-300: #7CE3C1; /* oklch(84.4% 0.109 170) */
+  --mint-light-400: #49CAA6; /* oklch(75.9% 0.125 171) */
+  --mint-light-500: #15AB8B; /* oklch(66.2% 0.124 173) */
+  --mint-light-600: #008870; /* oklch(55.9% 0.106 174) */
+  --mint-light-700: #006756; /* oklch(45.9% 0.086 176) */
+  --mint-light-800: #00483C; /* oklch(35.9% 0.067 177) */
+  --mint-light-900: #002B24; /* oklch(25.9% 0.047 179) */
+  /* 08/12 Matcha Light — anchor: 300 */
+  --matcha-light-50: #F5FDF1; /* oklch(98.5% 0.018 135) */
+  --matcha-light-100: #E5F6DD; /* oklch(95.4% 0.038 135) */
+  --matcha-light-200: #CFEDC1; /* oklch(91.3% 0.067 136) */
+  --matcha-light-300: #B5E0A3; /* oklch(86.1% 0.094 137) */
+  --matcha-light-400: #97C786; /* oklch(77.9% 0.103 138) */
+  --matcha-light-500: #77AA6A; /* oklch(68.6% 0.106 139) */
+  --matcha-light-600: #5A8950; /* oklch(58.1% 0.098 140) */
+  --matcha-light-700: #3E6938; /* oklch(47.6% 0.090 141) */
+  --matcha-light-800: #274A25; /* oklch(37.2% 0.074 143) */
+  --matcha-light-900: #132D14; /* oklch(26.9% 0.055 145) */
+  /* 09/12 Sunbeam Light — anchor: 300 */
+  --sunbeam-light-50: #FFFCEE; /* oklch(99.0% 0.019 97) */
+  --sunbeam-light-100: #FDF7D5; /* oklch(97.2% 0.045 99) */
+  --sunbeam-light-200: #FEF1B1; /* oklch(95.3% 0.082 98) */
+  --sunbeam-light-300: #FFE989; /* oklch(93.2% 0.119 97) */
+  --sunbeam-light-400: #F5DA6C; /* oklch(88.9% 0.133 96) */
+  --sunbeam-light-500: #E1C24D; /* oklch(81.9% 0.138 94) */
+  --sunbeam-light-600: #C5A533; /* oklch(73.1% 0.132 93) */
+  --sunbeam-light-700: #A48519; /* oklch(62.8% 0.121 91) */
+  --sunbeam-light-800: #7F6402; /* oklch(51.6% 0.105 90) */
+  --sunbeam-light-900: #554000; /* oklch(38.4% 0.078 88) */
+  /* 10/12 Caramel Light — anchor: 300 */
+  --caramel-light-50: #FFF7ED; /* oklch(98.0% 0.016 74) */
+  --caramel-light-100: #FFE9CE; /* oklch(94.5% 0.043 73) */
+  --caramel-light-200: #FED3A3; /* oklch(89.2% 0.079 70) */
+  --caramel-light-300: #F5B56C; /* oklch(81.8% 0.117 69) */
+  --caramel-light-400: #DF9440; /* oklch(72.7% 0.133 66) */
+  --caramel-light-500: #C27517; /* oklch(63.2% 0.136 64) */
+  --caramel-light-600: #9F5900; /* oklch(53.4% 0.124 61) */
+  --caramel-light-700: #7B4100; /* oklch(43.9% 0.104 59) */
+  --caramel-light-800: #582B00; /* oklch(34.3% 0.083 57) */
+  --caramel-light-900: #371700; /* oklch(24.8% 0.062 54) */
+  /* 11/12 Vermilion Light — anchor: 300 */
+  --vermilion-light-50: #FFF5F4; /* oklch(97.8% 0.011 24) */
+  --vermilion-light-100: #FFE2DE; /* oklch(93.5% 0.033 27) */
+  --vermilion-light-200: #FFC6BF; /* oklch(87.5% 0.066 27) */
+  --vermilion-light-300: #FF9D93; /* oklch(79.4% 0.119 26) */
+  --vermilion-light-400: #F47269; /* oklch(70.5% 0.162 26) */
+  --vermilion-light-500: #D84C48; /* oklch(60.8% 0.177 25) */
+  --vermilion-light-600: #B32F31; /* oklch(51.1% 0.169 25) */
+  --vermilion-light-700: #8D181F; /* oklch(41.9% 0.151 24) */
+  --vermilion-light-800: #660A12; /* oklch(32.9% 0.123 24) */
+  --vermilion-light-900: #400207; /* oklch(23.7% 0.092 23) */
+  /* 12/12 Bubblegum Light — anchor: 300 */
+  --bubblegum-light-50: #FFF4F8; /* oklch(97.7% 0.013 353) */
+  --bubblegum-light-100: #FFDFEA; /* oklch(93.3% 0.038 355) */
+  --bubblegum-light-200: #FFC3D8; /* oklch(87.7% 0.073 356) */
+  --bubblegum-light-300: #FF99BF; /* oklch(79.9% 0.129 357) */
+  --bubblegum-light-400: #F66BA3; /* oklch(71.3% 0.179 357) */
+  --bubblegum-light-500: #D84985; /* oklch(61.9% 0.186 358) */
+  --bubblegum-light-600: #B52C67; /* oklch(52.5% 0.179 359) */
+  --bubblegum-light-700: #8F144B; /* oklch(43.0% 0.160 1) */
+  --bubblegum-light-800: #680232; /* oklch(33.6% 0.134 2) */
+  --bubblegum-light-900: #41001B; /* oklch(24.2% 0.097 3) */
+
+  /* ---- Dark Mode 12-Style Ramps (50-900) ---- */
+  /* 01/12 Alabaster Dark — anchor: 50 */
+  --alabaster-dark-50: #12110F; /* oklch(17.8% 0.004 85) */
+  --alabaster-dark-100: #1C1A17; /* oklch(21.9% 0.007 78) */
+  --alabaster-dark-200: #27241F; /* oklch(26.2% 0.010 81) */
+  --alabaster-dark-300: #37342C; /* oklch(32.5% 0.014 90) */
+  --alabaster-dark-400: #514E43; /* oklch(42.3% 0.018 94) */
+  --alabaster-dark-500: #716D62; /* oklch(53.5% 0.017 90) */
+  --alabaster-dark-600: #969388; /* oklch(66.3% 0.016 94) */
+  --alabaster-dark-700: #BAB7AE; /* oklch(77.9% 0.013 92) */
+  --alabaster-dark-800: #DAD8D1; /* oklch(88.2% 0.010 94) */
+  --alabaster-dark-900: #F3F1EB; /* oklch(95.8% 0.008 91) */
+  /* 02/12 Opal Dark — anchor: 50 */
+  --opal-dark-50: #110E1B; /* oklch(17.5% 0.027 294) */
+  --opal-dark-100: #171622; /* oklch(20.7% 0.024 288) */
+  --opal-dark-200: #22202F; /* oklch(25.3% 0.028 290) */
+  --opal-dark-300: #343141; /* oklch(32.3% 0.028 293) */
+  --opal-dark-400: #4E4B5B; /* oklch(42.2% 0.027 294) */
+  --opal-dark-500: #6E6C7C; /* oklch(53.9% 0.025 291) */
+  --opal-dark-600: #9491A0; /* oklch(66.4% 0.022 295) */
+  --opal-dark-700: #B8B6C2; /* oklch(78.2% 0.017 294) */
+  --opal-dark-800: #D9D7DF; /* oklch(88.3% 0.011 298) */
+  --opal-dark-900: #F1EFF5; /* oklch(95.5% 0.008 301) */
+  /* 03/12 Wisteria Dark — anchor: 200 */
+  --wisteria-dark-50: #100D1F; /* oklch(17.4% 0.037 290) */
+  --wisteria-dark-100: #1A162C; /* oklch(21.7% 0.043 291) */
+  --wisteria-dark-200: #26213D; /* oklch(26.8% 0.051 291) */
+  --wisteria-dark-300: #393453; /* oklch(34.5% 0.054 291) */
+  --wisteria-dark-400: #554F71; /* oklch(44.7% 0.055 292) */
+  --wisteria-dark-500: #777193; /* oklch(56.7% 0.052 293) */
+  --wisteria-dark-600: #9D97B7; /* oklch(69.2% 0.047 294) */
+  --wisteria-dark-700: #BFBAD4; /* oklch(80.1% 0.037 294) */
+  --wisteria-dark-800: #DBD8EA; /* oklch(89.0% 0.025 294) */
+  --wisteria-dark-900: #F0EEF8; /* oklch(95.4% 0.013 295) */
+  /* 04/12 Iris Dark — anchor: 600 */
+  --iris-dark-50: #100E1A; /* oklch(17.3% 0.025 291) */
+  --iris-dark-100: #1A162A; /* oklch(21.6% 0.039 292) */
+  --iris-dark-200: #282340; /* oklch(27.7% 0.053 290) */
+  --iris-dark-300: #3C365F; /* oklch(35.9% 0.070 289) */
+  --iris-dark-400: #595287; /* oklch(46.9% 0.085 289) */
+  --iris-dark-500: #7C77B4; /* oklch(59.8% 0.092 287) */
+  --iris-dark-600: #A29FDB; /* oklch(72.7% 0.086 286) */
+  --iris-dark-700: #BFBEED; /* oklch(81.8% 0.066 286) */
+  --iris-dark-800: #D7D7F6; /* oklch(88.9% 0.042 286) */
+  --iris-dark-900: #EDEDFB; /* oklch(95.0% 0.019 286) */
+  /* 05/12 Cornflower Dark — anchor: 600 */
+  --cornflower-dark-50: #09101B; /* oklch(17.2% 0.026 259) */
+  --cornflower-dark-100: #0F1A2B; /* oklch(21.7% 0.037 259) */
+  --cornflower-dark-200: #172841; /* oklch(27.6% 0.052 258) */
+  --cornflower-dark-300: #263E60; /* oklch(36.1% 0.066 257) */
+  --cornflower-dark-400: #3C5D89; /* oklch(47.3% 0.082 256) */
+  --cornflower-dark-500: #5D84B6; /* oklch(60.5% 0.088 255) */
+  --cornflower-dark-600: #86AFDF; /* oklch(74.2% 0.083 253) */
+  --cornflower-dark-700: #AACAEF; /* oklch(82.8% 0.063 252) */
+  --cornflower-dark-800: #CADFF7; /* oklch(89.6% 0.040 252) */
+  --cornflower-dark-900: #E7F0FB; /* oklch(95.2% 0.018 253) */
+  /* 06/12 Aurora Dark — anchor: 600 */
+  --aurora-dark-50: #051116; /* oklch(16.8% 0.021 225) */
+  --aurora-dark-100: #071D25; /* oklch(21.7% 0.032 225) */
+  --aurora-dark-200: #092D38; /* oklch(27.8% 0.044 222) */
+  --aurora-dark-300: #134655; /* oklch(36.8% 0.058 222) */
+  --aurora-dark-400: #29697A; /* oklch(48.7% 0.070 218) */
+  --aurora-dark-500: #4D93A6; /* oklch(62.5% 0.076 218) */
+  --aurora-dark-600: #80C2D3; /* oklch(77.6% 0.071 216) */
+  --aurora-dark-700: #A8D9E5; /* oklch(85.5% 0.053 214) */
+  --aurora-dark-800: #CAE8EF; /* oklch(91.1% 0.033 213) */
+  --aurora-dark-900: #E6F4F7; /* oklch(95.8% 0.015 212) */
+  /* 07/12 Mint Dark — anchor: 600 */
+  --mint-dark-50: #05120F; /* oklch(16.8% 0.021 178) */
+  --mint-dark-100: #071E19; /* oklch(21.5% 0.031 177) */
+  --mint-dark-200: #0C2F27; /* oklch(27.7% 0.043 175) */
+  --mint-dark-300: #18493D; /* oklch(36.8% 0.057 174) */
+  --mint-dark-400: #316C5C; /* oklch(48.7% 0.067 173) */
+  --mint-dark-500: #579883; /* oklch(63.0% 0.075 171) */
+  --mint-dark-600: #8BC7B1; /* oklch(78.2% 0.070 170) */
+  --mint-dark-700: #B0DCCA; /* oklch(85.8% 0.052 168) */
+  --mint-dark-800: #CFEADE; /* oklch(91.4% 0.033 167) */
+  --mint-dark-900: #E9F5EF; /* oklch(96.0% 0.015 165) */
+  /* 08/12 Matcha Dark — anchor: 600 */
+  --matcha-dark-50: #0A120A; /* oklch(17.1% 0.020 145) */
+  --matcha-dark-100: #121E11; /* oklch(21.9% 0.030 143) */
+  --matcha-dark-200: #1E2E1C; /* oklch(28.1% 0.039 142) */
+  --matcha-dark-300: #32482D; /* oklch(37.5% 0.053 140) */
+  --matcha-dark-400: #4F6A48; /* oklch(49.3% 0.062 139) */
+  --matcha-dark-500: #77966D; /* oklch(63.8% 0.069 138) */
+  --matcha-dark-600: #A8C59C; /* oklch(79.1% 0.065 137) */
+  --matcha-dark-700: #C5DABB; /* oklch(86.4% 0.048 135) */
+  --matcha-dark-800: #DCE9D5; /* oklch(91.9% 0.030 134) */
+  --matcha-dark-900: #EFF5EB; /* oklch(96.3% 0.015 132) */
+  /* 09/12 Sunbeam Dark — anchor: 600 */
+  --sunbeam-dark-50: #151005; /* oklch(17.6% 0.023 87) */
+  --sunbeam-dark-100: #231C07; /* oklch(22.9% 0.036 91) */
+  --sunbeam-dark-200: #372D0E; /* oklch(30.1% 0.049 91) */
+  --sunbeam-dark-300: #55481C; /* oklch(40.5% 0.064 93) */
+  --sunbeam-dark-400: #7C6D35; /* oklch(53.6% 0.078 95) */
+  --sunbeam-dark-500: #AB9A5C; /* oklch(68.7% 0.084 95) */
+  --sunbeam-dark-600: #DACC91; /* oklch(84.3% 0.078 96) */
+  --sunbeam-dark-700: #E8DEB3; /* oklch(89.8% 0.057 96) */
+  --sunbeam-dark-800: #F1ECD1; /* oklch(94.0% 0.036 98) */
+  --sunbeam-dark-900: #F8F6EB; /* oklch(97.2% 0.015 98) */
+  /* 10/12 Caramel Dark — anchor: 600 */
+  --caramel-dark-50: #180D06; /* oklch(17.2% 0.024 55) */
+  --caramel-dark-100: #271508; /* oklch(21.7% 0.037 55) */
+  --caramel-dark-200: #3B220C; /* oklch(27.9% 0.051 60) */
+  --caramel-dark-300: #583616; /* oklch(36.7% 0.067 61) */
+  --caramel-dark-400: #7F542A; /* oklch(48.4% 0.081 63) */
+  --caramel-dark-500: #AB7B4A; /* oklch(62.0% 0.089 65) */
+  --caramel-dark-600: #D5A778; /* oklch(76.0% 0.083 67) */
+  --caramel-dark-700: #E6C5A0; /* oklch(84.3% 0.062 70) */
+  --caramel-dark-800: #F0DCC4; /* oklch(90.4% 0.039 72) */
+  --caramel-dark-900: #F8EFE4; /* oklch(95.6% 0.018 73) */
+  /* 11/12 Vermilion Dark — anchor: 600 */
+  --vermilion-dark-50: #190C0B; /* oklch(17.3% 0.023 25) */
+  --vermilion-dark-100: #281311; /* oklch(21.6% 0.035 26) */
+  --vermilion-dark-200: #3D1D1C; /* oklch(27.5% 0.050 23) */
+  --vermilion-dark-300: #5B2E2B; /* oklch(35.9% 0.066 25) */
+  --vermilion-dark-400: #824844; /* oklch(47.0% 0.080 25) */
+  --vermilion-dark-500: #AD6B64; /* oklch(59.8% 0.086 26) */
+  --vermilion-dark-600: #D5948C; /* oklch(72.8% 0.080 27) */
+  --vermilion-dark-700: #E9B6AF; /* oklch(82.0% 0.060 27) */
+  --vermilion-dark-800: #F4D3CE; /* oklch(89.3% 0.038 28) */
+  --vermilion-dark-900: #FBEBE9; /* oklch(95.2% 0.018 26) */
+  /* 12/12 Bubblegum Dark — anchor: 600 */
+  --bubblegum-dark-50: #190B0F; /* oklch(17.2% 0.025 2) */
+  --bubblegum-dark-100: #281218; /* oklch(21.7% 0.037 3) */
+  --bubblegum-dark-200: #3C1C26; /* oklch(27.5% 0.052 1) */
+  --bubblegum-dark-300: #5A2E3C; /* oklch(36.3% 0.067 1) */
+  --bubblegum-dark-400: #80485B; /* oklch(47.4% 0.080 359) */
+  --bubblegum-dark-500: #AC6B81; /* oklch(60.4% 0.087 358) */
+  --bubblegum-dark-600: #D796AC; /* oklch(74.3% 0.083 357) */
+  --bubblegum-dark-700: #E9B7C8; /* oklch(82.9% 0.062 356) */
+  --bubblegum-dark-800: #F3D3DE; /* oklch(89.7% 0.038 355) */
+  --bubblegum-dark-900: #FAEBF0; /* oklch(95.3% 0.017 355) */
+
+  /* ---- Neutral Base RGB Channels (Space-Separated R G B) ---- */
+  --alabaster-light-50-rgb: 248 247 242;
+  --alabaster-light-100-rgb: 237 235 227;
+  --alabaster-light-900-rgb: 32 30 25;
+  --opal-light-50-rgb: 247 243 255;
+  --opal-light-100-rgb: 236 233 246;
+  --opal-light-900-rgb: 26 25 34;
+  --wisteria-light-50-rgb: 246 244 255;
+  --wisteria-light-100-rgb: 236 231 255;
+  --wisteria-light-900-rgb: 27 22 49;
+  --alabaster-dark-50-rgb: 18 17 15;
+  --alabaster-dark-100-rgb: 28 26 23;
+  --alabaster-dark-900-rgb: 243 241 235;
+  --opal-dark-50-rgb: 17 14 27;
+  --opal-dark-100-rgb: 23 22 34;
+  --opal-dark-900-rgb: 241 239 245;
+  --wisteria-dark-50-rgb: 16 13 31;
+  --wisteria-dark-100-rgb: 26 22 44;
+  --wisteria-dark-900-rgb: 240 238 248;
+
+  /* ---- Style Accent RGB Channels (Space-Separated R G B) ---- */
+  --alabaster-light-accent-rgb: 80 76 65;
+  --opal-light-accent-rgb: 75 73 86;
+  --wisteria-light-accent-rgb: 76 69 110;
+  --iris-light-accent-rgb: 180 172 255;
+  --cornflower-light-accent-rgb: 139 190 255;
+  --aurora-light-accent-rgb: 103 218 250;
+  --mint-light-accent-rgb: 124 227 193;
+  --matcha-light-accent-rgb: 181 224 163;
+  --sunbeam-light-accent-rgb: 255 233 137;
+  --caramel-light-accent-rgb: 245 181 108;
+  --vermilion-light-accent-rgb: 255 157 147;
+  --bubblegum-light-accent-rgb: 255 153 191;
+  --alabaster-dark-accent-rgb: 186 183 174;
+  --opal-dark-accent-rgb: 184 182 194;
+  --wisteria-dark-accent-rgb: 191 186 212;
+  --iris-dark-accent-rgb: 162 159 219;
+  --cornflower-dark-accent-rgb: 134 175 223;
+  --aurora-dark-accent-rgb: 128 194 211;
+  --mint-dark-accent-rgb: 139 199 177;
+  --matcha-dark-accent-rgb: 168 197 156;
+  --sunbeam-dark-accent-rgb: 218 204 145;
+  --caramel-dark-accent-rgb: 213 167 120;
+  --vermilion-dark-accent-rgb: 213 148 140;
+  --bubblegum-dark-accent-rgb: 215 150 172;
+
+  /* ---- Mode-Pinned OKLCH Anchor Equivalents ---- */
+  --oklch-alabaster-light: oklch(97.6% 0.007 97);
+  --oklch-opal-light: oklch(97.1% 0.016 301);
+  --oklch-wisteria-light: oklch(89.3% 0.058 294);
+  --oklch-iris-light: oklch(78.2% 0.117 288);
+  --oklch-cornflower-light: oklch(79.1% 0.108 255);
+  --oklch-aurora-light: oklch(83.4% 0.113 219);
+  --oklch-mint-light: oklch(84.4% 0.109 170);
+  --oklch-matcha-light: oklch(86.1% 0.094 137);
+  --oklch-sunbeam-light: oklch(93.2% 0.119 97);
+  --oklch-caramel-light: oklch(81.8% 0.117 69);
+  --oklch-vermilion-light: oklch(79.4% 0.119 26);
+  --oklch-bubblegum-light: oklch(79.9% 0.129 357);
+  --oklch-alabaster-dark: oklch(17.8% 0.004 85);
+  --oklch-opal-dark: oklch(17.5% 0.027 294);
+  --oklch-wisteria-dark: oklch(26.8% 0.051 291);
+  --oklch-iris-dark: oklch(72.7% 0.086 286);
+  --oklch-cornflower-dark: oklch(74.2% 0.083 253);
+  --oklch-aurora-dark: oklch(77.6% 0.071 216);
+  --oklch-mint-dark: oklch(78.2% 0.070 170);
+  --oklch-matcha-dark: oklch(79.1% 0.065 137);
+  --oklch-sunbeam-dark: oklch(84.3% 0.078 96);
+  --oklch-caramel-dark: oklch(76.0% 0.083 67);
+  --oklch-vermilion-dark: oklch(72.8% 0.080 27);
+  --oklch-bubblegum-dark: oklch(74.3% 0.083 357);
+
+  /* ---- Mode-Independent Focus Geometry ---- */
+  --ring-width: 2px;
+  --ring-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. Light Mode Theme (Default — Macaron Light, Alabaster Base)
+ * --------------------------------------------------------------------------- */
+:root,
+[data-theme="light"],
+:root:where(.light),
+.theme-light {
+  color-scheme: light;
+
+  /* Mode-Calibrated Alpha & Surface Constants */
+  --_sp-glass-alpha: 0.78;
+  --_sp-glass-strong-alpha: 0.90;
+  --_sp-glass-border-alpha: 0.10;
+  --_sp-surface-subtle-alpha: 0.04;
+  --_sp-surface-hover-alpha: 0.06;
+  --_sp-surface-active-alpha: 0.10;
+  --_sp-border-subtle-alpha: 0.08;
+  --_sp-ring-alpha: 0.34;
+  --_sp-tint-alpha: 0.14;
+  --_sp-selection-alpha: 0.26;
+  --_sp-scrollbar-alpha: 0.20;
+  --_sp-scrollbar-hover-alpha: 0.34;
+  --_sp-chart-grid-alpha: 0.10;
+  --_sp-shadow-xs-a: 0.05;
+  --_sp-shadow-sm-a1: 0.06;
+  --_sp-shadow-sm-a2: 0.04;
+  --_sp-shadow-md-a1: 0.08;
+  --_sp-shadow-md-a2: 0.04;
+  --_sp-shadow-lg-a1: 0.12;
+  --_sp-shadow-lg-a2: 0.05;
+  --_sp-shadow-xl-a1: 0.16;
+  --_sp-shadow-xl-a2: 0.06;
+  --_sp-shadow-inset-a: 0.08;
+  --_sp-alabaster-50-rgb: var(--alabaster-light-50-rgb);
+  --_sp-alabaster-100-rgb: var(--alabaster-light-100-rgb);
+  --_sp-alabaster-900-rgb: var(--alabaster-light-900-rgb);
+  --_sp-alabaster-glass-rgb: var(--alabaster-light-50-rgb);
+  --_sp-alabaster-shadow-rgb: var(--alabaster-light-900-rgb);
+  --_sp-alabaster-raised: #FFFFFF;
+  --_sp-alabaster-sunken: var(--alabaster-light-100);
+  --_sp-alabaster-scrim: rgb(var(--alabaster-light-900-rgb) / 0.42);
+  --_sp-opal-50-rgb: var(--opal-light-50-rgb);
+  --_sp-opal-100-rgb: var(--opal-light-100-rgb);
+  --_sp-opal-900-rgb: var(--opal-light-900-rgb);
+  --_sp-opal-glass-rgb: var(--opal-light-50-rgb);
+  --_sp-opal-shadow-rgb: var(--opal-light-900-rgb);
+  --_sp-opal-raised: #FFFFFF;
+  --_sp-opal-sunken: var(--opal-light-100);
+  --_sp-opal-scrim: rgb(var(--opal-light-900-rgb) / 0.42);
+  --_sp-wisteria-50-rgb: var(--wisteria-light-50-rgb);
+  --_sp-wisteria-100-rgb: var(--wisteria-light-100-rgb);
+  --_sp-wisteria-900-rgb: var(--wisteria-light-900-rgb);
+  --_sp-wisteria-glass-rgb: var(--wisteria-light-50-rgb);
+  --_sp-wisteria-shadow-rgb: var(--wisteria-light-900-rgb);
+  --_sp-wisteria-raised: #FFFFFF;
+  --_sp-wisteria-sunken: var(--wisteria-light-100);
+  --_sp-wisteria-scrim: rgb(var(--wisteria-light-900-rgb) / 0.42);
+
+  /* Active Mode 12-Style Ramps (50-900) */
+  --alabaster-50: var(--alabaster-light-50);
+  --alabaster-100: var(--alabaster-light-100);
+  --alabaster-200: var(--alabaster-light-200);
+  --alabaster-300: var(--alabaster-light-300);
+  --alabaster-400: var(--alabaster-light-400);
+  --alabaster-500: var(--alabaster-light-500);
+  --alabaster-600: var(--alabaster-light-600);
+  --alabaster-700: var(--alabaster-light-700);
+  --alabaster-800: var(--alabaster-light-800);
+  --alabaster-900: var(--alabaster-light-900);
+  --opal-50: var(--opal-light-50);
+  --opal-100: var(--opal-light-100);
+  --opal-200: var(--opal-light-200);
+  --opal-300: var(--opal-light-300);
+  --opal-400: var(--opal-light-400);
+  --opal-500: var(--opal-light-500);
+  --opal-600: var(--opal-light-600);
+  --opal-700: var(--opal-light-700);
+  --opal-800: var(--opal-light-800);
+  --opal-900: var(--opal-light-900);
+  --wisteria-50: var(--wisteria-light-50);
+  --wisteria-100: var(--wisteria-light-100);
+  --wisteria-200: var(--wisteria-light-200);
+  --wisteria-300: var(--wisteria-light-300);
+  --wisteria-400: var(--wisteria-light-400);
+  --wisteria-500: var(--wisteria-light-500);
+  --wisteria-600: var(--wisteria-light-600);
+  --wisteria-700: var(--wisteria-light-700);
+  --wisteria-800: var(--wisteria-light-800);
+  --wisteria-900: var(--wisteria-light-900);
+  --iris-50: var(--iris-light-50);
+  --iris-100: var(--iris-light-100);
+  --iris-200: var(--iris-light-200);
+  --iris-300: var(--iris-light-300);
+  --iris-400: var(--iris-light-400);
+  --iris-500: var(--iris-light-500);
+  --iris-600: var(--iris-light-600);
+  --iris-700: var(--iris-light-700);
+  --iris-800: var(--iris-light-800);
+  --iris-900: var(--iris-light-900);
+  --cornflower-50: var(--cornflower-light-50);
+  --cornflower-100: var(--cornflower-light-100);
+  --cornflower-200: var(--cornflower-light-200);
+  --cornflower-300: var(--cornflower-light-300);
+  --cornflower-400: var(--cornflower-light-400);
+  --cornflower-500: var(--cornflower-light-500);
+  --cornflower-600: var(--cornflower-light-600);
+  --cornflower-700: var(--cornflower-light-700);
+  --cornflower-800: var(--cornflower-light-800);
+  --cornflower-900: var(--cornflower-light-900);
+  --aurora-50: var(--aurora-light-50);
+  --aurora-100: var(--aurora-light-100);
+  --aurora-200: var(--aurora-light-200);
+  --aurora-300: var(--aurora-light-300);
+  --aurora-400: var(--aurora-light-400);
+  --aurora-500: var(--aurora-light-500);
+  --aurora-600: var(--aurora-light-600);
+  --aurora-700: var(--aurora-light-700);
+  --aurora-800: var(--aurora-light-800);
+  --aurora-900: var(--aurora-light-900);
+  --mint-50: var(--mint-light-50);
+  --mint-100: var(--mint-light-100);
+  --mint-200: var(--mint-light-200);
+  --mint-300: var(--mint-light-300);
+  --mint-400: var(--mint-light-400);
+  --mint-500: var(--mint-light-500);
+  --mint-600: var(--mint-light-600);
+  --mint-700: var(--mint-light-700);
+  --mint-800: var(--mint-light-800);
+  --mint-900: var(--mint-light-900);
+  --matcha-50: var(--matcha-light-50);
+  --matcha-100: var(--matcha-light-100);
+  --matcha-200: var(--matcha-light-200);
+  --matcha-300: var(--matcha-light-300);
+  --matcha-400: var(--matcha-light-400);
+  --matcha-500: var(--matcha-light-500);
+  --matcha-600: var(--matcha-light-600);
+  --matcha-700: var(--matcha-light-700);
+  --matcha-800: var(--matcha-light-800);
+  --matcha-900: var(--matcha-light-900);
+  --sunbeam-50: var(--sunbeam-light-50);
+  --sunbeam-100: var(--sunbeam-light-100);
+  --sunbeam-200: var(--sunbeam-light-200);
+  --sunbeam-300: var(--sunbeam-light-300);
+  --sunbeam-400: var(--sunbeam-light-400);
+  --sunbeam-500: var(--sunbeam-light-500);
+  --sunbeam-600: var(--sunbeam-light-600);
+  --sunbeam-700: var(--sunbeam-light-700);
+  --sunbeam-800: var(--sunbeam-light-800);
+  --sunbeam-900: var(--sunbeam-light-900);
+  --caramel-50: var(--caramel-light-50);
+  --caramel-100: var(--caramel-light-100);
+  --caramel-200: var(--caramel-light-200);
+  --caramel-300: var(--caramel-light-300);
+  --caramel-400: var(--caramel-light-400);
+  --caramel-500: var(--caramel-light-500);
+  --caramel-600: var(--caramel-light-600);
+  --caramel-700: var(--caramel-light-700);
+  --caramel-800: var(--caramel-light-800);
+  --caramel-900: var(--caramel-light-900);
+  --vermilion-50: var(--vermilion-light-50);
+  --vermilion-100: var(--vermilion-light-100);
+  --vermilion-200: var(--vermilion-light-200);
+  --vermilion-300: var(--vermilion-light-300);
+  --vermilion-400: var(--vermilion-light-400);
+  --vermilion-500: var(--vermilion-light-500);
+  --vermilion-600: var(--vermilion-light-600);
+  --vermilion-700: var(--vermilion-light-700);
+  --vermilion-800: var(--vermilion-light-800);
+  --vermilion-900: var(--vermilion-light-900);
+  --bubblegum-50: var(--bubblegum-light-50);
+  --bubblegum-100: var(--bubblegum-light-100);
+  --bubblegum-200: var(--bubblegum-light-200);
+  --bubblegum-300: var(--bubblegum-light-300);
+  --bubblegum-400: var(--bubblegum-light-400);
+  --bubblegum-500: var(--bubblegum-light-500);
+  --bubblegum-600: var(--bubblegum-light-600);
+  --bubblegum-700: var(--bubblegum-light-700);
+  --bubblegum-800: var(--bubblegum-light-800);
+  --bubblegum-900: var(--bubblegum-light-900);
+
+  /* Active Mode Per-Family Semantic Roles (All 12 Styles) */
+  --alabaster-accent: var(--alabaster-light-700);
+  --alabaster-accent-hover: var(--alabaster-light-800);
+  --alabaster-accent-active: var(--alabaster-light-900);
+  --alabaster-accent-rgb: var(--alabaster-light-accent-rgb);
+  --alabaster-ink: #FFFFFF;
+  --alabaster-solid: var(--alabaster-light-700);
+  --alabaster-solid-hover: var(--alabaster-light-800);
+  --alabaster-solid-active: var(--alabaster-light-900);
+  --alabaster-on-solid: #FFFFFF;
+  --alabaster-text: var(--alabaster-light-700);
+  --alabaster-text-strong: var(--alabaster-light-800);
+  --opal-accent: var(--opal-light-700);
+  --opal-accent-hover: var(--opal-light-800);
+  --opal-accent-active: var(--opal-light-900);
+  --opal-accent-rgb: var(--opal-light-accent-rgb);
+  --opal-ink: #FFFFFF;
+  --opal-solid: var(--opal-light-700);
+  --opal-solid-hover: var(--opal-light-800);
+  --opal-solid-active: var(--opal-light-900);
+  --opal-on-solid: #FFFFFF;
+  --opal-text: var(--opal-light-700);
+  --opal-text-strong: var(--opal-light-800);
+  --wisteria-accent: var(--wisteria-light-700);
+  --wisteria-accent-hover: var(--wisteria-light-800);
+  --wisteria-accent-active: var(--wisteria-light-900);
+  --wisteria-accent-rgb: var(--wisteria-light-accent-rgb);
+  --wisteria-ink: #FFFFFF;
+  --wisteria-solid: var(--wisteria-light-700);
+  --wisteria-solid-hover: var(--wisteria-light-800);
+  --wisteria-solid-active: var(--wisteria-light-900);
+  --wisteria-on-solid: #FFFFFF;
+  --wisteria-text: var(--wisteria-light-700);
+  --wisteria-text-strong: var(--wisteria-light-800);
+  --iris-accent: var(--iris-light-300);
+  --iris-accent-hover: var(--iris-light-400);
+  --iris-accent-active: var(--iris-light-500);
+  --iris-accent-rgb: var(--iris-light-accent-rgb);
+  --iris-ink: var(--alabaster-light-900);
+  --iris-solid: var(--iris-light-700);
+  --iris-solid-hover: var(--iris-light-800);
+  --iris-solid-active: var(--iris-light-900);
+  --iris-on-solid: #FFFFFF;
+  --iris-text: var(--iris-light-700);
+  --iris-text-strong: var(--iris-light-800);
+  --cornflower-accent: var(--cornflower-light-300);
+  --cornflower-accent-hover: var(--cornflower-light-400);
+  --cornflower-accent-active: var(--cornflower-light-500);
+  --cornflower-accent-rgb: var(--cornflower-light-accent-rgb);
+  --cornflower-ink: var(--alabaster-light-900);
+  --cornflower-solid: var(--cornflower-light-700);
+  --cornflower-solid-hover: var(--cornflower-light-800);
+  --cornflower-solid-active: var(--cornflower-light-900);
+  --cornflower-on-solid: #FFFFFF;
+  --cornflower-text: var(--cornflower-light-700);
+  --cornflower-text-strong: var(--cornflower-light-800);
+  --aurora-accent: var(--aurora-light-300);
+  --aurora-accent-hover: var(--aurora-light-400);
+  --aurora-accent-active: var(--aurora-light-500);
+  --aurora-accent-rgb: var(--aurora-light-accent-rgb);
+  --aurora-ink: var(--alabaster-light-900);
+  --aurora-solid: var(--aurora-light-700);
+  --aurora-solid-hover: var(--aurora-light-800);
+  --aurora-solid-active: var(--aurora-light-900);
+  --aurora-on-solid: #FFFFFF;
+  --aurora-text: var(--aurora-light-700);
+  --aurora-text-strong: var(--aurora-light-800);
+  --mint-accent: var(--mint-light-300);
+  --mint-accent-hover: var(--mint-light-400);
+  --mint-accent-active: var(--mint-light-500);
+  --mint-accent-rgb: var(--mint-light-accent-rgb);
+  --mint-ink: var(--alabaster-light-900);
+  --mint-solid: var(--mint-light-700);
+  --mint-solid-hover: var(--mint-light-800);
+  --mint-solid-active: var(--mint-light-900);
+  --mint-on-solid: #FFFFFF;
+  --mint-text: var(--mint-light-700);
+  --mint-text-strong: var(--mint-light-800);
+  --matcha-accent: var(--matcha-light-300);
+  --matcha-accent-hover: var(--matcha-light-400);
+  --matcha-accent-active: var(--matcha-light-500);
+  --matcha-accent-rgb: var(--matcha-light-accent-rgb);
+  --matcha-ink: var(--alabaster-light-900);
+  --matcha-solid: var(--matcha-light-700);
+  --matcha-solid-hover: var(--matcha-light-800);
+  --matcha-solid-active: var(--matcha-light-900);
+  --matcha-on-solid: #FFFFFF;
+  --matcha-text: var(--matcha-light-700);
+  --matcha-text-strong: var(--matcha-light-800);
+  --sunbeam-accent: var(--sunbeam-light-300);
+  --sunbeam-accent-hover: var(--sunbeam-light-400);
+  --sunbeam-accent-active: var(--sunbeam-light-500);
+  --sunbeam-accent-rgb: var(--sunbeam-light-accent-rgb);
+  --sunbeam-ink: var(--alabaster-light-900);
+  --sunbeam-solid: var(--sunbeam-light-800);
+  --sunbeam-solid-hover: var(--sunbeam-light-900);
+  --sunbeam-solid-active: var(--sunbeam-light-900);
+  --sunbeam-on-solid: #FFFFFF;
+  --sunbeam-text: var(--sunbeam-light-800);
+  --sunbeam-text-strong: var(--sunbeam-light-900);
+  --caramel-accent: var(--caramel-light-300);
+  --caramel-accent-hover: var(--caramel-light-400);
+  --caramel-accent-active: var(--caramel-light-500);
+  --caramel-accent-rgb: var(--caramel-light-accent-rgb);
+  --caramel-ink: var(--alabaster-light-900);
+  --caramel-solid: var(--caramel-light-700);
+  --caramel-solid-hover: var(--caramel-light-800);
+  --caramel-solid-active: var(--caramel-light-900);
+  --caramel-on-solid: #FFFFFF;
+  --caramel-text: var(--caramel-light-700);
+  --caramel-text-strong: var(--caramel-light-800);
+  --vermilion-accent: var(--vermilion-light-300);
+  --vermilion-accent-hover: var(--vermilion-light-400);
+  --vermilion-accent-active: var(--vermilion-light-500);
+  --vermilion-accent-rgb: var(--vermilion-light-accent-rgb);
+  --vermilion-ink: var(--alabaster-light-900);
+  --vermilion-solid: var(--vermilion-light-700);
+  --vermilion-solid-hover: var(--vermilion-light-800);
+  --vermilion-solid-active: var(--vermilion-light-900);
+  --vermilion-on-solid: #FFFFFF;
+  --vermilion-text: var(--vermilion-light-700);
+  --vermilion-text-strong: var(--vermilion-light-800);
+  --bubblegum-accent: var(--bubblegum-light-300);
+  --bubblegum-accent-hover: var(--bubblegum-light-400);
+  --bubblegum-accent-active: var(--bubblegum-light-500);
+  --bubblegum-accent-rgb: var(--bubblegum-light-accent-rgb);
+  --bubblegum-ink: var(--alabaster-light-900);
+  --bubblegum-solid: var(--bubblegum-light-700);
+  --bubblegum-solid-hover: var(--bubblegum-light-800);
+  --bubblegum-solid-active: var(--bubblegum-light-900);
+  --bubblegum-on-solid: #FFFFFF;
+  --bubblegum-text: var(--bubblegum-light-700);
+  --bubblegum-text-strong: var(--bubblegum-light-800);
+
+  /* Active Neutral Scale (Defaults to Alabaster; override via data-base) */
+  --neutral-50: var(--alabaster-50);
+  --neutral-100: var(--alabaster-100);
+  --neutral-200: var(--alabaster-200);
+  --neutral-300: var(--alabaster-300);
+  --neutral-400: var(--alabaster-400);
+  --neutral-500: var(--alabaster-500);
+  --neutral-600: var(--alabaster-600);
+  --neutral-700: var(--alabaster-700);
+  --neutral-800: var(--alabaster-800);
+  --neutral-900: var(--alabaster-900);
+  --color-canvas-rgb: var(--_sp-alabaster-50-rgb);
+  --color-surface-rgb: var(--_sp-alabaster-100-rgb);
+  --color-ink-rgb: var(--_sp-alabaster-900-rgb);
+
+  /* Base Surfaces, Glassmorphism & Overlays */
+  --color-canvas: var(--neutral-50);
+  --color-surface: var(--neutral-100);
+  --color-surface-subtle: rgb(var(--color-ink-rgb) / var(--_sp-surface-subtle-alpha));
+  --color-surface-hover: rgb(var(--color-ink-rgb) / var(--_sp-surface-hover-alpha));
+  --color-surface-active: rgb(var(--color-ink-rgb) / var(--_sp-surface-active-alpha));
+  --color-elevated: var(--neutral-200);
+  --color-surface-raised: var(--_sp-alabaster-raised);
+  --color-surface-sunken: var(--_sp-alabaster-sunken);
+  --color-surface-inverse: var(--neutral-900);
+  --color-surface-glass: rgb(var(--_sp-alabaster-glass-rgb) / var(--_sp-glass-alpha));
+  --color-surface-glass-strong: rgb(var(--_sp-alabaster-glass-rgb) / var(--_sp-glass-strong-alpha));
+  --color-surface-glass-border: rgb(var(--color-ink-rgb) / var(--_sp-glass-border-alpha));
+  --color-scrim: var(--_sp-alabaster-scrim);
+
+  /* Borders & Dividers */
+  --color-border-subtle: rgb(var(--color-ink-rgb) / var(--_sp-border-subtle-alpha));
+  --color-border: var(--neutral-200);
+  --color-border-strong: var(--neutral-300);
+  --color-border-focus: var(--alabaster-solid);
+
+  /* Ink & Typography Hierarchy */
+  --color-ink: var(--neutral-900);
+  --color-ink-secondary: var(--neutral-700);
+  --color-muted: var(--neutral-600);
+  --color-ink-muted: var(--neutral-600);
+  --color-ink-subtle: var(--neutral-500);
+  --color-ink-inverse: var(--neutral-50);
+  --color-link: var(--cornflower-text);
+  --color-link-hover: var(--cornflower-text-strong);
+
+  /* Disabled, Selection & Scrollbar States */
+  --color-disabled-bg: var(--neutral-100);
+  --color-disabled-border: var(--neutral-200);
+  --color-disabled-ink: var(--neutral-500);
+  --color-selection-bg: rgb(var(--alabaster-accent-rgb) / var(--_sp-selection-alpha));
+  --color-selection-ink: var(--neutral-900);
+  --color-scrollbar-track: transparent;
+  --color-scrollbar-thumb: rgb(var(--color-ink-rgb) / var(--_sp-scrollbar-alpha));
+  --color-scrollbar-thumb-hover: rgb(var(--color-ink-rgb) / var(--_sp-scrollbar-hover-alpha));
+
+  /* Semantic Feedback Roles (Overridable Defaults: Cornflower / Mint / Caramel / Vermilion) */
+  --color-info: var(--cornflower-accent);
+  --color-info-solid: var(--cornflower-solid);
+  --color-info-soft: var(--cornflower-100);
+  --color-info-border: var(--cornflower-300);
+  --color-info-text: var(--cornflower-text);
+  --color-info-ink: var(--cornflower-ink);
+  --color-info-on-solid: var(--cornflower-on-solid);
+  --color-success: var(--mint-accent);
+  --color-success-solid: var(--mint-solid);
+  --color-success-soft: var(--mint-100);
+  --color-success-border: var(--mint-300);
+  --color-success-text: var(--mint-text);
+  --color-success-ink: var(--mint-ink);
+  --color-success-on-solid: var(--mint-on-solid);
+  --color-warning: var(--caramel-accent);
+  --color-warning-solid: var(--caramel-solid);
+  --color-warning-soft: var(--caramel-100);
+  --color-warning-border: var(--caramel-300);
+  --color-warning-text: var(--caramel-text);
+  --color-warning-ink: var(--caramel-ink);
+  --color-warning-on-solid: var(--caramel-on-solid);
+  --color-danger: var(--vermilion-accent);
+  --color-danger-solid: var(--vermilion-solid);
+  --color-danger-soft: var(--vermilion-100);
+  --color-danger-border: var(--vermilion-300);
+  --color-danger-text: var(--vermilion-text);
+  --color-danger-ink: var(--vermilion-ink);
+  --color-danger-on-solid: var(--vermilion-on-solid);
+
+  /* Active Color Style Binding (Defaults to Alabaster; override via data-style) */
+  --style-50: var(--alabaster-50);
+  --style-100: var(--alabaster-100);
+  --style-200: var(--alabaster-200);
+  --style-300: var(--alabaster-300);
+  --style-400: var(--alabaster-400);
+  --style-500: var(--alabaster-500);
+  --style-600: var(--alabaster-600);
+  --style-700: var(--alabaster-700);
+  --style-800: var(--alabaster-800);
+  --style-900: var(--alabaster-900);
+  --style-accent: var(--alabaster-accent);
+  --style-accent-hover: var(--alabaster-accent-hover);
+  --style-accent-active: var(--alabaster-accent-active);
+  --style-accent-rgb: var(--alabaster-accent-rgb);
+  --style-ink: var(--alabaster-ink);
+  --style-solid: var(--alabaster-solid);
+  --style-solid-hover: var(--alabaster-solid-hover);
+  --style-solid-active: var(--alabaster-solid-active);
+  --style-on-solid: var(--alabaster-on-solid);
+  --style-soft: var(--alabaster-100);
+  --style-soft-hover: var(--alabaster-200);
+  --style-soft-active: var(--alabaster-300);
+  --style-tint: rgb(var(--alabaster-accent-rgb) / var(--_sp-tint-alpha));
+  --style-border-subtle: var(--alabaster-200);
+  --style-border: var(--alabaster-300);
+  --style-border-strong: var(--alabaster-400);
+  --style-text: var(--alabaster-text);
+  --style-text-strong: var(--alabaster-text-strong);
+  --style-ring: rgb(var(--alabaster-accent-rgb) / var(--_sp-ring-alpha));
+  --style-selection: rgb(var(--alabaster-accent-rgb) / var(--_sp-selection-alpha));
+  --style-oklch: var(--oklch-alabaster-light);
+
+  /* Elevation, Focus Ring & Satin Finishes */
+  --shadow-xs: 0 1px 1px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-xs-a));
+  --shadow-sm: 0 1px 2px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-sm-a1)), 0 1px 3px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-sm-a2));
+  --shadow-md: 0 10px 28px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-md-a1)), 0 2px 6px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-md-a2));
+  --shadow-lg: 0 20px 44px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-lg-a1)), 0 4px 12px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-lg-a2));
+  --shadow-xl: 0 30px 68px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-xl-a1)), 0 8px 22px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-xl-a2));
+  --shadow-inset: inset 0 1px 2px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-inset-a));
+  --color-ring: var(--style-ring);
+  --color-ring-offset: var(--neutral-50);
+  --shadow-ring: 0 0 0 3px var(--style-ring);
+  --surface-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0) 48%);
+  --prism-gradient: linear-gradient(135deg, var(--iris-accent) 0%, var(--cornflower-accent) 25%, var(--mint-accent) 50%, var(--sunbeam-accent) 75%, var(--bubblegum-accent) 100%);
+
+  /* Data Visualization Categorical Palette (Ordered for Maximum Hue Separation) */
+  --chart-1: var(--cornflower-600);
+  --chart-2: var(--vermilion-600);
+  --chart-3: var(--mint-600);
+  --chart-4: var(--caramel-600);
+  --chart-5: var(--iris-600);
+  --chart-6: var(--matcha-600);
+  --chart-7: var(--bubblegum-600);
+  --chart-8: var(--aurora-600);
+  --chart-9: var(--sunbeam-700);
+  --chart-neutral: var(--neutral-500);
+  --chart-grid: rgb(var(--color-ink-rgb) / var(--_sp-chart-grid-alpha));
+  --chart-axis: var(--neutral-600);
+  --chart-tooltip-bg: var(--neutral-900);
+  --chart-tooltip-ink: var(--neutral-50);
+
+  /* OKLCH Style Anchor Equivalents */
+  --oklch-alabaster: var(--oklch-alabaster-light);
+  --oklch-opal: var(--oklch-opal-light);
+  --oklch-wisteria: var(--oklch-wisteria-light);
+  --oklch-iris: var(--oklch-iris-light);
+  --oklch-cornflower: var(--oklch-cornflower-light);
+  --oklch-aurora: var(--oklch-aurora-light);
+  --oklch-mint: var(--oklch-mint-light);
+  --oklch-matcha: var(--oklch-matcha-light);
+  --oklch-sunbeam: var(--oklch-sunbeam-light);
+  --oklch-caramel: var(--oklch-caramel-light);
+  --oklch-vermilion: var(--oklch-vermilion-light);
+  --oklch-bubblegum: var(--oklch-bubblegum-light);
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. Dark Mode Theme (Morandi Dark — Obsidian-Alabaster Base)
+ * --------------------------------------------------------------------------- */
+[data-theme="dark"],
+:root:where(.dark:not([data-theme="light"])),
+.theme-dark {
+  color-scheme: dark;
+
+  /* Mode-Calibrated Alpha & Surface Constants */
+  --_sp-glass-alpha: 0.76;
+  --_sp-glass-strong-alpha: 0.88;
+  --_sp-glass-border-alpha: 0.12;
+  --_sp-surface-subtle-alpha: 0.05;
+  --_sp-surface-hover-alpha: 0.08;
+  --_sp-surface-active-alpha: 0.14;
+  --_sp-border-subtle-alpha: 0.10;
+  --_sp-ring-alpha: 0.42;
+  --_sp-tint-alpha: 0.16;
+  --_sp-selection-alpha: 0.30;
+  --_sp-scrollbar-alpha: 0.22;
+  --_sp-scrollbar-hover-alpha: 0.36;
+  --_sp-chart-grid-alpha: 0.12;
+  --_sp-shadow-xs-a: 0.28;
+  --_sp-shadow-sm-a1: 0.36;
+  --_sp-shadow-sm-a2: 0.24;
+  --_sp-shadow-md-a1: 0.48;
+  --_sp-shadow-md-a2: 0.32;
+  --_sp-shadow-lg-a1: 0.56;
+  --_sp-shadow-lg-a2: 0.36;
+  --_sp-shadow-xl-a1: 0.66;
+  --_sp-shadow-xl-a2: 0.42;
+  --_sp-shadow-inset-a: 0.42;
+  --_sp-alabaster-50-rgb: var(--alabaster-dark-50-rgb);
+  --_sp-alabaster-100-rgb: var(--alabaster-dark-100-rgb);
+  --_sp-alabaster-900-rgb: var(--alabaster-dark-900-rgb);
+  --_sp-alabaster-glass-rgb: var(--alabaster-dark-100-rgb);
+  --_sp-alabaster-shadow-rgb: 0 0 0;
+  --_sp-alabaster-raised: var(--alabaster-dark-200);
+  --_sp-alabaster-sunken: #0A0908;
+  --_sp-alabaster-scrim: rgb(0 0 0 / 0.64);
+  --_sp-opal-50-rgb: var(--opal-dark-50-rgb);
+  --_sp-opal-100-rgb: var(--opal-dark-100-rgb);
+  --_sp-opal-900-rgb: var(--opal-dark-900-rgb);
+  --_sp-opal-glass-rgb: var(--opal-dark-100-rgb);
+  --_sp-opal-shadow-rgb: 0 0 0;
+  --_sp-opal-raised: var(--opal-dark-200);
+  --_sp-opal-sunken: #090710;
+  --_sp-opal-scrim: rgb(0 0 0 / 0.64);
+  --_sp-wisteria-50-rgb: var(--wisteria-dark-50-rgb);
+  --_sp-wisteria-100-rgb: var(--wisteria-dark-100-rgb);
+  --_sp-wisteria-900-rgb: var(--wisteria-dark-900-rgb);
+  --_sp-wisteria-glass-rgb: var(--wisteria-dark-100-rgb);
+  --_sp-wisteria-shadow-rgb: 0 0 0;
+  --_sp-wisteria-raised: var(--wisteria-dark-200);
+  --_sp-wisteria-sunken: #080612;
+  --_sp-wisteria-scrim: rgb(0 0 0 / 0.64);
+
+  /* Active Mode 12-Style Ramps (50-900) */
+  --alabaster-50: var(--alabaster-dark-50);
+  --alabaster-100: var(--alabaster-dark-100);
+  --alabaster-200: var(--alabaster-dark-200);
+  --alabaster-300: var(--alabaster-dark-300);
+  --alabaster-400: var(--alabaster-dark-400);
+  --alabaster-500: var(--alabaster-dark-500);
+  --alabaster-600: var(--alabaster-dark-600);
+  --alabaster-700: var(--alabaster-dark-700);
+  --alabaster-800: var(--alabaster-dark-800);
+  --alabaster-900: var(--alabaster-dark-900);
+  --opal-50: var(--opal-dark-50);
+  --opal-100: var(--opal-dark-100);
+  --opal-200: var(--opal-dark-200);
+  --opal-300: var(--opal-dark-300);
+  --opal-400: var(--opal-dark-400);
+  --opal-500: var(--opal-dark-500);
+  --opal-600: var(--opal-dark-600);
+  --opal-700: var(--opal-dark-700);
+  --opal-800: var(--opal-dark-800);
+  --opal-900: var(--opal-dark-900);
+  --wisteria-50: var(--wisteria-dark-50);
+  --wisteria-100: var(--wisteria-dark-100);
+  --wisteria-200: var(--wisteria-dark-200);
+  --wisteria-300: var(--wisteria-dark-300);
+  --wisteria-400: var(--wisteria-dark-400);
+  --wisteria-500: var(--wisteria-dark-500);
+  --wisteria-600: var(--wisteria-dark-600);
+  --wisteria-700: var(--wisteria-dark-700);
+  --wisteria-800: var(--wisteria-dark-800);
+  --wisteria-900: var(--wisteria-dark-900);
+  --iris-50: var(--iris-dark-50);
+  --iris-100: var(--iris-dark-100);
+  --iris-200: var(--iris-dark-200);
+  --iris-300: var(--iris-dark-300);
+  --iris-400: var(--iris-dark-400);
+  --iris-500: var(--iris-dark-500);
+  --iris-600: var(--iris-dark-600);
+  --iris-700: var(--iris-dark-700);
+  --iris-800: var(--iris-dark-800);
+  --iris-900: var(--iris-dark-900);
+  --cornflower-50: var(--cornflower-dark-50);
+  --cornflower-100: var(--cornflower-dark-100);
+  --cornflower-200: var(--cornflower-dark-200);
+  --cornflower-300: var(--cornflower-dark-300);
+  --cornflower-400: var(--cornflower-dark-400);
+  --cornflower-500: var(--cornflower-dark-500);
+  --cornflower-600: var(--cornflower-dark-600);
+  --cornflower-700: var(--cornflower-dark-700);
+  --cornflower-800: var(--cornflower-dark-800);
+  --cornflower-900: var(--cornflower-dark-900);
+  --aurora-50: var(--aurora-dark-50);
+  --aurora-100: var(--aurora-dark-100);
+  --aurora-200: var(--aurora-dark-200);
+  --aurora-300: var(--aurora-dark-300);
+  --aurora-400: var(--aurora-dark-400);
+  --aurora-500: var(--aurora-dark-500);
+  --aurora-600: var(--aurora-dark-600);
+  --aurora-700: var(--aurora-dark-700);
+  --aurora-800: var(--aurora-dark-800);
+  --aurora-900: var(--aurora-dark-900);
+  --mint-50: var(--mint-dark-50);
+  --mint-100: var(--mint-dark-100);
+  --mint-200: var(--mint-dark-200);
+  --mint-300: var(--mint-dark-300);
+  --mint-400: var(--mint-dark-400);
+  --mint-500: var(--mint-dark-500);
+  --mint-600: var(--mint-dark-600);
+  --mint-700: var(--mint-dark-700);
+  --mint-800: var(--mint-dark-800);
+  --mint-900: var(--mint-dark-900);
+  --matcha-50: var(--matcha-dark-50);
+  --matcha-100: var(--matcha-dark-100);
+  --matcha-200: var(--matcha-dark-200);
+  --matcha-300: var(--matcha-dark-300);
+  --matcha-400: var(--matcha-dark-400);
+  --matcha-500: var(--matcha-dark-500);
+  --matcha-600: var(--matcha-dark-600);
+  --matcha-700: var(--matcha-dark-700);
+  --matcha-800: var(--matcha-dark-800);
+  --matcha-900: var(--matcha-dark-900);
+  --sunbeam-50: var(--sunbeam-dark-50);
+  --sunbeam-100: var(--sunbeam-dark-100);
+  --sunbeam-200: var(--sunbeam-dark-200);
+  --sunbeam-300: var(--sunbeam-dark-300);
+  --sunbeam-400: var(--sunbeam-dark-400);
+  --sunbeam-500: var(--sunbeam-dark-500);
+  --sunbeam-600: var(--sunbeam-dark-600);
+  --sunbeam-700: var(--sunbeam-dark-700);
+  --sunbeam-800: var(--sunbeam-dark-800);
+  --sunbeam-900: var(--sunbeam-dark-900);
+  --caramel-50: var(--caramel-dark-50);
+  --caramel-100: var(--caramel-dark-100);
+  --caramel-200: var(--caramel-dark-200);
+  --caramel-300: var(--caramel-dark-300);
+  --caramel-400: var(--caramel-dark-400);
+  --caramel-500: var(--caramel-dark-500);
+  --caramel-600: var(--caramel-dark-600);
+  --caramel-700: var(--caramel-dark-700);
+  --caramel-800: var(--caramel-dark-800);
+  --caramel-900: var(--caramel-dark-900);
+  --vermilion-50: var(--vermilion-dark-50);
+  --vermilion-100: var(--vermilion-dark-100);
+  --vermilion-200: var(--vermilion-dark-200);
+  --vermilion-300: var(--vermilion-dark-300);
+  --vermilion-400: var(--vermilion-dark-400);
+  --vermilion-500: var(--vermilion-dark-500);
+  --vermilion-600: var(--vermilion-dark-600);
+  --vermilion-700: var(--vermilion-dark-700);
+  --vermilion-800: var(--vermilion-dark-800);
+  --vermilion-900: var(--vermilion-dark-900);
+  --bubblegum-50: var(--bubblegum-dark-50);
+  --bubblegum-100: var(--bubblegum-dark-100);
+  --bubblegum-200: var(--bubblegum-dark-200);
+  --bubblegum-300: var(--bubblegum-dark-300);
+  --bubblegum-400: var(--bubblegum-dark-400);
+  --bubblegum-500: var(--bubblegum-dark-500);
+  --bubblegum-600: var(--bubblegum-dark-600);
+  --bubblegum-700: var(--bubblegum-dark-700);
+  --bubblegum-800: var(--bubblegum-dark-800);
+  --bubblegum-900: var(--bubblegum-dark-900);
+
+  /* Active Mode Per-Family Semantic Roles (All 12 Styles) */
+  --alabaster-accent: var(--alabaster-dark-700);
+  --alabaster-accent-hover: var(--alabaster-dark-800);
+  --alabaster-accent-active: var(--alabaster-dark-600);
+  --alabaster-accent-rgb: var(--alabaster-dark-accent-rgb);
+  --alabaster-ink: var(--alabaster-dark-50);
+  --alabaster-solid: var(--alabaster-dark-700);
+  --alabaster-solid-hover: var(--alabaster-dark-800);
+  --alabaster-solid-active: var(--alabaster-dark-600);
+  --alabaster-on-solid: var(--alabaster-dark-50);
+  --alabaster-text: var(--alabaster-dark-700);
+  --alabaster-text-strong: var(--alabaster-dark-800);
+  --opal-accent: var(--opal-dark-700);
+  --opal-accent-hover: var(--opal-dark-800);
+  --opal-accent-active: var(--opal-dark-600);
+  --opal-accent-rgb: var(--opal-dark-accent-rgb);
+  --opal-ink: var(--alabaster-dark-50);
+  --opal-solid: var(--opal-dark-700);
+  --opal-solid-hover: var(--opal-dark-800);
+  --opal-solid-active: var(--opal-dark-600);
+  --opal-on-solid: var(--alabaster-dark-50);
+  --opal-text: var(--opal-dark-700);
+  --opal-text-strong: var(--opal-dark-800);
+  --wisteria-accent: var(--wisteria-dark-700);
+  --wisteria-accent-hover: var(--wisteria-dark-800);
+  --wisteria-accent-active: var(--wisteria-dark-600);
+  --wisteria-accent-rgb: var(--wisteria-dark-accent-rgb);
+  --wisteria-ink: var(--alabaster-dark-50);
+  --wisteria-solid: var(--wisteria-dark-700);
+  --wisteria-solid-hover: var(--wisteria-dark-800);
+  --wisteria-solid-active: var(--wisteria-dark-600);
+  --wisteria-on-solid: var(--alabaster-dark-50);
+  --wisteria-text: var(--wisteria-dark-700);
+  --wisteria-text-strong: var(--wisteria-dark-800);
+  --iris-accent: var(--iris-dark-600);
+  --iris-accent-hover: var(--iris-dark-700);
+  --iris-accent-active: var(--iris-dark-500);
+  --iris-accent-rgb: var(--iris-dark-accent-rgb);
+  --iris-ink: var(--alabaster-dark-50);
+  --iris-solid: var(--iris-dark-600);
+  --iris-solid-hover: var(--iris-dark-700);
+  --iris-solid-active: var(--iris-dark-500);
+  --iris-on-solid: var(--alabaster-dark-50);
+  --iris-text: var(--iris-dark-600);
+  --iris-text-strong: var(--iris-dark-700);
+  --cornflower-accent: var(--cornflower-dark-600);
+  --cornflower-accent-hover: var(--cornflower-dark-700);
+  --cornflower-accent-active: var(--cornflower-dark-500);
+  --cornflower-accent-rgb: var(--cornflower-dark-accent-rgb);
+  --cornflower-ink: var(--alabaster-dark-50);
+  --cornflower-solid: var(--cornflower-dark-600);
+  --cornflower-solid-hover: var(--cornflower-dark-700);
+  --cornflower-solid-active: var(--cornflower-dark-500);
+  --cornflower-on-solid: var(--alabaster-dark-50);
+  --cornflower-text: var(--cornflower-dark-600);
+  --cornflower-text-strong: var(--cornflower-dark-700);
+  --aurora-accent: var(--aurora-dark-600);
+  --aurora-accent-hover: var(--aurora-dark-700);
+  --aurora-accent-active: var(--aurora-dark-500);
+  --aurora-accent-rgb: var(--aurora-dark-accent-rgb);
+  --aurora-ink: var(--alabaster-dark-50);
+  --aurora-solid: var(--aurora-dark-600);
+  --aurora-solid-hover: var(--aurora-dark-700);
+  --aurora-solid-active: var(--aurora-dark-500);
+  --aurora-on-solid: var(--alabaster-dark-50);
+  --aurora-text: var(--aurora-dark-600);
+  --aurora-text-strong: var(--aurora-dark-700);
+  --mint-accent: var(--mint-dark-600);
+  --mint-accent-hover: var(--mint-dark-700);
+  --mint-accent-active: var(--mint-dark-500);
+  --mint-accent-rgb: var(--mint-dark-accent-rgb);
+  --mint-ink: var(--alabaster-dark-50);
+  --mint-solid: var(--mint-dark-600);
+  --mint-solid-hover: var(--mint-dark-700);
+  --mint-solid-active: var(--mint-dark-500);
+  --mint-on-solid: var(--alabaster-dark-50);
+  --mint-text: var(--mint-dark-600);
+  --mint-text-strong: var(--mint-dark-700);
+  --matcha-accent: var(--matcha-dark-600);
+  --matcha-accent-hover: var(--matcha-dark-700);
+  --matcha-accent-active: var(--matcha-dark-500);
+  --matcha-accent-rgb: var(--matcha-dark-accent-rgb);
+  --matcha-ink: var(--alabaster-dark-50);
+  --matcha-solid: var(--matcha-dark-600);
+  --matcha-solid-hover: var(--matcha-dark-700);
+  --matcha-solid-active: var(--matcha-dark-500);
+  --matcha-on-solid: var(--alabaster-dark-50);
+  --matcha-text: var(--matcha-dark-600);
+  --matcha-text-strong: var(--matcha-dark-700);
+  --sunbeam-accent: var(--sunbeam-dark-600);
+  --sunbeam-accent-hover: var(--sunbeam-dark-700);
+  --sunbeam-accent-active: var(--sunbeam-dark-500);
+  --sunbeam-accent-rgb: var(--sunbeam-dark-accent-rgb);
+  --sunbeam-ink: var(--alabaster-dark-50);
+  --sunbeam-solid: var(--sunbeam-dark-600);
+  --sunbeam-solid-hover: var(--sunbeam-dark-700);
+  --sunbeam-solid-active: var(--sunbeam-dark-500);
+  --sunbeam-on-solid: var(--alabaster-dark-50);
+  --sunbeam-text: var(--sunbeam-dark-600);
+  --sunbeam-text-strong: var(--sunbeam-dark-700);
+  --caramel-accent: var(--caramel-dark-600);
+  --caramel-accent-hover: var(--caramel-dark-700);
+  --caramel-accent-active: var(--caramel-dark-500);
+  --caramel-accent-rgb: var(--caramel-dark-accent-rgb);
+  --caramel-ink: var(--alabaster-dark-50);
+  --caramel-solid: var(--caramel-dark-600);
+  --caramel-solid-hover: var(--caramel-dark-700);
+  --caramel-solid-active: var(--caramel-dark-500);
+  --caramel-on-solid: var(--alabaster-dark-50);
+  --caramel-text: var(--caramel-dark-600);
+  --caramel-text-strong: var(--caramel-dark-700);
+  --vermilion-accent: var(--vermilion-dark-600);
+  --vermilion-accent-hover: var(--vermilion-dark-700);
+  --vermilion-accent-active: var(--vermilion-dark-500);
+  --vermilion-accent-rgb: var(--vermilion-dark-accent-rgb);
+  --vermilion-ink: var(--alabaster-dark-50);
+  --vermilion-solid: var(--vermilion-dark-600);
+  --vermilion-solid-hover: var(--vermilion-dark-700);
+  --vermilion-solid-active: var(--vermilion-dark-500);
+  --vermilion-on-solid: var(--alabaster-dark-50);
+  --vermilion-text: var(--vermilion-dark-600);
+  --vermilion-text-strong: var(--vermilion-dark-700);
+  --bubblegum-accent: var(--bubblegum-dark-600);
+  --bubblegum-accent-hover: var(--bubblegum-dark-700);
+  --bubblegum-accent-active: var(--bubblegum-dark-500);
+  --bubblegum-accent-rgb: var(--bubblegum-dark-accent-rgb);
+  --bubblegum-ink: var(--alabaster-dark-50);
+  --bubblegum-solid: var(--bubblegum-dark-600);
+  --bubblegum-solid-hover: var(--bubblegum-dark-700);
+  --bubblegum-solid-active: var(--bubblegum-dark-500);
+  --bubblegum-on-solid: var(--alabaster-dark-50);
+  --bubblegum-text: var(--bubblegum-dark-600);
+  --bubblegum-text-strong: var(--bubblegum-dark-700);
+
+  /* Active Neutral Scale (Defaults to Alabaster; override via data-base) */
+  --neutral-50: var(--alabaster-50);
+  --neutral-100: var(--alabaster-100);
+  --neutral-200: var(--alabaster-200);
+  --neutral-300: var(--alabaster-300);
+  --neutral-400: var(--alabaster-400);
+  --neutral-500: var(--alabaster-500);
+  --neutral-600: var(--alabaster-600);
+  --neutral-700: var(--alabaster-700);
+  --neutral-800: var(--alabaster-800);
+  --neutral-900: var(--alabaster-900);
+  --color-canvas-rgb: var(--_sp-alabaster-50-rgb);
+  --color-surface-rgb: var(--_sp-alabaster-100-rgb);
+  --color-ink-rgb: var(--_sp-alabaster-900-rgb);
+
+  /* Base Surfaces, Glassmorphism & Overlays */
+  --color-canvas: var(--neutral-50);
+  --color-surface: var(--neutral-100);
+  --color-surface-subtle: rgb(var(--color-ink-rgb) / var(--_sp-surface-subtle-alpha));
+  --color-surface-hover: rgb(var(--color-ink-rgb) / var(--_sp-surface-hover-alpha));
+  --color-surface-active: rgb(var(--color-ink-rgb) / var(--_sp-surface-active-alpha));
+  --color-elevated: var(--neutral-200);
+  --color-surface-raised: var(--_sp-alabaster-raised);
+  --color-surface-sunken: var(--_sp-alabaster-sunken);
+  --color-surface-inverse: var(--neutral-900);
+  --color-surface-glass: rgb(var(--_sp-alabaster-glass-rgb) / var(--_sp-glass-alpha));
+  --color-surface-glass-strong: rgb(var(--_sp-alabaster-glass-rgb) / var(--_sp-glass-strong-alpha));
+  --color-surface-glass-border: rgb(var(--color-ink-rgb) / var(--_sp-glass-border-alpha));
+  --color-scrim: var(--_sp-alabaster-scrim);
+
+  /* Borders & Dividers */
+  --color-border-subtle: rgb(var(--color-ink-rgb) / var(--_sp-border-subtle-alpha));
+  --color-border: var(--neutral-200);
+  --color-border-strong: var(--neutral-300);
+  --color-border-focus: var(--alabaster-solid);
+
+  /* Ink & Typography Hierarchy */
+  --color-ink: var(--neutral-900);
+  --color-ink-secondary: var(--neutral-700);
+  --color-muted: var(--neutral-600);
+  --color-ink-muted: var(--neutral-600);
+  --color-ink-subtle: var(--neutral-500);
+  --color-ink-inverse: var(--neutral-50);
+  --color-link: var(--cornflower-text);
+  --color-link-hover: var(--cornflower-text-strong);
+
+  /* Disabled, Selection & Scrollbar States */
+  --color-disabled-bg: var(--neutral-100);
+  --color-disabled-border: var(--neutral-200);
+  --color-disabled-ink: var(--neutral-500);
+  --color-selection-bg: rgb(var(--alabaster-accent-rgb) / var(--_sp-selection-alpha));
+  --color-selection-ink: var(--neutral-900);
+  --color-scrollbar-track: transparent;
+  --color-scrollbar-thumb: rgb(var(--color-ink-rgb) / var(--_sp-scrollbar-alpha));
+  --color-scrollbar-thumb-hover: rgb(var(--color-ink-rgb) / var(--_sp-scrollbar-hover-alpha));
+
+  /* Semantic Feedback Roles (Overridable Defaults: Cornflower / Mint / Caramel / Vermilion) */
+  --color-info: var(--cornflower-accent);
+  --color-info-solid: var(--cornflower-solid);
+  --color-info-soft: var(--cornflower-100);
+  --color-info-border: var(--cornflower-300);
+  --color-info-text: var(--cornflower-text);
+  --color-info-ink: var(--cornflower-ink);
+  --color-info-on-solid: var(--cornflower-on-solid);
+  --color-success: var(--mint-accent);
+  --color-success-solid: var(--mint-solid);
+  --color-success-soft: var(--mint-100);
+  --color-success-border: var(--mint-300);
+  --color-success-text: var(--mint-text);
+  --color-success-ink: var(--mint-ink);
+  --color-success-on-solid: var(--mint-on-solid);
+  --color-warning: var(--caramel-accent);
+  --color-warning-solid: var(--caramel-solid);
+  --color-warning-soft: var(--caramel-100);
+  --color-warning-border: var(--caramel-300);
+  --color-warning-text: var(--caramel-text);
+  --color-warning-ink: var(--caramel-ink);
+  --color-warning-on-solid: var(--caramel-on-solid);
+  --color-danger: var(--vermilion-accent);
+  --color-danger-solid: var(--vermilion-solid);
+  --color-danger-soft: var(--vermilion-100);
+  --color-danger-border: var(--vermilion-300);
+  --color-danger-text: var(--vermilion-text);
+  --color-danger-ink: var(--vermilion-ink);
+  --color-danger-on-solid: var(--vermilion-on-solid);
+
+  /* Active Color Style Binding (Defaults to Alabaster; override via data-style) */
+  --style-50: var(--alabaster-50);
+  --style-100: var(--alabaster-100);
+  --style-200: var(--alabaster-200);
+  --style-300: var(--alabaster-300);
+  --style-400: var(--alabaster-400);
+  --style-500: var(--alabaster-500);
+  --style-600: var(--alabaster-600);
+  --style-700: var(--alabaster-700);
+  --style-800: var(--alabaster-800);
+  --style-900: var(--alabaster-900);
+  --style-accent: var(--alabaster-accent);
+  --style-accent-hover: var(--alabaster-accent-hover);
+  --style-accent-active: var(--alabaster-accent-active);
+  --style-accent-rgb: var(--alabaster-accent-rgb);
+  --style-ink: var(--alabaster-ink);
+  --style-solid: var(--alabaster-solid);
+  --style-solid-hover: var(--alabaster-solid-hover);
+  --style-solid-active: var(--alabaster-solid-active);
+  --style-on-solid: var(--alabaster-on-solid);
+  --style-soft: var(--alabaster-100);
+  --style-soft-hover: var(--alabaster-200);
+  --style-soft-active: var(--alabaster-300);
+  --style-tint: rgb(var(--alabaster-accent-rgb) / var(--_sp-tint-alpha));
+  --style-border-subtle: var(--alabaster-200);
+  --style-border: var(--alabaster-300);
+  --style-border-strong: var(--alabaster-400);
+  --style-text: var(--alabaster-text);
+  --style-text-strong: var(--alabaster-text-strong);
+  --style-ring: rgb(var(--alabaster-accent-rgb) / var(--_sp-ring-alpha));
+  --style-selection: rgb(var(--alabaster-accent-rgb) / var(--_sp-selection-alpha));
+  --style-oklch: var(--oklch-alabaster-dark);
+
+  /* Elevation, Focus Ring & Satin Finishes */
+  --shadow-xs: 0 1px 1px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-xs-a));
+  --shadow-sm: 0 1px 2px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-sm-a1)), 0 1px 3px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-sm-a2));
+  --shadow-md: 0 10px 28px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-md-a1)), 0 2px 6px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-md-a2));
+  --shadow-lg: 0 20px 44px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-lg-a1)), 0 4px 12px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-lg-a2));
+  --shadow-xl: 0 30px 68px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-xl-a1)), 0 8px 22px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-xl-a2));
+  --shadow-inset: inset 0 1px 2px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-inset-a));
+  --color-ring: var(--style-ring);
+  --color-ring-offset: var(--neutral-50);
+  --shadow-ring: 0 0 0 3px var(--style-ring);
+  --surface-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.06) 0%, rgb(255 255 255 / 0) 48%);
+  --prism-gradient: linear-gradient(135deg, var(--iris-accent) 0%, var(--cornflower-accent) 25%, var(--mint-accent) 50%, var(--sunbeam-accent) 75%, var(--bubblegum-accent) 100%);
+
+  /* Data Visualization Categorical Palette (Ordered for Maximum Hue Separation) */
+  --chart-1: var(--cornflower-600);
+  --chart-2: var(--vermilion-600);
+  --chart-3: var(--mint-600);
+  --chart-4: var(--caramel-600);
+  --chart-5: var(--iris-600);
+  --chart-6: var(--matcha-600);
+  --chart-7: var(--bubblegum-600);
+  --chart-8: var(--aurora-600);
+  --chart-9: var(--sunbeam-600);
+  --chart-neutral: var(--neutral-500);
+  --chart-grid: rgb(var(--color-ink-rgb) / var(--_sp-chart-grid-alpha));
+  --chart-axis: var(--neutral-600);
+  --chart-tooltip-bg: var(--neutral-900);
+  --chart-tooltip-ink: var(--neutral-50);
+
+  /* OKLCH Style Anchor Equivalents */
+  --oklch-alabaster: var(--oklch-alabaster-dark);
+  --oklch-opal: var(--oklch-opal-dark);
+  --oklch-wisteria: var(--oklch-wisteria-dark);
+  --oklch-iris: var(--oklch-iris-dark);
+  --oklch-cornflower: var(--oklch-cornflower-dark);
+  --oklch-aurora: var(--oklch-aurora-dark);
+  --oklch-mint: var(--oklch-mint-dark);
+  --oklch-matcha: var(--oklch-matcha-dark);
+  --oklch-sunbeam: var(--oklch-sunbeam-dark);
+  --oklch-caramel: var(--oklch-caramel-dark);
+  --oklch-vermilion: var(--oklch-vermilion-dark);
+  --oklch-bubblegum: var(--oklch-bubblegum-dark);
+}
+
+/* Automatic OS preference support via data-theme="auto" | "system" | .theme-auto */
+@media (prefers-color-scheme: dark) {
+  [data-theme="auto"],
+  [data-theme="system"],
+  .theme-auto {
+    color-scheme: dark;
+
+    /* Mode-Calibrated Alpha & Surface Constants */
+    --_sp-glass-alpha: 0.76;
+    --_sp-glass-strong-alpha: 0.88;
+    --_sp-glass-border-alpha: 0.12;
+    --_sp-surface-subtle-alpha: 0.05;
+    --_sp-surface-hover-alpha: 0.08;
+    --_sp-surface-active-alpha: 0.14;
+    --_sp-border-subtle-alpha: 0.10;
+    --_sp-ring-alpha: 0.42;
+    --_sp-tint-alpha: 0.16;
+    --_sp-selection-alpha: 0.30;
+    --_sp-scrollbar-alpha: 0.22;
+    --_sp-scrollbar-hover-alpha: 0.36;
+    --_sp-chart-grid-alpha: 0.12;
+    --_sp-shadow-xs-a: 0.28;
+    --_sp-shadow-sm-a1: 0.36;
+    --_sp-shadow-sm-a2: 0.24;
+    --_sp-shadow-md-a1: 0.48;
+    --_sp-shadow-md-a2: 0.32;
+    --_sp-shadow-lg-a1: 0.56;
+    --_sp-shadow-lg-a2: 0.36;
+    --_sp-shadow-xl-a1: 0.66;
+    --_sp-shadow-xl-a2: 0.42;
+    --_sp-shadow-inset-a: 0.42;
+    --_sp-alabaster-50-rgb: var(--alabaster-dark-50-rgb);
+    --_sp-alabaster-100-rgb: var(--alabaster-dark-100-rgb);
+    --_sp-alabaster-900-rgb: var(--alabaster-dark-900-rgb);
+    --_sp-alabaster-glass-rgb: var(--alabaster-dark-100-rgb);
+    --_sp-alabaster-shadow-rgb: 0 0 0;
+    --_sp-alabaster-raised: var(--alabaster-dark-200);
+    --_sp-alabaster-sunken: #0A0908;
+    --_sp-alabaster-scrim: rgb(0 0 0 / 0.64);
+    --_sp-opal-50-rgb: var(--opal-dark-50-rgb);
+    --_sp-opal-100-rgb: var(--opal-dark-100-rgb);
+    --_sp-opal-900-rgb: var(--opal-dark-900-rgb);
+    --_sp-opal-glass-rgb: var(--opal-dark-100-rgb);
+    --_sp-opal-shadow-rgb: 0 0 0;
+    --_sp-opal-raised: var(--opal-dark-200);
+    --_sp-opal-sunken: #090710;
+    --_sp-opal-scrim: rgb(0 0 0 / 0.64);
+    --_sp-wisteria-50-rgb: var(--wisteria-dark-50-rgb);
+    --_sp-wisteria-100-rgb: var(--wisteria-dark-100-rgb);
+    --_sp-wisteria-900-rgb: var(--wisteria-dark-900-rgb);
+    --_sp-wisteria-glass-rgb: var(--wisteria-dark-100-rgb);
+    --_sp-wisteria-shadow-rgb: 0 0 0;
+    --_sp-wisteria-raised: var(--wisteria-dark-200);
+    --_sp-wisteria-sunken: #080612;
+    --_sp-wisteria-scrim: rgb(0 0 0 / 0.64);
+
+    /* Active Mode 12-Style Ramps (50-900) */
+    --alabaster-50: var(--alabaster-dark-50);
+    --alabaster-100: var(--alabaster-dark-100);
+    --alabaster-200: var(--alabaster-dark-200);
+    --alabaster-300: var(--alabaster-dark-300);
+    --alabaster-400: var(--alabaster-dark-400);
+    --alabaster-500: var(--alabaster-dark-500);
+    --alabaster-600: var(--alabaster-dark-600);
+    --alabaster-700: var(--alabaster-dark-700);
+    --alabaster-800: var(--alabaster-dark-800);
+    --alabaster-900: var(--alabaster-dark-900);
+    --opal-50: var(--opal-dark-50);
+    --opal-100: var(--opal-dark-100);
+    --opal-200: var(--opal-dark-200);
+    --opal-300: var(--opal-dark-300);
+    --opal-400: var(--opal-dark-400);
+    --opal-500: var(--opal-dark-500);
+    --opal-600: var(--opal-dark-600);
+    --opal-700: var(--opal-dark-700);
+    --opal-800: var(--opal-dark-800);
+    --opal-900: var(--opal-dark-900);
+    --wisteria-50: var(--wisteria-dark-50);
+    --wisteria-100: var(--wisteria-dark-100);
+    --wisteria-200: var(--wisteria-dark-200);
+    --wisteria-300: var(--wisteria-dark-300);
+    --wisteria-400: var(--wisteria-dark-400);
+    --wisteria-500: var(--wisteria-dark-500);
+    --wisteria-600: var(--wisteria-dark-600);
+    --wisteria-700: var(--wisteria-dark-700);
+    --wisteria-800: var(--wisteria-dark-800);
+    --wisteria-900: var(--wisteria-dark-900);
+    --iris-50: var(--iris-dark-50);
+    --iris-100: var(--iris-dark-100);
+    --iris-200: var(--iris-dark-200);
+    --iris-300: var(--iris-dark-300);
+    --iris-400: var(--iris-dark-400);
+    --iris-500: var(--iris-dark-500);
+    --iris-600: var(--iris-dark-600);
+    --iris-700: var(--iris-dark-700);
+    --iris-800: var(--iris-dark-800);
+    --iris-900: var(--iris-dark-900);
+    --cornflower-50: var(--cornflower-dark-50);
+    --cornflower-100: var(--cornflower-dark-100);
+    --cornflower-200: var(--cornflower-dark-200);
+    --cornflower-300: var(--cornflower-dark-300);
+    --cornflower-400: var(--cornflower-dark-400);
+    --cornflower-500: var(--cornflower-dark-500);
+    --cornflower-600: var(--cornflower-dark-600);
+    --cornflower-700: var(--cornflower-dark-700);
+    --cornflower-800: var(--cornflower-dark-800);
+    --cornflower-900: var(--cornflower-dark-900);
+    --aurora-50: var(--aurora-dark-50);
+    --aurora-100: var(--aurora-dark-100);
+    --aurora-200: var(--aurora-dark-200);
+    --aurora-300: var(--aurora-dark-300);
+    --aurora-400: var(--aurora-dark-400);
+    --aurora-500: var(--aurora-dark-500);
+    --aurora-600: var(--aurora-dark-600);
+    --aurora-700: var(--aurora-dark-700);
+    --aurora-800: var(--aurora-dark-800);
+    --aurora-900: var(--aurora-dark-900);
+    --mint-50: var(--mint-dark-50);
+    --mint-100: var(--mint-dark-100);
+    --mint-200: var(--mint-dark-200);
+    --mint-300: var(--mint-dark-300);
+    --mint-400: var(--mint-dark-400);
+    --mint-500: var(--mint-dark-500);
+    --mint-600: var(--mint-dark-600);
+    --mint-700: var(--mint-dark-700);
+    --mint-800: var(--mint-dark-800);
+    --mint-900: var(--mint-dark-900);
+    --matcha-50: var(--matcha-dark-50);
+    --matcha-100: var(--matcha-dark-100);
+    --matcha-200: var(--matcha-dark-200);
+    --matcha-300: var(--matcha-dark-300);
+    --matcha-400: var(--matcha-dark-400);
+    --matcha-500: var(--matcha-dark-500);
+    --matcha-600: var(--matcha-dark-600);
+    --matcha-700: var(--matcha-dark-700);
+    --matcha-800: var(--matcha-dark-800);
+    --matcha-900: var(--matcha-dark-900);
+    --sunbeam-50: var(--sunbeam-dark-50);
+    --sunbeam-100: var(--sunbeam-dark-100);
+    --sunbeam-200: var(--sunbeam-dark-200);
+    --sunbeam-300: var(--sunbeam-dark-300);
+    --sunbeam-400: var(--sunbeam-dark-400);
+    --sunbeam-500: var(--sunbeam-dark-500);
+    --sunbeam-600: var(--sunbeam-dark-600);
+    --sunbeam-700: var(--sunbeam-dark-700);
+    --sunbeam-800: var(--sunbeam-dark-800);
+    --sunbeam-900: var(--sunbeam-dark-900);
+    --caramel-50: var(--caramel-dark-50);
+    --caramel-100: var(--caramel-dark-100);
+    --caramel-200: var(--caramel-dark-200);
+    --caramel-300: var(--caramel-dark-300);
+    --caramel-400: var(--caramel-dark-400);
+    --caramel-500: var(--caramel-dark-500);
+    --caramel-600: var(--caramel-dark-600);
+    --caramel-700: var(--caramel-dark-700);
+    --caramel-800: var(--caramel-dark-800);
+    --caramel-900: var(--caramel-dark-900);
+    --vermilion-50: var(--vermilion-dark-50);
+    --vermilion-100: var(--vermilion-dark-100);
+    --vermilion-200: var(--vermilion-dark-200);
+    --vermilion-300: var(--vermilion-dark-300);
+    --vermilion-400: var(--vermilion-dark-400);
+    --vermilion-500: var(--vermilion-dark-500);
+    --vermilion-600: var(--vermilion-dark-600);
+    --vermilion-700: var(--vermilion-dark-700);
+    --vermilion-800: var(--vermilion-dark-800);
+    --vermilion-900: var(--vermilion-dark-900);
+    --bubblegum-50: var(--bubblegum-dark-50);
+    --bubblegum-100: var(--bubblegum-dark-100);
+    --bubblegum-200: var(--bubblegum-dark-200);
+    --bubblegum-300: var(--bubblegum-dark-300);
+    --bubblegum-400: var(--bubblegum-dark-400);
+    --bubblegum-500: var(--bubblegum-dark-500);
+    --bubblegum-600: var(--bubblegum-dark-600);
+    --bubblegum-700: var(--bubblegum-dark-700);
+    --bubblegum-800: var(--bubblegum-dark-800);
+    --bubblegum-900: var(--bubblegum-dark-900);
+
+    /* Active Mode Per-Family Semantic Roles (All 12 Styles) */
+    --alabaster-accent: var(--alabaster-dark-700);
+    --alabaster-accent-hover: var(--alabaster-dark-800);
+    --alabaster-accent-active: var(--alabaster-dark-600);
+    --alabaster-accent-rgb: var(--alabaster-dark-accent-rgb);
+    --alabaster-ink: var(--alabaster-dark-50);
+    --alabaster-solid: var(--alabaster-dark-700);
+    --alabaster-solid-hover: var(--alabaster-dark-800);
+    --alabaster-solid-active: var(--alabaster-dark-600);
+    --alabaster-on-solid: var(--alabaster-dark-50);
+    --alabaster-text: var(--alabaster-dark-700);
+    --alabaster-text-strong: var(--alabaster-dark-800);
+    --opal-accent: var(--opal-dark-700);
+    --opal-accent-hover: var(--opal-dark-800);
+    --opal-accent-active: var(--opal-dark-600);
+    --opal-accent-rgb: var(--opal-dark-accent-rgb);
+    --opal-ink: var(--alabaster-dark-50);
+    --opal-solid: var(--opal-dark-700);
+    --opal-solid-hover: var(--opal-dark-800);
+    --opal-solid-active: var(--opal-dark-600);
+    --opal-on-solid: var(--alabaster-dark-50);
+    --opal-text: var(--opal-dark-700);
+    --opal-text-strong: var(--opal-dark-800);
+    --wisteria-accent: var(--wisteria-dark-700);
+    --wisteria-accent-hover: var(--wisteria-dark-800);
+    --wisteria-accent-active: var(--wisteria-dark-600);
+    --wisteria-accent-rgb: var(--wisteria-dark-accent-rgb);
+    --wisteria-ink: var(--alabaster-dark-50);
+    --wisteria-solid: var(--wisteria-dark-700);
+    --wisteria-solid-hover: var(--wisteria-dark-800);
+    --wisteria-solid-active: var(--wisteria-dark-600);
+    --wisteria-on-solid: var(--alabaster-dark-50);
+    --wisteria-text: var(--wisteria-dark-700);
+    --wisteria-text-strong: var(--wisteria-dark-800);
+    --iris-accent: var(--iris-dark-600);
+    --iris-accent-hover: var(--iris-dark-700);
+    --iris-accent-active: var(--iris-dark-500);
+    --iris-accent-rgb: var(--iris-dark-accent-rgb);
+    --iris-ink: var(--alabaster-dark-50);
+    --iris-solid: var(--iris-dark-600);
+    --iris-solid-hover: var(--iris-dark-700);
+    --iris-solid-active: var(--iris-dark-500);
+    --iris-on-solid: var(--alabaster-dark-50);
+    --iris-text: var(--iris-dark-600);
+    --iris-text-strong: var(--iris-dark-700);
+    --cornflower-accent: var(--cornflower-dark-600);
+    --cornflower-accent-hover: var(--cornflower-dark-700);
+    --cornflower-accent-active: var(--cornflower-dark-500);
+    --cornflower-accent-rgb: var(--cornflower-dark-accent-rgb);
+    --cornflower-ink: var(--alabaster-dark-50);
+    --cornflower-solid: var(--cornflower-dark-600);
+    --cornflower-solid-hover: var(--cornflower-dark-700);
+    --cornflower-solid-active: var(--cornflower-dark-500);
+    --cornflower-on-solid: var(--alabaster-dark-50);
+    --cornflower-text: var(--cornflower-dark-600);
+    --cornflower-text-strong: var(--cornflower-dark-700);
+    --aurora-accent: var(--aurora-dark-600);
+    --aurora-accent-hover: var(--aurora-dark-700);
+    --aurora-accent-active: var(--aurora-dark-500);
+    --aurora-accent-rgb: var(--aurora-dark-accent-rgb);
+    --aurora-ink: var(--alabaster-dark-50);
+    --aurora-solid: var(--aurora-dark-600);
+    --aurora-solid-hover: var(--aurora-dark-700);
+    --aurora-solid-active: var(--aurora-dark-500);
+    --aurora-on-solid: var(--alabaster-dark-50);
+    --aurora-text: var(--aurora-dark-600);
+    --aurora-text-strong: var(--aurora-dark-700);
+    --mint-accent: var(--mint-dark-600);
+    --mint-accent-hover: var(--mint-dark-700);
+    --mint-accent-active: var(--mint-dark-500);
+    --mint-accent-rgb: var(--mint-dark-accent-rgb);
+    --mint-ink: var(--alabaster-dark-50);
+    --mint-solid: var(--mint-dark-600);
+    --mint-solid-hover: var(--mint-dark-700);
+    --mint-solid-active: var(--mint-dark-500);
+    --mint-on-solid: var(--alabaster-dark-50);
+    --mint-text: var(--mint-dark-600);
+    --mint-text-strong: var(--mint-dark-700);
+    --matcha-accent: var(--matcha-dark-600);
+    --matcha-accent-hover: var(--matcha-dark-700);
+    --matcha-accent-active: var(--matcha-dark-500);
+    --matcha-accent-rgb: var(--matcha-dark-accent-rgb);
+    --matcha-ink: var(--alabaster-dark-50);
+    --matcha-solid: var(--matcha-dark-600);
+    --matcha-solid-hover: var(--matcha-dark-700);
+    --matcha-solid-active: var(--matcha-dark-500);
+    --matcha-on-solid: var(--alabaster-dark-50);
+    --matcha-text: var(--matcha-dark-600);
+    --matcha-text-strong: var(--matcha-dark-700);
+    --sunbeam-accent: var(--sunbeam-dark-600);
+    --sunbeam-accent-hover: var(--sunbeam-dark-700);
+    --sunbeam-accent-active: var(--sunbeam-dark-500);
+    --sunbeam-accent-rgb: var(--sunbeam-dark-accent-rgb);
+    --sunbeam-ink: var(--alabaster-dark-50);
+    --sunbeam-solid: var(--sunbeam-dark-600);
+    --sunbeam-solid-hover: var(--sunbeam-dark-700);
+    --sunbeam-solid-active: var(--sunbeam-dark-500);
+    --sunbeam-on-solid: var(--alabaster-dark-50);
+    --sunbeam-text: var(--sunbeam-dark-600);
+    --sunbeam-text-strong: var(--sunbeam-dark-700);
+    --caramel-accent: var(--caramel-dark-600);
+    --caramel-accent-hover: var(--caramel-dark-700);
+    --caramel-accent-active: var(--caramel-dark-500);
+    --caramel-accent-rgb: var(--caramel-dark-accent-rgb);
+    --caramel-ink: var(--alabaster-dark-50);
+    --caramel-solid: var(--caramel-dark-600);
+    --caramel-solid-hover: var(--caramel-dark-700);
+    --caramel-solid-active: var(--caramel-dark-500);
+    --caramel-on-solid: var(--alabaster-dark-50);
+    --caramel-text: var(--caramel-dark-600);
+    --caramel-text-strong: var(--caramel-dark-700);
+    --vermilion-accent: var(--vermilion-dark-600);
+    --vermilion-accent-hover: var(--vermilion-dark-700);
+    --vermilion-accent-active: var(--vermilion-dark-500);
+    --vermilion-accent-rgb: var(--vermilion-dark-accent-rgb);
+    --vermilion-ink: var(--alabaster-dark-50);
+    --vermilion-solid: var(--vermilion-dark-600);
+    --vermilion-solid-hover: var(--vermilion-dark-700);
+    --vermilion-solid-active: var(--vermilion-dark-500);
+    --vermilion-on-solid: var(--alabaster-dark-50);
+    --vermilion-text: var(--vermilion-dark-600);
+    --vermilion-text-strong: var(--vermilion-dark-700);
+    --bubblegum-accent: var(--bubblegum-dark-600);
+    --bubblegum-accent-hover: var(--bubblegum-dark-700);
+    --bubblegum-accent-active: var(--bubblegum-dark-500);
+    --bubblegum-accent-rgb: var(--bubblegum-dark-accent-rgb);
+    --bubblegum-ink: var(--alabaster-dark-50);
+    --bubblegum-solid: var(--bubblegum-dark-600);
+    --bubblegum-solid-hover: var(--bubblegum-dark-700);
+    --bubblegum-solid-active: var(--bubblegum-dark-500);
+    --bubblegum-on-solid: var(--alabaster-dark-50);
+    --bubblegum-text: var(--bubblegum-dark-600);
+    --bubblegum-text-strong: var(--bubblegum-dark-700);
+
+    /* Active Neutral Scale (Defaults to Alabaster; override via data-base) */
+    --neutral-50: var(--alabaster-50);
+    --neutral-100: var(--alabaster-100);
+    --neutral-200: var(--alabaster-200);
+    --neutral-300: var(--alabaster-300);
+    --neutral-400: var(--alabaster-400);
+    --neutral-500: var(--alabaster-500);
+    --neutral-600: var(--alabaster-600);
+    --neutral-700: var(--alabaster-700);
+    --neutral-800: var(--alabaster-800);
+    --neutral-900: var(--alabaster-900);
+    --color-canvas-rgb: var(--_sp-alabaster-50-rgb);
+    --color-surface-rgb: var(--_sp-alabaster-100-rgb);
+    --color-ink-rgb: var(--_sp-alabaster-900-rgb);
+
+    /* Base Surfaces, Glassmorphism & Overlays */
+    --color-canvas: var(--neutral-50);
+    --color-surface: var(--neutral-100);
+    --color-surface-subtle: rgb(var(--color-ink-rgb) / var(--_sp-surface-subtle-alpha));
+    --color-surface-hover: rgb(var(--color-ink-rgb) / var(--_sp-surface-hover-alpha));
+    --color-surface-active: rgb(var(--color-ink-rgb) / var(--_sp-surface-active-alpha));
+    --color-elevated: var(--neutral-200);
+    --color-surface-raised: var(--_sp-alabaster-raised);
+    --color-surface-sunken: var(--_sp-alabaster-sunken);
+    --color-surface-inverse: var(--neutral-900);
+    --color-surface-glass: rgb(var(--_sp-alabaster-glass-rgb) / var(--_sp-glass-alpha));
+    --color-surface-glass-strong: rgb(var(--_sp-alabaster-glass-rgb) / var(--_sp-glass-strong-alpha));
+    --color-surface-glass-border: rgb(var(--color-ink-rgb) / var(--_sp-glass-border-alpha));
+    --color-scrim: var(--_sp-alabaster-scrim);
+
+    /* Borders & Dividers */
+    --color-border-subtle: rgb(var(--color-ink-rgb) / var(--_sp-border-subtle-alpha));
+    --color-border: var(--neutral-200);
+    --color-border-strong: var(--neutral-300);
+    --color-border-focus: var(--alabaster-solid);
+
+    /* Ink & Typography Hierarchy */
+    --color-ink: var(--neutral-900);
+    --color-ink-secondary: var(--neutral-700);
+    --color-muted: var(--neutral-600);
+    --color-ink-muted: var(--neutral-600);
+    --color-ink-subtle: var(--neutral-500);
+    --color-ink-inverse: var(--neutral-50);
+    --color-link: var(--cornflower-text);
+    --color-link-hover: var(--cornflower-text-strong);
+
+    /* Disabled, Selection & Scrollbar States */
+    --color-disabled-bg: var(--neutral-100);
+    --color-disabled-border: var(--neutral-200);
+    --color-disabled-ink: var(--neutral-500);
+    --color-selection-bg: rgb(var(--alabaster-accent-rgb) / var(--_sp-selection-alpha));
+    --color-selection-ink: var(--neutral-900);
+    --color-scrollbar-track: transparent;
+    --color-scrollbar-thumb: rgb(var(--color-ink-rgb) / var(--_sp-scrollbar-alpha));
+    --color-scrollbar-thumb-hover: rgb(var(--color-ink-rgb) / var(--_sp-scrollbar-hover-alpha));
+
+    /* Semantic Feedback Roles (Overridable Defaults: Cornflower / Mint / Caramel / Vermilion) */
+    --color-info: var(--cornflower-accent);
+    --color-info-solid: var(--cornflower-solid);
+    --color-info-soft: var(--cornflower-100);
+    --color-info-border: var(--cornflower-300);
+    --color-info-text: var(--cornflower-text);
+    --color-info-ink: var(--cornflower-ink);
+    --color-info-on-solid: var(--cornflower-on-solid);
+    --color-success: var(--mint-accent);
+    --color-success-solid: var(--mint-solid);
+    --color-success-soft: var(--mint-100);
+    --color-success-border: var(--mint-300);
+    --color-success-text: var(--mint-text);
+    --color-success-ink: var(--mint-ink);
+    --color-success-on-solid: var(--mint-on-solid);
+    --color-warning: var(--caramel-accent);
+    --color-warning-solid: var(--caramel-solid);
+    --color-warning-soft: var(--caramel-100);
+    --color-warning-border: var(--caramel-300);
+    --color-warning-text: var(--caramel-text);
+    --color-warning-ink: var(--caramel-ink);
+    --color-warning-on-solid: var(--caramel-on-solid);
+    --color-danger: var(--vermilion-accent);
+    --color-danger-solid: var(--vermilion-solid);
+    --color-danger-soft: var(--vermilion-100);
+    --color-danger-border: var(--vermilion-300);
+    --color-danger-text: var(--vermilion-text);
+    --color-danger-ink: var(--vermilion-ink);
+    --color-danger-on-solid: var(--vermilion-on-solid);
+
+    /* Active Color Style Binding (Defaults to Alabaster; override via data-style) */
+    --style-50: var(--alabaster-50);
+    --style-100: var(--alabaster-100);
+    --style-200: var(--alabaster-200);
+    --style-300: var(--alabaster-300);
+    --style-400: var(--alabaster-400);
+    --style-500: var(--alabaster-500);
+    --style-600: var(--alabaster-600);
+    --style-700: var(--alabaster-700);
+    --style-800: var(--alabaster-800);
+    --style-900: var(--alabaster-900);
+    --style-accent: var(--alabaster-accent);
+    --style-accent-hover: var(--alabaster-accent-hover);
+    --style-accent-active: var(--alabaster-accent-active);
+    --style-accent-rgb: var(--alabaster-accent-rgb);
+    --style-ink: var(--alabaster-ink);
+    --style-solid: var(--alabaster-solid);
+    --style-solid-hover: var(--alabaster-solid-hover);
+    --style-solid-active: var(--alabaster-solid-active);
+    --style-on-solid: var(--alabaster-on-solid);
+    --style-soft: var(--alabaster-100);
+    --style-soft-hover: var(--alabaster-200);
+    --style-soft-active: var(--alabaster-300);
+    --style-tint: rgb(var(--alabaster-accent-rgb) / var(--_sp-tint-alpha));
+    --style-border-subtle: var(--alabaster-200);
+    --style-border: var(--alabaster-300);
+    --style-border-strong: var(--alabaster-400);
+    --style-text: var(--alabaster-text);
+    --style-text-strong: var(--alabaster-text-strong);
+    --style-ring: rgb(var(--alabaster-accent-rgb) / var(--_sp-ring-alpha));
+    --style-selection: rgb(var(--alabaster-accent-rgb) / var(--_sp-selection-alpha));
+    --style-oklch: var(--oklch-alabaster-dark);
+
+    /* Elevation, Focus Ring & Satin Finishes */
+    --shadow-xs: 0 1px 1px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-xs-a));
+    --shadow-sm: 0 1px 2px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-sm-a1)), 0 1px 3px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-sm-a2));
+    --shadow-md: 0 10px 28px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-md-a1)), 0 2px 6px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-md-a2));
+    --shadow-lg: 0 20px 44px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-lg-a1)), 0 4px 12px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-lg-a2));
+    --shadow-xl: 0 30px 68px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-xl-a1)), 0 8px 22px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-xl-a2));
+    --shadow-inset: inset 0 1px 2px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-inset-a));
+    --color-ring: var(--style-ring);
+    --color-ring-offset: var(--neutral-50);
+    --shadow-ring: 0 0 0 3px var(--style-ring);
+    --surface-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.06) 0%, rgb(255 255 255 / 0) 48%);
+    --prism-gradient: linear-gradient(135deg, var(--iris-accent) 0%, var(--cornflower-accent) 25%, var(--mint-accent) 50%, var(--sunbeam-accent) 75%, var(--bubblegum-accent) 100%);
+
+    /* Data Visualization Categorical Palette (Ordered for Maximum Hue Separation) */
+    --chart-1: var(--cornflower-600);
+    --chart-2: var(--vermilion-600);
+    --chart-3: var(--mint-600);
+    --chart-4: var(--caramel-600);
+    --chart-5: var(--iris-600);
+    --chart-6: var(--matcha-600);
+    --chart-7: var(--bubblegum-600);
+    --chart-8: var(--aurora-600);
+    --chart-9: var(--sunbeam-600);
+    --chart-neutral: var(--neutral-500);
+    --chart-grid: rgb(var(--color-ink-rgb) / var(--_sp-chart-grid-alpha));
+    --chart-axis: var(--neutral-600);
+    --chart-tooltip-bg: var(--neutral-900);
+    --chart-tooltip-ink: var(--neutral-50);
+
+    /* OKLCH Style Anchor Equivalents */
+    --oklch-alabaster: var(--oklch-alabaster-dark);
+    --oklch-opal: var(--oklch-opal-dark);
+    --oklch-wisteria: var(--oklch-wisteria-dark);
+    --oklch-iris: var(--oklch-iris-dark);
+    --oklch-cornflower: var(--oklch-cornflower-dark);
+    --oklch-aurora: var(--oklch-aurora-dark);
+    --oklch-mint: var(--oklch-mint-dark);
+    --oklch-matcha: var(--oklch-matcha-dark);
+    --oklch-sunbeam: var(--oklch-sunbeam-dark);
+    --oklch-caramel: var(--oklch-caramel-dark);
+    --oklch-vermilion: var(--oklch-vermilion-dark);
+    --oklch-bubblegum: var(--oklch-bubblegum-dark);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. Neutral Canvas Base Overrides (data-base — Light & Dark Adaptive)
+ *    Optional: set data-base="alabaster" | "opal" | "wisteria" alongside
+ *    any theme mode to switch the neutral surface and ink foundation.
+ * --------------------------------------------------------------------------- */
+/* 01/12 Alabaster (Warm Neutral — Default) */
+[data-base="alabaster"] {
+  --neutral-50: var(--alabaster-50);
+  --neutral-100: var(--alabaster-100);
+  --neutral-200: var(--alabaster-200);
+  --neutral-300: var(--alabaster-300);
+  --neutral-400: var(--alabaster-400);
+  --neutral-500: var(--alabaster-500);
+  --neutral-600: var(--alabaster-600);
+  --neutral-700: var(--alabaster-700);
+  --neutral-800: var(--alabaster-800);
+  --neutral-900: var(--alabaster-900);
+  --color-canvas-rgb: var(--_sp-alabaster-50-rgb);
+  --color-surface-rgb: var(--_sp-alabaster-100-rgb);
+  --color-ink-rgb: var(--_sp-alabaster-900-rgb);
+  --color-canvas: var(--alabaster-50);
+  --color-surface: var(--alabaster-100);
+  --color-surface-subtle: rgb(var(--_sp-alabaster-900-rgb) / var(--_sp-surface-subtle-alpha));
+  --color-surface-hover: rgb(var(--_sp-alabaster-900-rgb) / var(--_sp-surface-hover-alpha));
+  --color-surface-active: rgb(var(--_sp-alabaster-900-rgb) / var(--_sp-surface-active-alpha));
+  --color-elevated: var(--alabaster-200);
+  --color-surface-raised: var(--_sp-alabaster-raised);
+  --color-surface-sunken: var(--_sp-alabaster-sunken);
+  --color-surface-inverse: var(--alabaster-900);
+  --color-surface-glass: rgb(var(--_sp-alabaster-glass-rgb) / var(--_sp-glass-alpha));
+  --color-surface-glass-strong: rgb(var(--_sp-alabaster-glass-rgb) / var(--_sp-glass-strong-alpha));
+  --color-surface-glass-border: rgb(var(--_sp-alabaster-900-rgb) / var(--_sp-glass-border-alpha));
+  --color-scrim: var(--_sp-alabaster-scrim);
+  --color-border-subtle: rgb(var(--_sp-alabaster-900-rgb) / var(--_sp-border-subtle-alpha));
+  --color-border: var(--alabaster-200);
+  --color-border-strong: var(--alabaster-300);
+  --color-border-focus: var(--alabaster-solid);
+  --color-ink: var(--alabaster-900);
+  --color-ink-secondary: var(--alabaster-700);
+  --color-muted: var(--alabaster-600);
+  --color-ink-muted: var(--alabaster-600);
+  --color-ink-subtle: var(--alabaster-500);
+  --color-ink-inverse: var(--alabaster-50);
+  --color-disabled-bg: var(--alabaster-100);
+  --color-disabled-border: var(--alabaster-200);
+  --color-disabled-ink: var(--alabaster-500);
+  --color-selection-bg: rgb(var(--alabaster-accent-rgb) / var(--_sp-selection-alpha));
+  --color-selection-ink: var(--alabaster-900);
+  --color-scrollbar-thumb: rgb(var(--_sp-alabaster-900-rgb) / var(--_sp-scrollbar-alpha));
+  --color-scrollbar-thumb-hover: rgb(var(--_sp-alabaster-900-rgb) / var(--_sp-scrollbar-hover-alpha));
+  --shadow-xs: 0 1px 1px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-xs-a));
+  --shadow-sm: 0 1px 2px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-sm-a1)), 0 1px 3px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-sm-a2));
+  --shadow-md: 0 10px 28px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-md-a1)), 0 2px 6px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-md-a2));
+  --shadow-lg: 0 20px 44px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-lg-a1)), 0 4px 12px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-lg-a2));
+  --shadow-xl: 0 30px 68px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-xl-a1)), 0 8px 22px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-xl-a2));
+  --shadow-inset: inset 0 1px 2px rgb(var(--_sp-alabaster-shadow-rgb) / var(--_sp-shadow-inset-a));
+  --color-ring-offset: var(--alabaster-50);
+  --chart-neutral: var(--alabaster-500);
+  --chart-grid: rgb(var(--_sp-alabaster-900-rgb) / var(--_sp-chart-grid-alpha));
+  --chart-axis: var(--alabaster-600);
+  --chart-tooltip-bg: var(--alabaster-900);
+  --chart-tooltip-ink: var(--alabaster-50);
+  --style-50: var(--alabaster-50);
+  --style-100: var(--alabaster-100);
+  --style-200: var(--alabaster-200);
+  --style-300: var(--alabaster-300);
+  --style-400: var(--alabaster-400);
+  --style-500: var(--alabaster-500);
+  --style-600: var(--alabaster-600);
+  --style-700: var(--alabaster-700);
+  --style-800: var(--alabaster-800);
+  --style-900: var(--alabaster-900);
+  --style-accent: var(--alabaster-accent);
+  --style-accent-hover: var(--alabaster-accent-hover);
+  --style-accent-active: var(--alabaster-accent-active);
+  --style-accent-rgb: var(--alabaster-accent-rgb);
+  --style-ink: var(--alabaster-ink);
+  --style-solid: var(--alabaster-solid);
+  --style-solid-hover: var(--alabaster-solid-hover);
+  --style-solid-active: var(--alabaster-solid-active);
+  --style-on-solid: var(--alabaster-on-solid);
+  --style-soft: var(--alabaster-100);
+  --style-soft-hover: var(--alabaster-200);
+  --style-soft-active: var(--alabaster-300);
+  --style-tint: rgb(var(--alabaster-accent-rgb) / var(--_sp-tint-alpha));
+  --style-border-subtle: var(--alabaster-200);
+  --style-border: var(--alabaster-300);
+  --style-border-strong: var(--alabaster-400);
+  --style-text: var(--alabaster-text);
+  --style-text-strong: var(--alabaster-text-strong);
+  --style-ring: rgb(var(--alabaster-accent-rgb) / var(--_sp-ring-alpha));
+  --style-selection: rgb(var(--alabaster-accent-rgb) / var(--_sp-selection-alpha));
+  --style-oklch: var(--oklch-alabaster);
+  --color-ring: rgb(var(--alabaster-accent-rgb) / var(--_sp-ring-alpha));
+  --shadow-ring: 0 0 0 3px rgb(var(--alabaster-accent-rgb) / var(--_sp-ring-alpha));
+}
+
+/* 02/12 Opal (Cool Lavender-Stone Neutral) */
+[data-base="opal"] {
+  --neutral-50: var(--opal-50);
+  --neutral-100: var(--opal-100);
+  --neutral-200: var(--opal-200);
+  --neutral-300: var(--opal-300);
+  --neutral-400: var(--opal-400);
+  --neutral-500: var(--opal-500);
+  --neutral-600: var(--opal-600);
+  --neutral-700: var(--opal-700);
+  --neutral-800: var(--opal-800);
+  --neutral-900: var(--opal-900);
+  --color-canvas-rgb: var(--_sp-opal-50-rgb);
+  --color-surface-rgb: var(--_sp-opal-100-rgb);
+  --color-ink-rgb: var(--_sp-opal-900-rgb);
+  --color-canvas: var(--opal-50);
+  --color-surface: var(--opal-100);
+  --color-surface-subtle: rgb(var(--_sp-opal-900-rgb) / var(--_sp-surface-subtle-alpha));
+  --color-surface-hover: rgb(var(--_sp-opal-900-rgb) / var(--_sp-surface-hover-alpha));
+  --color-surface-active: rgb(var(--_sp-opal-900-rgb) / var(--_sp-surface-active-alpha));
+  --color-elevated: var(--opal-200);
+  --color-surface-raised: var(--_sp-opal-raised);
+  --color-surface-sunken: var(--_sp-opal-sunken);
+  --color-surface-inverse: var(--opal-900);
+  --color-surface-glass: rgb(var(--_sp-opal-glass-rgb) / var(--_sp-glass-alpha));
+  --color-surface-glass-strong: rgb(var(--_sp-opal-glass-rgb) / var(--_sp-glass-strong-alpha));
+  --color-surface-glass-border: rgb(var(--_sp-opal-900-rgb) / var(--_sp-glass-border-alpha));
+  --color-scrim: var(--_sp-opal-scrim);
+  --color-border-subtle: rgb(var(--_sp-opal-900-rgb) / var(--_sp-border-subtle-alpha));
+  --color-border: var(--opal-200);
+  --color-border-strong: var(--opal-300);
+  --color-border-focus: var(--opal-solid);
+  --color-ink: var(--opal-900);
+  --color-ink-secondary: var(--opal-700);
+  --color-muted: var(--opal-600);
+  --color-ink-muted: var(--opal-600);
+  --color-ink-subtle: var(--opal-500);
+  --color-ink-inverse: var(--opal-50);
+  --color-disabled-bg: var(--opal-100);
+  --color-disabled-border: var(--opal-200);
+  --color-disabled-ink: var(--opal-500);
+  --color-selection-bg: rgb(var(--opal-accent-rgb) / var(--_sp-selection-alpha));
+  --color-selection-ink: var(--opal-900);
+  --color-scrollbar-thumb: rgb(var(--_sp-opal-900-rgb) / var(--_sp-scrollbar-alpha));
+  --color-scrollbar-thumb-hover: rgb(var(--_sp-opal-900-rgb) / var(--_sp-scrollbar-hover-alpha));
+  --shadow-xs: 0 1px 1px rgb(var(--_sp-opal-shadow-rgb) / var(--_sp-shadow-xs-a));
+  --shadow-sm: 0 1px 2px rgb(var(--_sp-opal-shadow-rgb) / var(--_sp-shadow-sm-a1)), 0 1px 3px rgb(var(--_sp-opal-shadow-rgb) / var(--_sp-shadow-sm-a2));
+  --shadow-md: 0 10px 28px rgb(var(--_sp-opal-shadow-rgb) / var(--_sp-shadow-md-a1)), 0 2px 6px rgb(var(--_sp-opal-shadow-rgb) / var(--_sp-shadow-md-a2));
+  --shadow-lg: 0 20px 44px rgb(var(--_sp-opal-shadow-rgb) / var(--_sp-shadow-lg-a1)), 0 4px 12px rgb(var(--_sp-opal-shadow-rgb) / var(--_sp-shadow-lg-a2));
+  --shadow-xl: 0 30px 68px rgb(var(--_sp-opal-shadow-rgb) / var(--_sp-shadow-xl-a1)), 0 8px 22px rgb(var(--_sp-opal-shadow-rgb) / var(--_sp-shadow-xl-a2));
+  --shadow-inset: inset 0 1px 2px rgb(var(--_sp-opal-shadow-rgb) / var(--_sp-shadow-inset-a));
+  --color-ring-offset: var(--opal-50);
+  --chart-neutral: var(--opal-500);
+  --chart-grid: rgb(var(--_sp-opal-900-rgb) / var(--_sp-chart-grid-alpha));
+  --chart-axis: var(--opal-600);
+  --chart-tooltip-bg: var(--opal-900);
+  --chart-tooltip-ink: var(--opal-50);
+  --style-50: var(--opal-50);
+  --style-100: var(--opal-100);
+  --style-200: var(--opal-200);
+  --style-300: var(--opal-300);
+  --style-400: var(--opal-400);
+  --style-500: var(--opal-500);
+  --style-600: var(--opal-600);
+  --style-700: var(--opal-700);
+  --style-800: var(--opal-800);
+  --style-900: var(--opal-900);
+  --style-accent: var(--opal-accent);
+  --style-accent-hover: var(--opal-accent-hover);
+  --style-accent-active: var(--opal-accent-active);
+  --style-accent-rgb: var(--opal-accent-rgb);
+  --style-ink: var(--opal-ink);
+  --style-solid: var(--opal-solid);
+  --style-solid-hover: var(--opal-solid-hover);
+  --style-solid-active: var(--opal-solid-active);
+  --style-on-solid: var(--opal-on-solid);
+  --style-soft: var(--opal-100);
+  --style-soft-hover: var(--opal-200);
+  --style-soft-active: var(--opal-300);
+  --style-tint: rgb(var(--opal-accent-rgb) / var(--_sp-tint-alpha));
+  --style-border-subtle: var(--opal-200);
+  --style-border: var(--opal-300);
+  --style-border-strong: var(--opal-400);
+  --style-text: var(--opal-text);
+  --style-text-strong: var(--opal-text-strong);
+  --style-ring: rgb(var(--opal-accent-rgb) / var(--_sp-ring-alpha));
+  --style-selection: rgb(var(--opal-accent-rgb) / var(--_sp-selection-alpha));
+  --style-oklch: var(--oklch-opal);
+  --color-ring: rgb(var(--opal-accent-rgb) / var(--_sp-ring-alpha));
+  --shadow-ring: 0 0 0 3px rgb(var(--opal-accent-rgb) / var(--_sp-ring-alpha));
+}
+
+/* 03/12 Wisteria (Atmospheric Violet-Slate Neutral) */
+[data-base="wisteria"] {
+  --neutral-50: var(--wisteria-50);
+  --neutral-100: var(--wisteria-100);
+  --neutral-200: var(--wisteria-200);
+  --neutral-300: var(--wisteria-300);
+  --neutral-400: var(--wisteria-400);
+  --neutral-500: var(--wisteria-500);
+  --neutral-600: var(--wisteria-600);
+  --neutral-700: var(--wisteria-700);
+  --neutral-800: var(--wisteria-800);
+  --neutral-900: var(--wisteria-900);
+  --color-canvas-rgb: var(--_sp-wisteria-50-rgb);
+  --color-surface-rgb: var(--_sp-wisteria-100-rgb);
+  --color-ink-rgb: var(--_sp-wisteria-900-rgb);
+  --color-canvas: var(--wisteria-50);
+  --color-surface: var(--wisteria-100);
+  --color-surface-subtle: rgb(var(--_sp-wisteria-900-rgb) / var(--_sp-surface-subtle-alpha));
+  --color-surface-hover: rgb(var(--_sp-wisteria-900-rgb) / var(--_sp-surface-hover-alpha));
+  --color-surface-active: rgb(var(--_sp-wisteria-900-rgb) / var(--_sp-surface-active-alpha));
+  --color-elevated: var(--wisteria-200);
+  --color-surface-raised: var(--_sp-wisteria-raised);
+  --color-surface-sunken: var(--_sp-wisteria-sunken);
+  --color-surface-inverse: var(--wisteria-900);
+  --color-surface-glass: rgb(var(--_sp-wisteria-glass-rgb) / var(--_sp-glass-alpha));
+  --color-surface-glass-strong: rgb(var(--_sp-wisteria-glass-rgb) / var(--_sp-glass-strong-alpha));
+  --color-surface-glass-border: rgb(var(--_sp-wisteria-900-rgb) / var(--_sp-glass-border-alpha));
+  --color-scrim: var(--_sp-wisteria-scrim);
+  --color-border-subtle: rgb(var(--_sp-wisteria-900-rgb) / var(--_sp-border-subtle-alpha));
+  --color-border: var(--wisteria-200);
+  --color-border-strong: var(--wisteria-300);
+  --color-border-focus: var(--wisteria-solid);
+  --color-ink: var(--wisteria-900);
+  --color-ink-secondary: var(--wisteria-700);
+  --color-muted: var(--wisteria-600);
+  --color-ink-muted: var(--wisteria-600);
+  --color-ink-subtle: var(--wisteria-500);
+  --color-ink-inverse: var(--wisteria-50);
+  --color-disabled-bg: var(--wisteria-100);
+  --color-disabled-border: var(--wisteria-200);
+  --color-disabled-ink: var(--wisteria-500);
+  --color-selection-bg: rgb(var(--wisteria-accent-rgb) / var(--_sp-selection-alpha));
+  --color-selection-ink: var(--wisteria-900);
+  --color-scrollbar-thumb: rgb(var(--_sp-wisteria-900-rgb) / var(--_sp-scrollbar-alpha));
+  --color-scrollbar-thumb-hover: rgb(var(--_sp-wisteria-900-rgb) / var(--_sp-scrollbar-hover-alpha));
+  --shadow-xs: 0 1px 1px rgb(var(--_sp-wisteria-shadow-rgb) / var(--_sp-shadow-xs-a));
+  --shadow-sm: 0 1px 2px rgb(var(--_sp-wisteria-shadow-rgb) / var(--_sp-shadow-sm-a1)), 0 1px 3px rgb(var(--_sp-wisteria-shadow-rgb) / var(--_sp-shadow-sm-a2));
+  --shadow-md: 0 10px 28px rgb(var(--_sp-wisteria-shadow-rgb) / var(--_sp-shadow-md-a1)), 0 2px 6px rgb(var(--_sp-wisteria-shadow-rgb) / var(--_sp-shadow-md-a2));
+  --shadow-lg: 0 20px 44px rgb(var(--_sp-wisteria-shadow-rgb) / var(--_sp-shadow-lg-a1)), 0 4px 12px rgb(var(--_sp-wisteria-shadow-rgb) / var(--_sp-shadow-lg-a2));
+  --shadow-xl: 0 30px 68px rgb(var(--_sp-wisteria-shadow-rgb) / var(--_sp-shadow-xl-a1)), 0 8px 22px rgb(var(--_sp-wisteria-shadow-rgb) / var(--_sp-shadow-xl-a2));
+  --shadow-inset: inset 0 1px 2px rgb(var(--_sp-wisteria-shadow-rgb) / var(--_sp-shadow-inset-a));
+  --color-ring-offset: var(--wisteria-50);
+  --chart-neutral: var(--wisteria-500);
+  --chart-grid: rgb(var(--_sp-wisteria-900-rgb) / var(--_sp-chart-grid-alpha));
+  --chart-axis: var(--wisteria-600);
+  --chart-tooltip-bg: var(--wisteria-900);
+  --chart-tooltip-ink: var(--wisteria-50);
+  --style-50: var(--wisteria-50);
+  --style-100: var(--wisteria-100);
+  --style-200: var(--wisteria-200);
+  --style-300: var(--wisteria-300);
+  --style-400: var(--wisteria-400);
+  --style-500: var(--wisteria-500);
+  --style-600: var(--wisteria-600);
+  --style-700: var(--wisteria-700);
+  --style-800: var(--wisteria-800);
+  --style-900: var(--wisteria-900);
+  --style-accent: var(--wisteria-accent);
+  --style-accent-hover: var(--wisteria-accent-hover);
+  --style-accent-active: var(--wisteria-accent-active);
+  --style-accent-rgb: var(--wisteria-accent-rgb);
+  --style-ink: var(--wisteria-ink);
+  --style-solid: var(--wisteria-solid);
+  --style-solid-hover: var(--wisteria-solid-hover);
+  --style-solid-active: var(--wisteria-solid-active);
+  --style-on-solid: var(--wisteria-on-solid);
+  --style-soft: var(--wisteria-100);
+  --style-soft-hover: var(--wisteria-200);
+  --style-soft-active: var(--wisteria-300);
+  --style-tint: rgb(var(--wisteria-accent-rgb) / var(--_sp-tint-alpha));
+  --style-border-subtle: var(--wisteria-200);
+  --style-border: var(--wisteria-300);
+  --style-border-strong: var(--wisteria-400);
+  --style-text: var(--wisteria-text);
+  --style-text-strong: var(--wisteria-text-strong);
+  --style-ring: rgb(var(--wisteria-accent-rgb) / var(--_sp-ring-alpha));
+  --style-selection: rgb(var(--wisteria-accent-rgb) / var(--_sp-selection-alpha));
+  --style-oklch: var(--oklch-wisteria);
+  --color-ring: rgb(var(--wisteria-accent-rgb) / var(--_sp-ring-alpha));
+  --shadow-ring: 0 0 0 3px rgb(var(--wisteria-accent-rgb) / var(--_sp-ring-alpha));
+}
+
+/* ---------------------------------------------------------------------------
+ * 5. Symmetric 12-Style Scopes (data-style — Light, Dark & Auto Adaptive)
+ *    Set data-style="<slug>" on <html> or any container/component.
+ *    Because all --<family>-* role tokens adapt automatically to the active
+ *    theme mode, every style works identically in Light, Dark, Auto, and
+ *    arbitrarily nested theme containers.
+ * --------------------------------------------------------------------------- */
+/* 01/12 Alabaster */
+[data-style="alabaster"] {
+  --style-50: var(--alabaster-50);
+  --style-100: var(--alabaster-100);
+  --style-200: var(--alabaster-200);
+  --style-300: var(--alabaster-300);
+  --style-400: var(--alabaster-400);
+  --style-500: var(--alabaster-500);
+  --style-600: var(--alabaster-600);
+  --style-700: var(--alabaster-700);
+  --style-800: var(--alabaster-800);
+  --style-900: var(--alabaster-900);
+  --style-accent: var(--alabaster-accent);
+  --style-accent-hover: var(--alabaster-accent-hover);
+  --style-accent-active: var(--alabaster-accent-active);
+  --style-accent-rgb: var(--alabaster-accent-rgb);
+  --style-ink: var(--alabaster-ink);
+  --style-solid: var(--alabaster-solid);
+  --style-solid-hover: var(--alabaster-solid-hover);
+  --style-solid-active: var(--alabaster-solid-active);
+  --style-on-solid: var(--alabaster-on-solid);
+  --style-soft: var(--alabaster-100);
+  --style-soft-hover: var(--alabaster-200);
+  --style-soft-active: var(--alabaster-300);
+  --style-tint: rgb(var(--alabaster-accent-rgb) / var(--_sp-tint-alpha));
+  --style-border-subtle: var(--alabaster-200);
+  --style-border: var(--alabaster-300);
+  --style-border-strong: var(--alabaster-400);
+  --style-text: var(--alabaster-text);
+  --style-text-strong: var(--alabaster-text-strong);
+  --style-ring: rgb(var(--alabaster-accent-rgb) / var(--_sp-ring-alpha));
+  --style-selection: rgb(var(--alabaster-accent-rgb) / var(--_sp-selection-alpha));
+  --style-oklch: var(--oklch-alabaster);
+  --color-ring: rgb(var(--alabaster-accent-rgb) / var(--_sp-ring-alpha));
+  --shadow-ring: 0 0 0 3px rgb(var(--alabaster-accent-rgb) / var(--_sp-ring-alpha));
+  --color-border-focus: var(--alabaster-solid);
+  --color-selection-bg: rgb(var(--alabaster-accent-rgb) / var(--_sp-selection-alpha));
+}
+
+/* 02/12 Opal */
+[data-style="opal"] {
+  --style-50: var(--opal-50);
+  --style-100: var(--opal-100);
+  --style-200: var(--opal-200);
+  --style-300: var(--opal-300);
+  --style-400: var(--opal-400);
+  --style-500: var(--opal-500);
+  --style-600: var(--opal-600);
+  --style-700: var(--opal-700);
+  --style-800: var(--opal-800);
+  --style-900: var(--opal-900);
+  --style-accent: var(--opal-accent);
+  --style-accent-hover: var(--opal-accent-hover);
+  --style-accent-active: var(--opal-accent-active);
+  --style-accent-rgb: var(--opal-accent-rgb);
+  --style-ink: var(--opal-ink);
+  --style-solid: var(--opal-solid);
+  --style-solid-hover: var(--opal-solid-hover);
+  --style-solid-active: var(--opal-solid-active);
+  --style-on-solid: var(--opal-on-solid);
+  --style-soft: var(--opal-100);
+  --style-soft-hover: var(--opal-200);
+  --style-soft-active: var(--opal-300);
+  --style-tint: rgb(var(--opal-accent-rgb) / var(--_sp-tint-alpha));
+  --style-border-subtle: var(--opal-200);
+  --style-border: var(--opal-300);
+  --style-border-strong: var(--opal-400);
+  --style-text: var(--opal-text);
+  --style-text-strong: var(--opal-text-strong);
+  --style-ring: rgb(var(--opal-accent-rgb) / var(--_sp-ring-alpha));
+  --style-selection: rgb(var(--opal-accent-rgb) / var(--_sp-selection-alpha));
+  --style-oklch: var(--oklch-opal);
+  --color-ring: rgb(var(--opal-accent-rgb) / var(--_sp-ring-alpha));
+  --shadow-ring: 0 0 0 3px rgb(var(--opal-accent-rgb) / var(--_sp-ring-alpha));
+  --color-border-focus: var(--opal-solid);
+  --color-selection-bg: rgb(var(--opal-accent-rgb) / var(--_sp-selection-alpha));
+}
+
+/* 03/12 Wisteria */
+[data-style="wisteria"] {
+  --style-50: var(--wisteria-50);
+  --style-100: var(--wisteria-100);
+  --style-200: var(--wisteria-200);
+  --style-300: var(--wisteria-300);
+  --style-400: var(--wisteria-400);
+  --style-500: var(--wisteria-500);
+  --style-600: var(--wisteria-600);
+  --style-700: var(--wisteria-700);
+  --style-800: var(--wisteria-800);
+  --style-900: var(--wisteria-900);
+  --style-accent: var(--wisteria-accent);
+  --style-accent-hover: var(--wisteria-accent-hover);
+  --style-accent-active: var(--wisteria-accent-active);
+  --style-accent-rgb: var(--wisteria-accent-rgb);
+  --style-ink: var(--wisteria-ink);
+  --style-solid: var(--wisteria-solid);
+  --style-solid-hover: var(--wisteria-solid-hover);
+  --style-solid-active: var(--wisteria-solid-active);
+  --style-on-solid: var(--wisteria-on-solid);
+  --style-soft: var(--wisteria-100);
+  --style-soft-hover: var(--wisteria-200);
+  --style-soft-active: var(--wisteria-300);
+  --style-tint: rgb(var(--wisteria-accent-rgb) / var(--_sp-tint-alpha));
+  --style-border-subtle: var(--wisteria-200);
+  --style-border: var(--wisteria-300);
+  --style-border-strong: var(--wisteria-400);
+  --style-text: var(--wisteria-text);
+  --style-text-strong: var(--wisteria-text-strong);
+  --style-ring: rgb(var(--wisteria-accent-rgb) / var(--_sp-ring-alpha));
+  --style-selection: rgb(var(--wisteria-accent-rgb) / var(--_sp-selection-alpha));
+  --style-oklch: var(--oklch-wisteria);
+  --color-ring: rgb(var(--wisteria-accent-rgb) / var(--_sp-ring-alpha));
+  --shadow-ring: 0 0 0 3px rgb(var(--wisteria-accent-rgb) / var(--_sp-ring-alpha));
+  --color-border-focus: var(--wisteria-solid);
+  --color-selection-bg: rgb(var(--wisteria-accent-rgb) / var(--_sp-selection-alpha));
+}
+
+/* 04/12 Iris */
+[data-style="iris"] {
+  --style-50: var(--iris-50);
+  --style-100: var(--iris-100);
+  --style-200: var(--iris-200);
+  --style-300: var(--iris-300);
+  --style-400: var(--iris-400);
+  --style-500: var(--iris-500);
+  --style-600: var(--iris-600);
+  --style-700: var(--iris-700);
+  --style-800: var(--iris-800);
+  --style-900: var(--iris-900);
+  --style-accent: var(--iris-accent);
+  --style-accent-hover: var(--iris-accent-hover);
+  --style-accent-active: var(--iris-accent-active);
+  --style-accent-rgb: var(--iris-accent-rgb);
+  --style-ink: var(--iris-ink);
+  --style-solid: var(--iris-solid);
+  --style-solid-hover: var(--iris-solid-hover);
+  --style-solid-active: var(--iris-solid-active);
+  --style-on-solid: var(--iris-on-solid);
+  --style-soft: var(--iris-100);
+  --style-soft-hover: var(--iris-200);
+  --style-soft-active: var(--iris-300);
+  --style-tint: rgb(var(--iris-accent-rgb) / var(--_sp-tint-alpha));
+  --style-border-subtle: var(--iris-200);
+  --style-border: var(--iris-300);
+  --style-border-strong: var(--iris-400);
+  --style-text: var(--iris-text);
+  --style-text-strong: var(--iris-text-strong);
+  --style-ring: rgb(var(--iris-accent-rgb) / var(--_sp-ring-alpha));
+  --style-selection: rgb(var(--iris-accent-rgb) / var(--_sp-selection-alpha));
+  --style-oklch: var(--oklch-iris);
+  --color-ring: rgb(var(--iris-accent-rgb) / var(--_sp-ring-alpha));
+  --shadow-ring: 0 0 0 3px rgb(var(--iris-accent-rgb) / var(--_sp-ring-alpha));
+  --color-border-focus: var(--iris-solid);
+  --color-selection-bg: rgb(var(--iris-accent-rgb) / var(--_sp-selection-alpha));
+}
+
+/* 05/12 Cornflower */
+[data-style="cornflower"] {
+  --style-50: var(--cornflower-50);
+  --style-100: var(--cornflower-100);
+  --style-200: var(--cornflower-200);
+  --style-300: var(--cornflower-300);
+  --style-400: var(--cornflower-400);
+  --style-500: var(--cornflower-500);
+  --style-600: var(--cornflower-600);
+  --style-700: var(--cornflower-700);
+  --style-800: var(--cornflower-800);
+  --style-900: var(--cornflower-900);
+  --style-accent: var(--cornflower-accent);
+  --style-accent-hover: var(--cornflower-accent-hover);
+  --style-accent-active: var(--cornflower-accent-active);
+  --style-accent-rgb: var(--cornflower-accent-rgb);
+  --style-ink: var(--cornflower-ink);
+  --style-solid: var(--cornflower-solid);
+  --style-solid-hover: var(--cornflower-solid-hover);
+  --style-solid-active: var(--cornflower-solid-active);
+  --style-on-solid: var(--cornflower-on-solid);
+  --style-soft: var(--cornflower-100);
+  --style-soft-hover: var(--cornflower-200);
+  --style-soft-active: var(--cornflower-300);
+  --style-tint: rgb(var(--cornflower-accent-rgb) / var(--_sp-tint-alpha));
+  --style-border-subtle: var(--cornflower-200);
+  --style-border: var(--cornflower-300);
+  --style-border-strong: var(--cornflower-400);
+  --style-text: var(--cornflower-text);
+  --style-text-strong: var(--cornflower-text-strong);
+  --style-ring: rgb(var(--cornflower-accent-rgb) / var(--_sp-ring-alpha));
+  --style-selection: rgb(var(--cornflower-accent-rgb) / var(--_sp-selection-alpha));
+  --style-oklch: var(--oklch-cornflower);
+  --color-ring: rgb(var(--cornflower-accent-rgb) / var(--_sp-ring-alpha));
+  --shadow-ring: 0 0 0 3px rgb(var(--cornflower-accent-rgb) / var(--_sp-ring-alpha));
+  --color-border-focus: var(--cornflower-solid);
+  --color-selection-bg: rgb(var(--cornflower-accent-rgb) / var(--_sp-selection-alpha));
+}
+
+/* 06/12 Aurora */
+[data-style="aurora"] {
+  --style-50: var(--aurora-50);
+  --style-100: var(--aurora-100);
+  --style-200: var(--aurora-200);
+  --style-300: var(--aurora-300);
+  --style-400: var(--aurora-400);
+  --style-500: var(--aurora-500);
+  --style-600: var(--aurora-600);
+  --style-700: var(--aurora-700);
+  --style-800: var(--aurora-800);
+  --style-900: var(--aurora-900);
+  --style-accent: var(--aurora-accent);
+  --style-accent-hover: var(--aurora-accent-hover);
+  --style-accent-active: var(--aurora-accent-active);
+  --style-accent-rgb: var(--aurora-accent-rgb);
+  --style-ink: var(--aurora-ink);
+  --style-solid: var(--aurora-solid);
+  --style-solid-hover: var(--aurora-solid-hover);
+  --style-solid-active: var(--aurora-solid-active);
+  --style-on-solid: var(--aurora-on-solid);
+  --style-soft: var(--aurora-100);
+  --style-soft-hover: var(--aurora-200);
+  --style-soft-active: var(--aurora-300);
+  --style-tint: rgb(var(--aurora-accent-rgb) / var(--_sp-tint-alpha));
+  --style-border-subtle: var(--aurora-200);
+  --style-border: var(--aurora-300);
+  --style-border-strong: var(--aurora-400);
+  --style-text: var(--aurora-text);
+  --style-text-strong: var(--aurora-text-strong);
+  --style-ring: rgb(var(--aurora-accent-rgb) / var(--_sp-ring-alpha));
+  --style-selection: rgb(var(--aurora-accent-rgb) / var(--_sp-selection-alpha));
+  --style-oklch: var(--oklch-aurora);
+  --color-ring: rgb(var(--aurora-accent-rgb) / var(--_sp-ring-alpha));
+  --shadow-ring: 0 0 0 3px rgb(var(--aurora-accent-rgb) / var(--_sp-ring-alpha));
+  --color-border-focus: var(--aurora-solid);
+  --color-selection-bg: rgb(var(--aurora-accent-rgb) / var(--_sp-selection-alpha));
+}
+
+/* 07/12 Mint */
+[data-style="mint"] {
+  --style-50: var(--mint-50);
+  --style-100: var(--mint-100);
+  --style-200: var(--mint-200);
+  --style-300: var(--mint-300);
+  --style-400: var(--mint-400);
+  --style-500: var(--mint-500);
+  --style-600: var(--mint-600);
+  --style-700: var(--mint-700);
+  --style-800: var(--mint-800);
+  --style-900: var(--mint-900);
+  --style-accent: var(--mint-accent);
+  --style-accent-hover: var(--mint-accent-hover);
+  --style-accent-active: var(--mint-accent-active);
+  --style-accent-rgb: var(--mint-accent-rgb);
+  --style-ink: var(--mint-ink);
+  --style-solid: var(--mint-solid);
+  --style-solid-hover: var(--mint-solid-hover);
+  --style-solid-active: var(--mint-solid-active);
+  --style-on-solid: var(--mint-on-solid);
+  --style-soft: var(--mint-100);
+  --style-soft-hover: var(--mint-200);
+  --style-soft-active: var(--mint-300);
+  --style-tint: rgb(var(--mint-accent-rgb) / var(--_sp-tint-alpha));
+  --style-border-subtle: var(--mint-200);
+  --style-border: var(--mint-300);
+  --style-border-strong: var(--mint-400);
+  --style-text: var(--mint-text);
+  --style-text-strong: var(--mint-text-strong);
+  --style-ring: rgb(var(--mint-accent-rgb) / var(--_sp-ring-alpha));
+  --style-selection: rgb(var(--mint-accent-rgb) / var(--_sp-selection-alpha));
+  --style-oklch: var(--oklch-mint);
+  --color-ring: rgb(var(--mint-accent-rgb) / var(--_sp-ring-alpha));
+  --shadow-ring: 0 0 0 3px rgb(var(--mint-accent-rgb) / var(--_sp-ring-alpha));
+  --color-border-focus: var(--mint-solid);
+  --color-selection-bg: rgb(var(--mint-accent-rgb) / var(--_sp-selection-alpha));
+}
+
+/* 08/12 Matcha */
+[data-style="matcha"] {
+  --style-50: var(--matcha-50);
+  --style-100: var(--matcha-100);
+  --style-200: var(--matcha-200);
+  --style-300: var(--matcha-300);
+  --style-400: var(--matcha-400);
+  --style-500: var(--matcha-500);
+  --style-600: var(--matcha-600);
+  --style-700: var(--matcha-700);
+  --style-800: var(--matcha-800);
+  --style-900: var(--matcha-900);
+  --style-accent: var(--matcha-accent);
+  --style-accent-hover: var(--matcha-accent-hover);
+  --style-accent-active: var(--matcha-accent-active);
+  --style-accent-rgb: var(--matcha-accent-rgb);
+  --style-ink: var(--matcha-ink);
+  --style-solid: var(--matcha-solid);
+  --style-solid-hover: var(--matcha-solid-hover);
+  --style-solid-active: var(--matcha-solid-active);
+  --style-on-solid: var(--matcha-on-solid);
+  --style-soft: var(--matcha-100);
+  --style-soft-hover: var(--matcha-200);
+  --style-soft-active: var(--matcha-300);
+  --style-tint: rgb(var(--matcha-accent-rgb) / var(--_sp-tint-alpha));
+  --style-border-subtle: var(--matcha-200);
+  --style-border: var(--matcha-300);
+  --style-border-strong: var(--matcha-400);
+  --style-text: var(--matcha-text);
+  --style-text-strong: var(--matcha-text-strong);
+  --style-ring: rgb(var(--matcha-accent-rgb) / var(--_sp-ring-alpha));
+  --style-selection: rgb(var(--matcha-accent-rgb) / var(--_sp-selection-alpha));
+  --style-oklch: var(--oklch-matcha);
+  --color-ring: rgb(var(--matcha-accent-rgb) / var(--_sp-ring-alpha));
+  --shadow-ring: 0 0 0 3px rgb(var(--matcha-accent-rgb) / var(--_sp-ring-alpha));
+  --color-border-focus: var(--matcha-solid);
+  --color-selection-bg: rgb(var(--matcha-accent-rgb) / var(--_sp-selection-alpha));
+}
+
+/* 09/12 Sunbeam */
+[data-style="sunbeam"] {
+  --style-50: var(--sunbeam-50);
+  --style-100: var(--sunbeam-100);
+  --style-200: var(--sunbeam-200);
+  --style-300: var(--sunbeam-300);
+  --style-400: var(--sunbeam-400);
+  --style-500: var(--sunbeam-500);
+  --style-600: var(--sunbeam-600);
+  --style-700: var(--sunbeam-700);
+  --style-800: var(--sunbeam-800);
+  --style-900: var(--sunbeam-900);
+  --style-accent: var(--sunbeam-accent);
+  --style-accent-hover: var(--sunbeam-accent-hover);
+  --style-accent-active: var(--sunbeam-accent-active);
+  --style-accent-rgb: var(--sunbeam-accent-rgb);
+  --style-ink: var(--sunbeam-ink);
+  --style-solid: var(--sunbeam-solid);
+  --style-solid-hover: var(--sunbeam-solid-hover);
+  --style-solid-active: var(--sunbeam-solid-active);
+  --style-on-solid: var(--sunbeam-on-solid);
+  --style-soft: var(--sunbeam-100);
+  --style-soft-hover: var(--sunbeam-200);
+  --style-soft-active: var(--sunbeam-300);
+  --style-tint: rgb(var(--sunbeam-accent-rgb) / var(--_sp-tint-alpha));
+  --style-border-subtle: var(--sunbeam-200);
+  --style-border: var(--sunbeam-300);
+  --style-border-strong: var(--sunbeam-400);
+  --style-text: var(--sunbeam-text);
+  --style-text-strong: var(--sunbeam-text-strong);
+  --style-ring: rgb(var(--sunbeam-accent-rgb) / var(--_sp-ring-alpha));
+  --style-selection: rgb(var(--sunbeam-accent-rgb) / var(--_sp-selection-alpha));
+  --style-oklch: var(--oklch-sunbeam);
+  --color-ring: rgb(var(--sunbeam-accent-rgb) / var(--_sp-ring-alpha));
+  --shadow-ring: 0 0 0 3px rgb(var(--sunbeam-accent-rgb) / var(--_sp-ring-alpha));
+  --color-border-focus: var(--sunbeam-solid);
+  --color-selection-bg: rgb(var(--sunbeam-accent-rgb) / var(--_sp-selection-alpha));
+}
+
+/* 10/12 Caramel */
+[data-style="caramel"] {
+  --style-50: var(--caramel-50);
+  --style-100: var(--caramel-100);
+  --style-200: var(--caramel-200);
+  --style-300: var(--caramel-300);
+  --style-400: var(--caramel-400);
+  --style-500: var(--caramel-500);
+  --style-600: var(--caramel-600);
+  --style-700: var(--caramel-700);
+  --style-800: var(--caramel-800);
+  --style-900: var(--caramel-900);
+  --style-accent: var(--caramel-accent);
+  --style-accent-hover: var(--caramel-accent-hover);
+  --style-accent-active: var(--caramel-accent-active);
+  --style-accent-rgb: var(--caramel-accent-rgb);
+  --style-ink: var(--caramel-ink);
+  --style-solid: var(--caramel-solid);
+  --style-solid-hover: var(--caramel-solid-hover);
+  --style-solid-active: var(--caramel-solid-active);
+  --style-on-solid: var(--caramel-on-solid);
+  --style-soft: var(--caramel-100);
+  --style-soft-hover: var(--caramel-200);
+  --style-soft-active: var(--caramel-300);
+  --style-tint: rgb(var(--caramel-accent-rgb) / var(--_sp-tint-alpha));
+  --style-border-subtle: var(--caramel-200);
+  --style-border: var(--caramel-300);
+  --style-border-strong: var(--caramel-400);
+  --style-text: var(--caramel-text);
+  --style-text-strong: var(--caramel-text-strong);
+  --style-ring: rgb(var(--caramel-accent-rgb) / var(--_sp-ring-alpha));
+  --style-selection: rgb(var(--caramel-accent-rgb) / var(--_sp-selection-alpha));
+  --style-oklch: var(--oklch-caramel);
+  --color-ring: rgb(var(--caramel-accent-rgb) / var(--_sp-ring-alpha));
+  --shadow-ring: 0 0 0 3px rgb(var(--caramel-accent-rgb) / var(--_sp-ring-alpha));
+  --color-border-focus: var(--caramel-solid);
+  --color-selection-bg: rgb(var(--caramel-accent-rgb) / var(--_sp-selection-alpha));
+}
+
+/* 11/12 Vermilion */
+[data-style="vermilion"] {
+  --style-50: var(--vermilion-50);
+  --style-100: var(--vermilion-100);
+  --style-200: var(--vermilion-200);
+  --style-300: var(--vermilion-300);
+  --style-400: var(--vermilion-400);
+  --style-500: var(--vermilion-500);
+  --style-600: var(--vermilion-600);
+  --style-700: var(--vermilion-700);
+  --style-800: var(--vermilion-800);
+  --style-900: var(--vermilion-900);
+  --style-accent: var(--vermilion-accent);
+  --style-accent-hover: var(--vermilion-accent-hover);
+  --style-accent-active: var(--vermilion-accent-active);
+  --style-accent-rgb: var(--vermilion-accent-rgb);
+  --style-ink: var(--vermilion-ink);
+  --style-solid: var(--vermilion-solid);
+  --style-solid-hover: var(--vermilion-solid-hover);
+  --style-solid-active: var(--vermilion-solid-active);
+  --style-on-solid: var(--vermilion-on-solid);
+  --style-soft: var(--vermilion-100);
+  --style-soft-hover: var(--vermilion-200);
+  --style-soft-active: var(--vermilion-300);
+  --style-tint: rgb(var(--vermilion-accent-rgb) / var(--_sp-tint-alpha));
+  --style-border-subtle: var(--vermilion-200);
+  --style-border: var(--vermilion-300);
+  --style-border-strong: var(--vermilion-400);
+  --style-text: var(--vermilion-text);
+  --style-text-strong: var(--vermilion-text-strong);
+  --style-ring: rgb(var(--vermilion-accent-rgb) / var(--_sp-ring-alpha));
+  --style-selection: rgb(var(--vermilion-accent-rgb) / var(--_sp-selection-alpha));
+  --style-oklch: var(--oklch-vermilion);
+  --color-ring: rgb(var(--vermilion-accent-rgb) / var(--_sp-ring-alpha));
+  --shadow-ring: 0 0 0 3px rgb(var(--vermilion-accent-rgb) / var(--_sp-ring-alpha));
+  --color-border-focus: var(--vermilion-solid);
+  --color-selection-bg: rgb(var(--vermilion-accent-rgb) / var(--_sp-selection-alpha));
+}
+
+/* 12/12 Bubblegum */
+[data-style="bubblegum"] {
+  --style-50: var(--bubblegum-50);
+  --style-100: var(--bubblegum-100);
+  --style-200: var(--bubblegum-200);
+  --style-300: var(--bubblegum-300);
+  --style-400: var(--bubblegum-400);
+  --style-500: var(--bubblegum-500);
+  --style-600: var(--bubblegum-600);
+  --style-700: var(--bubblegum-700);
+  --style-800: var(--bubblegum-800);
+  --style-900: var(--bubblegum-900);
+  --style-accent: var(--bubblegum-accent);
+  --style-accent-hover: var(--bubblegum-accent-hover);
+  --style-accent-active: var(--bubblegum-accent-active);
+  --style-accent-rgb: var(--bubblegum-accent-rgb);
+  --style-ink: var(--bubblegum-ink);
+  --style-solid: var(--bubblegum-solid);
+  --style-solid-hover: var(--bubblegum-solid-hover);
+  --style-solid-active: var(--bubblegum-solid-active);
+  --style-on-solid: var(--bubblegum-on-solid);
+  --style-soft: var(--bubblegum-100);
+  --style-soft-hover: var(--bubblegum-200);
+  --style-soft-active: var(--bubblegum-300);
+  --style-tint: rgb(var(--bubblegum-accent-rgb) / var(--_sp-tint-alpha));
+  --style-border-subtle: var(--bubblegum-200);
+  --style-border: var(--bubblegum-300);
+  --style-border-strong: var(--bubblegum-400);
+  --style-text: var(--bubblegum-text);
+  --style-text-strong: var(--bubblegum-text-strong);
+  --style-ring: rgb(var(--bubblegum-accent-rgb) / var(--_sp-ring-alpha));
+  --style-selection: rgb(var(--bubblegum-accent-rgb) / var(--_sp-selection-alpha));
+  --style-oklch: var(--oklch-bubblegum);
+  --color-ring: rgb(var(--bubblegum-accent-rgb) / var(--_sp-ring-alpha));
+  --shadow-ring: 0 0 0 3px rgb(var(--bubblegum-accent-rgb) / var(--_sp-ring-alpha));
+  --color-border-focus: var(--bubblegum-solid);
+  --color-selection-bg: rgb(var(--bubblegum-accent-rgb) / var(--_sp-selection-alpha));
+}
+
+/* ---------------------------------------------------------------------------
+ * 6. High-Contrast Preference Adjustments (@media prefers-contrast: more)
+ *    Automatically tightens borders, muted typography, and focus rings for
+ *    users requesting increased contrast at the OS level.
+ * --------------------------------------------------------------------------- */
+@media (prefers-contrast: more) {
+  :root,
+  [data-theme="light"],
+  :root:where(.light),
+  .theme-light,
+  [data-theme="dark"],
+  :root:where(.dark:not([data-theme="light"])),
+  .theme-dark,
+  [data-theme="auto"],
+  [data-theme="system"],
+  .theme-auto,
+  [data-base] {
+    --_sp-border-subtle-alpha: 0.22;
+    --_sp-ring-alpha: 0.72;
+    --color-border-subtle: rgb(var(--color-ink-rgb) / var(--_sp-border-subtle-alpha));
+    --color-border: var(--neutral-400);
+    --color-border-strong: var(--neutral-600);
+    --color-muted: var(--neutral-700);
+    --color-ink-muted: var(--neutral-700);
+    --color-ink-subtle: var(--neutral-600);
+    --style-border-subtle: var(--style-300);
+    --style-border: var(--style-500);
+    --style-border-strong: var(--style-600);
+    --style-text: var(--style-text-strong);
+    --style-ring: rgb(var(--style-accent-rgb) / var(--_sp-ring-alpha));
+    --color-ring: rgb(var(--style-accent-rgb) / var(--_sp-ring-alpha));
+    --shadow-ring: 0 0 0 3px rgb(var(--style-accent-rgb) / var(--_sp-ring-alpha));
+  }
+
+  [data-style] {
+    --_sp-ring-alpha: 0.72;
+    --style-border-subtle: var(--style-300);
+    --style-border: var(--style-500);
+    --style-border-strong: var(--style-600);
+    --style-text: var(--style-text-strong);
+    --style-ring: rgb(var(--style-accent-rgb) / var(--_sp-ring-alpha));
+    --color-ring: rgb(var(--style-accent-rgb) / var(--_sp-ring-alpha));
+    --shadow-ring: 0 0 0 3px rgb(var(--style-accent-rgb) / var(--_sp-ring-alpha));
+  }
+}

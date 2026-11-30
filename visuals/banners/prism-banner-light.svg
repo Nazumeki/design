@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="Nazumeki Design — Satin Prism Light Palette Banner">
+  <defs>
+    <linearGradient id="silk-sheen-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#201E19" stop-opacity="0.05"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: 'Inter', 'SF Pro Display', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Mono', ui-monospace, monospace; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1279" height="319" rx="16" fill="#F8F7F2" stroke="#DEDBD1" stroke-width="1"/>
+
+  <!-- Editorial Header -->
+  <text x="50" y="84" class="sans" font-size="38" font-weight="350" letter-spacing="-0.03em" fill="#201E19">Nazumeki <tspan fill="#ABA79A">/</tspan> design</text>
+  <text x="50" y="116" class="sans" font-size="15.5" font-weight="400" fill="#6C685C">Personal aesthetic design collection — foundations, tokens, craft, and themes</text>
+
+  <text x="1230" y="72" text-anchor="end" class="mono" font-size="12.5" font-weight="600" letter-spacing="0.12em" fill="#201E19">SATIN PRISM</text>
+  <text x="1230" y="96" text-anchor="end" class="mono" font-size="11.5" font-weight="400" letter-spacing="0.06em" fill="#6C685C">MACARON LIGHT · 12-STYLE OKLCH</text>
+  <text x="1230" y="118" text-anchor="end" class="mono" font-size="11.5" font-weight="400" letter-spacing="0.06em" fill="#8C887B">240 TOKENS · WCAG AAA ANCHORS</text>
+
+  <line x1="50" y1="146" x2="1230" y2="146" stroke="#DEDBD1" stroke-width="1"/>
+
+  <!-- 12 Satin Prism Light Style Swatches (x = 50 + i*99, w = 91) -->
+  <g>
+    <!-- 01 Alabaster -->
+    <rect x="50" y="166" width="91" height="86" rx="8" fill="#F8F7F2" stroke="#DEDBD1" stroke-width="1"/>
+    <rect x="50" y="166" width="91" height="86" rx="8" fill="url(#silk-sheen-light)"/>
+    <text x="60" y="186" class="mono" font-size="10" font-weight="500" fill="#504C41" fill-opacity="0.72">01</text>
+    <text x="50" y="272" class="sans" font-size="12" font-weight="500" fill="#201E19">Alabaster</text>
+    <text x="50" y="289" class="mono" font-size="10.5" fill="#6C685C">#F8F7F2</text>
+
+    <!-- 02 Opal -->
+    <rect x="149" y="166" width="91" height="86" rx="8" fill="#F7F3FF" stroke="#DBD7E7" stroke-width="1"/>
+    <rect x="149" y="166" width="91" height="86" rx="8" fill="url(#silk-sheen-light)"/>
+    <text x="159" y="186" class="mono" font-size="10" font-weight="500" fill="#4B4956" fill-opacity="0.72">02</text>
+    <text x="149" y="272" class="sans" font-size="12" font-weight="500" fill="#201E19">Opal</text>
+    <text x="149" y="289" class="mono" font-size="10.5" fill="#6C685C">#F7F3FF</text>
+
+    <!-- 03 Wisteria -->
+    <rect x="248" y="166" width="91" height="86" rx="8" fill="#DDD5FF"/>
+    <rect x="248" y="166" width="91" height="86" rx="8" fill="url(#silk-sheen-light)"/>
+    <text x="258" y="186" class="mono" font-size="10" font-weight="500" fill="#322C4E" fill-opacity="0.72">03</text>
+    <text x="248" y="272" class="sans" font-size="12" font-weight="500" fill="#201E19">Wisteria</text>
+    <text x="248" y="289" class="mono" font-size="10.5" fill="#6C685C">#DDD5FF</text>
+
+    <!-- 04 Iris -->
+    <rect x="347" y="166" width="91" height="86" rx="8" fill="#B4ACFF"/>
+    <rect x="347" y="166" width="91" height="86" rx="8" fill="url(#silk-sheen-light)"/>
+    <text x="357" y="186" class="mono" font-size="10" font-weight="500" fill="#211145" fill-opacity="0.72">04</text>
+    <text x="347" y="272" class="sans" font-size="12" font-weight="500" fill="#201E19">Iris</text>
+    <text x="347" y="289" class="mono" font-size="10.5" fill="#6C685C">#B4ACFF</text>
+
+    <!-- 05 Cornflower -->
+    <rect x="446" y="166" width="91" height="86" rx="8" fill="#8BBEFF"/>
+    <rect x="446" y="166" width="91" height="86" rx="8" fill="url(#silk-sheen-light)"/>
+    <text x="456" y="186" class="mono" font-size="10" font-weight="500" fill="#071C44" fill-opacity="0.72">05</text>
+    <text x="446" y="272" class="sans" font-size="12" font-weight="500" fill="#201E19">Cornflower</text>
+    <text x="446" y="289" class="mono" font-size="10.5" fill="#6C685C">#8BBEFF</text>
+
+    <!-- 06 Aurora -->
+    <rect x="545" y="166" width="91" height="86" rx="8" fill="#67DAFA"/>
+    <rect x="545" y="166" width="91" height="86" rx="8" fill="url(#silk-sheen-light)"/>
+    <text x="555" y="186" class="mono" font-size="10" font-weight="500" fill="#002836" fill-opacity="0.72">06</text>
+    <text x="545" y="272" class="sans" font-size="12" font-weight="500" fill="#201E19">Aurora</text>
+    <text x="545" y="289" class="mono" font-size="10.5" fill="#6C685C">#67DAFA</text>
+
+    <!-- 07 Mint -->
+    <rect x="644" y="166" width="91" height="86" rx="8" fill="#7CE3C1"/>
+    <rect x="644" y="166" width="91" height="86" rx="8" fill="url(#silk-sheen-light)"/>
+    <text x="654" y="186" class="mono" font-size="10" font-weight="500" fill="#002B24" fill-opacity="0.72">07</text>
+    <text x="644" y="272" class="sans" font-size="12" font-weight="500" fill="#201E19">Mint</text>
+    <text x="644" y="289" class="mono" font-size="10.5" fill="#6C685C">#7CE3C1</text>
+
+    <!-- 08 Matcha -->
+    <rect x="743" y="166" width="91" height="86" rx="8" fill="#B5E0A3"/>
+    <rect x="743" y="166" width="91" height="86" rx="8" fill="url(#silk-sheen-light)"/>
+    <text x="753" y="186" class="mono" font-size="10" font-weight="500" fill="#132D14" fill-opacity="0.72">08</text>
+    <text x="743" y="272" class="sans" font-size="12" font-weight="500" fill="#201E19">Matcha</text>
+    <text x="743" y="289" class="mono" font-size="10.5" fill="#6C685C">#B5E0A3</text>
+
+    <!-- 09 Sunbeam -->
+    <rect x="842" y="166" width="91" height="86" rx="8" fill="#FFE989"/>
+    <rect x="842" y="166" width="91" height="86" rx="8" fill="url(#silk-sheen-light)"/>
+    <text x="852" y="186" class="mono" font-size="10" font-weight="500" fill="#554000" fill-opacity="0.72">09</text>
+    <text x="842" y="272" class="sans" font-size="12" font-weight="500" fill="#201E19">Sunbeam</text>
+    <text x="842" y="289" class="mono" font-size="10.5" fill="#6C685C">#FFE989</text>
+
+    <!-- 10 Caramel -->
+    <rect x="941" y="166" width="91" height="86" rx="8" fill="#F5B56C"/>
+    <rect x="941" y="166" width="91" height="86" rx="8" fill="url(#silk-sheen-light)"/>
+    <text x="951" y="186" class="mono" font-size="10" font-weight="500" fill="#371700" fill-opacity="0.72">10</text>
+    <text x="941" y="272" class="sans" font-size="12" font-weight="500" fill="#201E19">Caramel</text>
+    <text x="941" y="289" class="mono" font-size="10.5" fill="#6C685C">#F5B56C</text>
+
+    <!-- 11 Vermilion -->
+    <rect x="1040" y="166" width="91" height="86" rx="8" fill="#FF9D93"/>
+    <rect x="1040" y="166" width="91" height="86" rx="8" fill="url(#silk-sheen-light)"/>
+    <text x="1050" y="186" class="mono" font-size="10" font-weight="500" fill="#400207" fill-opacity="0.72">11</text>
+    <text x="1040" y="272" class="sans" font-size="12" font-weight="500" fill="#201E19">Vermilion</text>
+    <text x="1040" y="289" class="mono" font-size="10.5" fill="#6C685C">#FF9D93</text>
+
+    <!-- 12 Bubblegum -->
+    <rect x="1139" y="166" width="91" height="86" rx="8" fill="#FF99BF"/>
+    <rect x="1139" y="166" width="91" height="86" rx="8" fill="url(#silk-sheen-light)"/>
+    <text x="1149" y="186" class="mono" font-size="10" font-weight="500" fill="#41001B" fill-opacity="0.72">12</text>
+    <text x="1139" y="272" class="sans" font-size="12" font-weight="500" fill="#201E19">Bubblegum</text>
+    <text x="1139" y="289" class="mono" font-size="10.5" fill="#6C685C">#FF99BF</text>
+  </g>
+</svg>

@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-base="alabaster" data-style="iris">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satin Prism — Interactive Palette Specimen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./themes.css" />
+  <style>
+    :root {
+      --font-sans: 'Inter', 'SF Pro Display', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Mono', ui-monospace, monospace;
+      --text-heading: 1.375rem;
+      --text-body: 0.9375rem;
+      --text-sm: 0.8125rem;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --max-w: 1320px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--color-canvas);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--color-canvas);
+      color: var(--color-ink);
+      overflow-x: clip;
+    }
+
+    /* Hidden SVG Filter Definitions (matching palette.svg satin materiality) */
+    .svg-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Single-Line Frosted Glass Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--color-surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--color-border);
+      transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--color-ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: var(--style-accent);
+      border: 1px solid var(--color-border-strong);
+      flex-shrink: 0;
+      transition: background-color 180ms var(--ease-out);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      font-size: var(--text-body);
+      color: var(--color-ink-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 160ms var(--ease-out);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--color-ink);
+    }
+
+    /* Connected Segmented Control (non-button radio group styling) */
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 10px;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      gap: 2px;
+    }
+
+    .segmented label {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .segmented input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .segmented span {
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      border-radius: 7px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--color-muted);
+      user-select: none;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+
+    .segmented input:checked + span {
+      background-color: var(--color-canvas);
+      color: var(--color-ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .segmented input:focus-visible + span {
+      outline: 2px solid var(--color-ring);
+      outline-offset: 1px;
+    }
+
+    /* Main Container & Section Rhythm */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+    }
+
+    section {
+      padding-top: 3.5rem;
+    }
+
+    section:first-child {
+      padding-top: 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.25rem, 4vw, 3.25rem);
+      font-weight: 350;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--color-ink);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: var(--text-heading);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--color-ink);
+    }
+
+    h3 {
+      margin: 0;
+      font-size: var(--text-body);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--color-ink);
+    }
+
+    .section-desc {
+      margin: 0.45rem 0 0;
+      max-width: 62ch;
+      font-size: var(--text-body);
+      color: var(--color-ink-secondary);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Opening Specimen Header Controls */
+    .stage-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.875rem;
+    }
+
+    .switch-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: var(--text-sm);
+      color: var(--color-ink-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch-control input {
+      appearance: none;
+      width: 34px;
+      height: 20px;
+      border-radius: 999px;
+      background-color: var(--color-elevated);
+      border: 1px solid var(--color-border-strong);
+      position: relative;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .switch-control input::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--color-ink-secondary);
+      transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .switch-control input:checked {
+      background-color: var(--style-accent);
+      border-color: var(--style-border);
+    }
+
+    .switch-control input:checked::after {
+      transform: translateX(14px);
+      background-color: var(--style-ink);
+    }
+
+    .switch-control input:focus-visible {
+      outline: 3px solid var(--color-ring);
+      outline-offset: 1px;
+    }
+
+    .attr-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border-strong);
+      background-color: var(--color-surface);
+      color: var(--color-ink);
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .attr-copy:hover {
+      background-color: var(--color-elevated);
+    }
+
+    .attr-copy:focus-visible {
+      outline: 3px solid var(--color-ring);
+      outline-offset: 1px;
+    }
+
+    /* 12-Style Interactive Satin Ribbon */
+    .ribbon-stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 1.5rem;
+    }
+
+    .style-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 280px;
+      padding: 0.8rem 0.55rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(24, 24, 27, 0.1);
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    [data-theme="dark"] .style-card {
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      [data-theme="auto"] .style-card {
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+      [data-theme="auto"] .ribbon-stage.has-satin .style-card::before {
+        opacity: 0.36;
+      }
+    }
+
+    .style-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 220ms var(--ease-out);
+      z-index: 0;
+    }
+
+    .ribbon-stage.has-satin .style-card::before {
+      opacity: 0.5;
+      background:
+        radial-gradient(120% 80% at 15% 15%, rgba(255, 255, 255, 0.45), transparent 60%),
+        linear-gradient(155deg, rgba(255, 255, 255, 0.18) 0%, transparent 45%, rgba(0, 0, 0, 0.12) 100%);
+      filter: url(#prism-satin-folds);
+      mix-blend-mode: soft-light;
+    }
+
+    [data-theme="dark"] .ribbon-stage.has-satin .style-card::before {
+      opacity: 0.36;
+    }
+
+    .style-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .style-card:focus-visible {
+      outline: 3px solid var(--color-ring);
+      outline-offset: 2px;
+    }
+
+    .style-card[aria-pressed="true"] {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-ink);
+      border-width: 1.5px;
+    }
+
+    .style-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-index {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      opacity: 0.68;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+
+    .card-name {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .card-hex {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      opacity: 0.78;
+    }
+
+    /* Active Style Inspector Strip */
+    .active-strip {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--color-border);
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) minmax(0, 2.2fr);
+      gap: 1.5rem 2rem;
+      align-items: center;
+    }
+
+    .active-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .active-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+    }
+
+    .active-title-row strong {
+      font-size: var(--text-heading);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .active-token {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      color: var(--color-muted);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.25rem 1rem;
+      margin: 0.25rem 0 0;
+      font-size: var(--text-sm);
+    }
+
+    .spec-grid dt {
+      color: var(--color-muted);
+      font-family: var(--font-mono);
+    }
+
+    .spec-grid dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      color: var(--color-ink);
+    }
+
+    .active-ramp {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+    }
+
+    .ramp-cell {
+      border: 0;
+      padding: 0.9rem 0.45rem;
+      min-height: 88px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      text-align: left;
+      transition: transform 150ms var(--ease-out);
+    }
+
+    .ramp-cell:hover {
+      transform: scaleY(1.04);
+      z-index: 2;
+    }
+
+    .ramp-cell:focus-visible {
+      outline: 2px solid var(--color-ink);
+      outline-offset: -2px;
+      z-index: 3;
+    }
+
+    .ramp-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 500;
+    }
+
+    .anchor-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: currentColor;
+      flex-shrink: 0;
+    }
+
+    .ramp-hex {
+      opacity: 0.85;
+      font-size: 0.75rem;
+    }
+
+    /* Section 2: Symmetric Style Binding Playground */
+    .playground-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .ui-stage {
+      min-width: 0;
+      border-radius: var(--radius-lg);
+      background-color: var(--style-soft);
+      border: 1px solid var(--style-border);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+    }
+
+    .ui-stage-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .ui-stage-header p {
+      margin: 0.35rem 0 0;
+      font-size: var(--text-body);
+      color: var(--style-text);
+      max-width: 48ch;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1.15rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background-color: var(--style-accent);
+      color: var(--style-ink);
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 150ms var(--ease-out), opacity 150ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+
+    .primary-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .primary-btn:focus-visible {
+      outline: 3px solid var(--color-ring);
+      outline-offset: 2px;
+    }
+
+    .stage-field-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    .field-label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--color-ink-secondary);
+    }
+
+    .stage-input {
+      width: 100%;
+      padding: 0.625rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--style-border);
+      background-color: var(--color-canvas);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+
+    .stage-input:focus {
+      outline: none;
+      border-color: var(--style-600);
+      box-shadow: 0 0 0 3px var(--color-ring);
+    }
+
+    /* Tonal Progression Bar + Glass Sample */
+    .stage-visual-band {
+      position: relative;
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      background: linear-gradient(125deg, var(--style-200), var(--style-300), var(--style-500));
+    }
+
+    .glass-bar {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+      font-size: var(--text-sm);
+      color: var(--color-ink);
+    }
+
+    .glass-bar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      border-radius: inherit;
+      background-color: var(--color-surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      pointer-events: none;
+    }
+
+    .glass-bar > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tonal-bars {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 54px;
+      padding-top: 0.75rem;
+    }
+
+    .tonal-bar {
+      border-radius: 5px;
+      transition: background-color 180ms var(--ease-out);
+    }
+
+    /* Right Column: Live CSS Token Inspector */
+    .inspector {
+      min-width: 0;
+      border-top: 1px solid var(--color-border);
+      padding-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .inspector-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .token-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .token-row {
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--color-border);
+      font-size: var(--text-sm);
+    }
+
+    .token-swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid var(--color-border-strong);
+    }
+
+    .token-name {
+      font-family: var(--font-mono);
+      color: var(--color-ink);
+    }
+
+    .token-val {
+      font-family: var(--font-mono);
+      color: var(--color-muted);
+    }
+
+    .code-snippet {
+      margin: 0;
+      max-width: 100%;
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-md);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      line-height: 1.55;
+      color: var(--color-ink);
+      overflow-x: auto;
+    }
+
+    /* Section 3: Full 12x10 Scale Matrix */
+    .matrix-scroll {
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+
+    .matrix-grid {
+      min-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .matrix-header,
+    .matrix-row {
+      display: grid;
+      grid-template-columns: 136px repeat(10, minmax(0, 1fr));
+      gap: 4px;
+      align-items: center;
+    }
+
+    .matrix-header {
+      padding-bottom: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      color: var(--color-muted);
+    }
+
+    .matrix-header span:not(:first-child) {
+      text-align: center;
+    }
+
+    .matrix-row-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.5rem;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 150ms var(--ease-out);
+    }
+
+    .matrix-row-label:hover {
+      background-color: var(--color-surface);
+    }
+
+    .matrix-row.is-active .matrix-row-label {
+      background-color: var(--style-soft);
+      color: var(--style-text);
+    }
+
+    .matrix-row-idx {
+      font-family: var(--font-mono);
+      color: var(--color-muted);
+      font-weight: 400;
+    }
+
+    .matrix-cell {
+      height: 42px;
+      border: 0;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: transform 140ms var(--ease-out);
+    }
+
+    .matrix-cell:hover {
+      transform: scale(1.06);
+      z-index: 2;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .matrix-cell:focus-visible {
+      outline: 2px solid var(--color-ink);
+      outline-offset: 1px;
+    }
+
+    /* Section 4: Dual Polarity Spec Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: 1px solid var(--color-border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      font-size: var(--text-sm);
+    }
+
+    th {
+      text-align: left;
+      padding: 0.85rem 0.75rem;
+      font-weight: 500;
+      color: var(--color-muted);
+      border-bottom: 1px solid var(--color-border-strong);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--color-border);
+      vertical-align: middle;
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-out);
+    }
+
+    tbody tr:hover {
+      background-color: var(--color-surface);
+    }
+
+    tbody tr.is-active {
+      background-color: var(--style-soft);
+    }
+
+    .polarity-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+    }
+
+    .polarity-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      border: 1px solid rgba(128, 128, 128, 0.25);
+      flex-shrink: 0;
+    }
+
+    .wcag-pill {
+      display: inline-block;
+      padding: 0.12rem 0.45rem;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background-color: var(--color-elevated);
+      color: var(--color-ink);
+    }
+
+    /* Footer */
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1.75rem 1.5rem 2.75rem;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: var(--text-sm);
+      color: var(--color-muted);
+    }
+
+    footer a {
+      color: var(--color-ink-secondary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--color-ink);
+      text-decoration: underline;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    /* Copy Toast */
+    .toast {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      z-index: 60;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      background-color: var(--color-ink);
+      color: var(--color-canvas);
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .ribbon-stage {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      .style-card {
+        min-height: 170px;
+      }
+      .active-strip,
+      .playground-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner {
+        padding: 0.7rem 1rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      main {
+        padding: 1.5rem 1rem 4rem;
+      }
+      .ribbon-stage {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .style-card {
+        min-height: 112px;
+        padding: 0.65rem 0.6rem;
+      }
+      .active-ramp {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .ramp-cell {
+        min-height: 68px;
+      }
+      .stage-field-row {
+        grid-template-columns: 1fr;
+      }
+      .ui-stage {
+        padding: 1.25rem;
+      }
+      .ui-stage-header {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <filter id="prism-satin-folds" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.004 0.0022" numOctaves="1" seed="11" result="warp"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.011 0.005" numOctaves="1" seed="27" result="ripples"/>
+        <feDisplacementMap in="ripples" in2="warp" scale="65" xChannelSelector="R" yChannelSelector="G" result="draped"/>
+        <feDiffuseLighting in="draped" lighting-color="#FFFFFF" surfaceScale="18" diffuseConstant="1.05" result="lit">
+          <feDistantLight azimuth="38" elevation="44"/>
+        </feDiffuseLighting>
+        <feGaussianBlur in="lit" stdDeviation="6" result="silkyLit"/>
+        <feColorMatrix in="silkyLit" type="matrix" values="1.5 0 0 0 -0.25  0 1.5 0 0 -0.25  0 0 1.5 0 -0.25  0 0 0 1 0"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#spectrum" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Satin Prism</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#spectrum">Spectrum</a>
+        <a href="#playground">Live UI</a>
+        <a href="#scales">Scales</a>
+        <a href="#polarity">Polarity</a>
+      </nav>
+
+      <div class="segmented" role="radiogroup" aria-label="Color theme">
+        <label>
+          <input type="radio" name="theme-mode" value="light" checked />
+          <span>Light</span>
+        </label>
+        <label>
+          <input type="radio" name="theme-mode" value="dark" />
+          <span>Dark</span>
+        </label>
+        <label>
+          <input type="radio" name="theme-mode" value="auto" />
+          <span>Auto</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Opening Interactive Specimen Stage -->
+    <section id="spectrum" aria-labelledby="page-title">
+      <div class="section-head">
+        <div>
+          <h1 id="page-title">Satin Prism</h1>
+          <p class="section-desc">
+            Twelve symmetric OKLCH color styles calibrated separately for Macaron Light and Morandi Dark. Select any card to rebind the page live.
+          </p>
+        </div>
+
+        <div class="stage-controls">
+          <label class="switch-control">
+            <input type="checkbox" id="satin-toggle" checked />
+            <span>Satin drape</span>
+          </label>
+          <button type="button" class="attr-copy" id="copy-attr-btn" title="Copy data-style attribute">
+            <span id="attr-label">data-style="iris"</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="ribbon-stage has-satin" id="ribbon-stage" role="group" aria-label="Twelve Satin Prism color styles"></div>
+
+      <div class="active-strip" aria-live="polite">
+        <div class="active-meta">
+          <div class="active-title-row">
+            <strong id="active-name">Iris</strong>
+            <span class="active-token" id="active-anchor-var">--iris-300</span>
+          </div>
+          <dl class="spec-grid">
+            <dt>HEX</dt><dd id="spec-hex">#B4ACFF</dd>
+            <dt>RGB</dt><dd id="spec-rgb">180 172 255</dd>
+            <dt>OKLCH</dt><dd id="spec-oklch">oklch(78.2% 0.117 288)</dd>
+            <dt>WCAG</dt><dd id="spec-wcag">9.0:1 vs #141414 (AAA)</dd>
+          </dl>
+        </div>
+
+        <div class="active-ramp" id="active-ramp" aria-label="Active style 50 to 900 scale"></div>
+      </div>
+    </section>
+
+    <!-- Section 2: Symmetric Style Binding Playground -->
+    <section id="playground" aria-labelledby="playground-title">
+      <div class="section-head">
+        <div>
+          <h2 id="playground-title">Symmetric style binding</h2>
+          <p class="section-desc">
+            Every style exposes identical semantic tokens. Combine data-theme, data-base, and data-style on any container to shift neutral canvas warmth, accents, surfaces, and focus rings without rewriting CSS.
+          </p>
+        </div>
+
+        <div class="segmented" role="radiogroup" aria-label="Neutral canvas base">
+          <label>
+            <input type="radio" name="canvas-base" value="alabaster" checked />
+            <span>Alabaster</span>
+          </label>
+          <label>
+            <input type="radio" name="canvas-base" value="opal" />
+            <span>Opal</span>
+          </label>
+          <label>
+            <input type="radio" name="canvas-base" value="wisteria" />
+            <span>Wisteria</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="playground-grid">
+        <div class="ui-stage" id="ui-stage">
+          <div class="ui-stage-header">
+            <div>
+              <h3 id="stage-card-title">Iris workspace surface</h3>
+              <p>
+                Soft background surfaces stay calm behind dark Alabaster ink in Light mode and velvet obsidian ink in Dark mode, preserving effortless legibility across every hue.
+              </p>
+            </div>
+            <button type="button" class="primary-btn" id="cycle-style-btn">
+              Next style
+            </button>
+          </div>
+
+          <div class="stage-field-row">
+            <label class="field-label">
+              Focus ring and border preview
+              <input type="text" class="stage-input" value="Click or tab here to test --color-ring" aria-label="Focus ring preview input" />
+            </label>
+          </div>
+
+          <div class="stage-visual-band">
+            <div class="glass-bar">
+              <span>Frosted Alabaster glass over active style gradient</span>
+              <span class="mono" id="glass-mode-label">Macaron Light</span>
+            </div>
+            <div class="tonal-bars" aria-hidden="true">
+              <div class="tonal-bar" style="height: 42%; background: var(--style-100);"></div>
+              <div class="tonal-bar" style="height: 64%; background: var(--style-200);"></div>
+              <div class="tonal-bar" style="height: 82%; background: var(--style-400);"></div>
+              <div class="tonal-bar" style="height: 96%; background: var(--style-500);"></div>
+              <div class="tonal-bar" style="height: 74%; background: var(--style-600);"></div>
+              <div class="tonal-bar" style="height: 56%; background: var(--style-800);"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="inspector">
+          <div class="inspector-head">
+            <h3>Resolved tokens</h3>
+            <button type="button" class="attr-copy" id="copy-css-btn">Copy snippet</button>
+          </div>
+
+          <ul class="token-list" id="resolved-token-list"></ul>
+
+          <pre class="code-snippet" id="css-snippet"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Complete 12x10 OKLCH Matrix -->
+    <section id="scales" aria-labelledby="scales-title">
+      <div class="section-head">
+        <div>
+          <h2 id="scales-title">Full tonal scales</h2>
+          <p class="section-desc">
+            Click any swatch across all 120 active mode steps to copy its value. Anchor steps carry a centered dot.
+          </p>
+        </div>
+
+        <div class="segmented" role="radiogroup" aria-label="Copy format">
+          <label>
+            <input type="radio" name="copy-format" value="hex" checked />
+            <span>HEX</span>
+          </label>
+          <label>
+            <input type="radio" name="copy-format" value="oklch" />
+            <span>OKLCH</span>
+          </label>
+          <label>
+            <input type="radio" name="copy-format" value="var" />
+            <span>CSS var</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="matrix-scroll">
+        <div class="matrix-grid" id="matrix-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Dual Polarity Comparison -->
+    <section id="polarity" aria-labelledby="polarity-title">
+      <div class="section-head">
+        <div>
+          <h2 id="polarity-title">Macaron Light and Morandi Dark</h2>
+          <p class="section-desc">
+            Independent OKLCH curves keep Light mode crisp and confectionery while muting Dark mode chroma to prevent halation. Select any row to preview that style.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Style</th>
+              <th>Light anchor</th>
+              <th>Light OKLCH</th>
+              <th>Light WCAG</th>
+              <th>Dark anchor</th>
+              <th>Dark OKLCH</th>
+              <th>Dark WCAG</th>
+            </tr>
+          </thead>
+          <tbody id="polarity-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Nazumeki / design · Satin Prism OKLCH Palette</span>
+    <div class="footer-links">
+      <a href="./themes.css">themes.css</a>
+      <a href="./README.md">Specification</a>
+      <a href="../tokens/prism.tokens.json">W3C Tokens</a>
+      <a href="../ARCHITECTURE.md">Architecture</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STEPS = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900"];
+
+    const STYLES = [
+      { idx: "01", name: "Alabaster", slug: "alabaster", anchor: { light: "50", dark: "50" } },
+      { idx: "02", name: "Opal", slug: "opal", anchor: { light: "50", dark: "50" } },
+      { idx: "03", name: "Wisteria", slug: "wisteria", anchor: { light: "200", dark: "200" } },
+      { idx: "04", name: "Iris", slug: "iris", anchor: { light: "300", dark: "600" } },
+      { idx: "05", name: "Cornflower", slug: "cornflower", anchor: { light: "300", dark: "600" } },
+      { idx: "06", name: "Aurora", slug: "aurora", anchor: { light: "300", dark: "600" } },
+      { idx: "07", name: "Mint", slug: "mint", anchor: { light: "300", dark: "600" } },
+      { idx: "08", name: "Matcha", slug: "matcha", anchor: { light: "300", dark: "600" } },
+      { idx: "09", name: "Sunbeam", slug: "sunbeam", anchor: { light: "300", dark: "600" } },
+      { idx: "10", name: "Caramel", slug: "caramel", anchor: { light: "300", dark: "600" } },
+      { idx: "11", name: "Vermilion", slug: "vermilion", anchor: { light: "300", dark: "600" } },
+      { idx: "12", name: "Bubblegum", slug: "bubblegum", anchor: { light: "300", dark: "600" } }
+    ];
+
+    /* prism:oklch:start */
+    const OKLCH_MAP = {"light":{"alabaster":{"50":"oklch(97.6% 0.007 97)","100":"oklch(93.9% 0.011 95)","200":"oklch(89.1% 0.014 93)","300":"oklch(81.9% 0.017 95)","400":"oklch(72.8% 0.019 93)","500":"oklch(62.6% 0.020 93)","600":"oklch(51.7% 0.019 92)","700":"oklch(41.7% 0.018 90)","800":"oklch(31.8% 0.014 90)","900":"oklch(23.5% 0.010 89)"},"opal":{"50":"oklch(97.1% 0.016 301)","100":"oklch(94.0% 0.018 297)","200":"oklch(88.7% 0.022 297)","300":"oklch(81.6% 0.023 297)","400":"oklch(72.3% 0.025 294)","500":"oklch(62.1% 0.024 294)","600":"oklch(51.4% 0.024 292)","700":"oklch(41.2% 0.022 292)","800":"oklch(31.1% 0.020 289)","900":"oklch(21.9% 0.018 290)"},"wisteria":{"50":"oklch(97.2% 0.015 294)","100":"oklch(93.9% 0.033 295)","200":"oklch(89.3% 0.058 294)","300":"oklch(82.0% 0.069 294)","400":"oklch(72.9% 0.074 293)","500":"oklch(62.7% 0.075 292)","600":"oklch(51.9% 0.072 292)","700":"oklch(41.6% 0.068 291)","800":"oklch(31.6% 0.060 291)","900":"oklch(22.2% 0.052 290)"},"iris":{"50":"oklch(97.3% 0.013 286)","100":"oklch(93.2% 0.034 286)","200":"oklch(86.7% 0.069 288)","300":"oklch(78.2% 0.117 288)","400":"oklch(69.5% 0.171 289)","500":"oklch(60.1% 0.178 289)","600":"oklch(51.0% 0.167 290)","700":"oklch(42.1% 0.150 290)","800":"oklch(32.8% 0.125 291)","900":"oklch(23.6% 0.092 292)"},"cornflower":{"50":"oklch(97.4% 0.012 256)","100":"oklch(93.1% 0.034 254)","200":"oklch(86.9% 0.065 254)","300":"oklch(79.1% 0.108 255)","400":"oklch(70.0% 0.150 257)","500":"oklch(60.6% 0.155 257)","600":"oklch(51.2% 0.147 259)","700":"oklch(42.1% 0.131 259)","800":"oklch(32.8% 0.110 261)","900":"oklch(23.8% 0.080 262)"},"aurora":{"50":"oklch(97.7% 0.018 214)","100":"oklch(94.2% 0.043 215)","200":"oklch(89.3% 0.076 217)","300":"oklch(83.4% 0.113 219)","400":"oklch(74.7% 0.128 220)","500":"oklch(65.1% 0.120 222)","600":"oklch(55.3% 0.103 223)","700":"oklch(45.5% 0.086 225)","800":"oklch(35.6% 0.068 226)","900":"oklch(25.8% 0.050 227)"},"mint":{"50":"oklch(97.7% 0.019 168)","100":"oklch(94.4% 0.041 168)","200":"oklch(89.9% 0.074 169)","300":"oklch(84.4% 0.109 170)","400":"oklch(75.9% 0.125 171)","500":"oklch(66.2% 0.124 173)","600":"oklch(55.9% 0.106 174)","700":"oklch(45.9% 0.086 176)","800":"oklch(35.9% 0.067 177)","900":"oklch(25.9% 0.047 179)"},"matcha":{"50":"oklch(98.5% 0.018 135)","100":"oklch(95.4% 0.038 135)","200":"oklch(91.3% 0.067 136)","300":"oklch(86.1% 0.094 137)","400":"oklch(77.9% 0.103 138)","500":"oklch(68.6% 0.106 139)","600":"oklch(58.1% 0.098 140)","700":"oklch(47.6% 0.090 141)","800":"oklch(37.2% 0.074 143)","900":"oklch(26.9% 0.055 145)"},"sunbeam":{"50":"oklch(99.0% 0.019 97)","100":"oklch(97.2% 0.045 99)","200":"oklch(95.3% 0.082 98)","300":"oklch(93.2% 0.119 97)","400":"oklch(88.9% 0.133 96)","500":"oklch(81.9% 0.138 94)","600":"oklch(73.1% 0.132 93)","700":"oklch(62.8% 0.121 91)","800":"oklch(51.6% 0.105 90)","900":"oklch(38.4% 0.078 88)"},"caramel":{"50":"oklch(98.0% 0.016 74)","100":"oklch(94.5% 0.043 73)","200":"oklch(89.2% 0.079 70)","300":"oklch(81.8% 0.117 69)","400":"oklch(72.7% 0.133 66)","500":"oklch(63.2% 0.136 64)","600":"oklch(53.4% 0.124 61)","700":"oklch(43.9% 0.104 59)","800":"oklch(34.3% 0.083 57)","900":"oklch(24.8% 0.062 54)"},"vermilion":{"50":"oklch(97.8% 0.011 24)","100":"oklch(93.5% 0.033 27)","200":"oklch(87.5% 0.066 27)","300":"oklch(79.4% 0.119 26)","400":"oklch(70.5% 0.162 26)","500":"oklch(60.8% 0.177 25)","600":"oklch(51.1% 0.169 25)","700":"oklch(41.9% 0.151 24)","800":"oklch(32.9% 0.123 24)","900":"oklch(23.7% 0.092 23)"},"bubblegum":{"50":"oklch(97.7% 0.013 353)","100":"oklch(93.3% 0.038 355)","200":"oklch(87.7% 0.073 356)","300":"oklch(79.9% 0.129 357)","400":"oklch(71.3% 0.179 357)","500":"oklch(61.9% 0.186 358)","600":"oklch(52.5% 0.179 359)","700":"oklch(43.0% 0.160 1)","800":"oklch(33.6% 0.134 2)","900":"oklch(24.2% 0.097 3)"}},"dark":{"alabaster":{"50":"oklch(17.8% 0.004 85)","100":"oklch(21.9% 0.007 78)","200":"oklch(26.2% 0.010 81)","300":"oklch(32.5% 0.014 90)","400":"oklch(42.3% 0.018 94)","500":"oklch(53.5% 0.017 90)","600":"oklch(66.3% 0.016 94)","700":"oklch(77.9% 0.013 92)","800":"oklch(88.2% 0.010 94)","900":"oklch(95.8% 0.008 91)"},"opal":{"50":"oklch(17.5% 0.027 294)","100":"oklch(20.7% 0.024 288)","200":"oklch(25.3% 0.028 290)","300":"oklch(32.3% 0.028 293)","400":"oklch(42.2% 0.027 294)","500":"oklch(53.9% 0.025 291)","600":"oklch(66.4% 0.022 295)","700":"oklch(78.2% 0.017 294)","800":"oklch(88.3% 0.011 298)","900":"oklch(95.5% 0.008 301)"},"wisteria":{"50":"oklch(17.4% 0.037 290)","100":"oklch(21.7% 0.043 291)","200":"oklch(26.8% 0.051 291)","300":"oklch(34.5% 0.054 291)","400":"oklch(44.7% 0.055 292)","500":"oklch(56.7% 0.052 293)","600":"oklch(69.2% 0.047 294)","700":"oklch(80.1% 0.037 294)","800":"oklch(89.0% 0.025 294)","900":"oklch(95.4% 0.013 295)"},"iris":{"50":"oklch(17.3% 0.025 291)","100":"oklch(21.6% 0.039 292)","200":"oklch(27.7% 0.053 290)","300":"oklch(35.9% 0.070 289)","400":"oklch(46.9% 0.085 289)","500":"oklch(59.8% 0.092 287)","600":"oklch(72.7% 0.086 286)","700":"oklch(81.8% 0.066 286)","800":"oklch(88.9% 0.042 286)","900":"oklch(95.0% 0.019 286)"},"cornflower":{"50":"oklch(17.2% 0.026 259)","100":"oklch(21.7% 0.037 259)","200":"oklch(27.6% 0.052 258)","300":"oklch(36.1% 0.066 257)","400":"oklch(47.3% 0.082 256)","500":"oklch(60.5% 0.088 255)","600":"oklch(74.2% 0.083 253)","700":"oklch(82.8% 0.063 252)","800":"oklch(89.6% 0.040 252)","900":"oklch(95.2% 0.018 253)"},"aurora":{"50":"oklch(16.8% 0.021 225)","100":"oklch(21.7% 0.032 225)","200":"oklch(27.8% 0.044 222)","300":"oklch(36.8% 0.058 222)","400":"oklch(48.7% 0.070 218)","500":"oklch(62.5% 0.076 218)","600":"oklch(77.6% 0.071 216)","700":"oklch(85.5% 0.053 214)","800":"oklch(91.1% 0.033 213)","900":"oklch(95.8% 0.015 212)"},"mint":{"50":"oklch(16.8% 0.021 178)","100":"oklch(21.5% 0.031 177)","200":"oklch(27.7% 0.043 175)","300":"oklch(36.8% 0.057 174)","400":"oklch(48.7% 0.067 173)","500":"oklch(63.0% 0.075 171)","600":"oklch(78.2% 0.070 170)","700":"oklch(85.8% 0.052 168)","800":"oklch(91.4% 0.033 167)","900":"oklch(96.0% 0.015 165)"},"matcha":{"50":"oklch(17.1% 0.020 145)","100":"oklch(21.9% 0.030 143)","200":"oklch(28.1% 0.039 142)","300":"oklch(37.5% 0.053 140)","400":"oklch(49.3% 0.062 139)","500":"oklch(63.8% 0.069 138)","600":"oklch(79.1% 0.065 137)","700":"oklch(86.4% 0.048 135)","800":"oklch(91.9% 0.030 134)","900":"oklch(96.3% 0.015 132)"},"sunbeam":{"50":"oklch(17.6% 0.023 87)","100":"oklch(22.9% 0.036 91)","200":"oklch(30.1% 0.049 91)","300":"oklch(40.5% 0.064 93)","400":"oklch(53.6% 0.078 95)","500":"oklch(68.7% 0.084 95)","600":"oklch(84.3% 0.078 96)","700":"oklch(89.8% 0.057 96)","800":"oklch(94.0% 0.036 98)","900":"oklch(97.2% 0.015 98)"},"caramel":{"50":"oklch(17.2% 0.024 55)","100":"oklch(21.7% 0.037 55)","200":"oklch(27.9% 0.051 60)","300":"oklch(36.7% 0.067 61)","400":"oklch(48.4% 0.081 63)","500":"oklch(62.0% 0.089 65)","600":"oklch(76.0% 0.083 67)","700":"oklch(84.3% 0.062 70)","800":"oklch(90.4% 0.039 72)","900":"oklch(95.6% 0.018 73)"},"vermilion":{"50":"oklch(17.3% 0.023 25)","100":"oklch(21.6% 0.035 26)","200":"oklch(27.5% 0.050 23)","300":"oklch(35.9% 0.066 25)","400":"oklch(47.0% 0.080 25)","500":"oklch(59.8% 0.086 26)","600":"oklch(72.8% 0.080 27)","700":"oklch(82.0% 0.060 27)","800":"oklch(89.3% 0.038 28)","900":"oklch(95.2% 0.018 26)"},"bubblegum":{"50":"oklch(17.2% 0.025 2)","100":"oklch(21.7% 0.037 3)","200":"oklch(27.5% 0.052 1)","300":"oklch(36.3% 0.067 1)","400":"oklch(47.4% 0.080 359)","500":"oklch(60.4% 0.087 358)","600":"oklch(74.3% 0.083 357)","700":"oklch(82.9% 0.062 356)","800":"oklch(89.7% 0.038 355)","900":"oklch(95.3% 0.017 355)"}}};
+    /* prism:oklch:end */
+
+    const state = {
+      themePreference: "light",
+      resolvedTheme: "light",
+      base: "alabaster",
+      style: "iris",
+      copyFormat: "hex"
+    };
+
+    const rootEl = document.documentElement;
+    const mediaDark = window.matchMedia("(prefers-color-scheme: dark)");
+    let toastTimer = null;
+
+    function cssVar(name) {
+      return getComputedStyle(rootEl).getPropertyValue(name).trim();
+    }
+
+    function getHex(slug, mode, step) {
+      return cssVar(`--${slug}-${mode}-${step}`).toUpperCase();
+    }
+
+    function hexToRgb(hex) {
+      const clean = hex.replace("#", "");
+      return [
+        parseInt(clean.slice(0, 2), 16),
+        parseInt(clean.slice(2, 4), 16),
+        parseInt(clean.slice(4, 6), 16)
+      ];
+    }
+
+    function luminance(hex) {
+      const [r, g, b] = hexToRgb(hex)
+        .map((v) => v / 255)
+        .map((c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+
+    function contrast(hexA, hexB) {
+      const a = luminance(hexA);
+      const b = luminance(hexB);
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    }
+
+    function inkFor(bgHex) {
+      return contrast(bgHex, "#141414") >= contrast(bgHex, "#FFFFFF") ? "#1B1915" : "#F4F2EC";
+    }
+
+    function bestContrastMeta(hex) {
+      const vsWhite = contrast(hex, "#FFFFFF");
+      const vsDark = contrast(hex, "#141414");
+      const best = vsDark >= vsWhite
+        ? { ratio: vsDark, target: "#141414" }
+        : { ratio: vsWhite, target: "#FFFFFF" };
+      const grade = best.ratio >= 7 ? "AAA" : best.ratio >= 4.5 ? "AA" : "AA Large";
+      return { ...best, grade };
+    }
+
+    function showToast(message) {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("is-visible"), 1900);
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`Copied ${text}`);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast(`Copied ${text}`);
+      }
+    }
+
+    function applyTheme() {
+      state.resolvedTheme =
+        state.themePreference === "auto"
+          ? (mediaDark.matches ? "dark" : "light")
+          : state.themePreference;
+      rootEl.setAttribute("data-theme", state.themePreference);
+      rootEl.setAttribute("data-base", state.base);
+      rootEl.setAttribute("data-style", state.style);
+      renderAll();
+    }
+
+    function setBase(base) {
+      state.base = base;
+      rootEl.setAttribute("data-base", base);
+      renderAll();
+    }
+
+    function setStyle(slug) {
+      state.style = slug;
+      rootEl.setAttribute("data-style", slug);
+      renderAll();
+    }
+
+    function renderRibbon() {
+      const container = document.getElementById("ribbon-stage");
+      const mode = state.resolvedTheme;
+      container.innerHTML = "";
+
+      for (const s of STYLES) {
+        const anchorStep = s.anchor[mode];
+        const hex = getHex(s.slug, mode, anchorStep);
+        const ink = inkFor(hex);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "style-card";
+        btn.style.backgroundColor = hex;
+        btn.style.color = ink;
+        btn.setAttribute("aria-pressed", String(s.slug === state.style));
+        btn.setAttribute("aria-label", `${s.name} ${hex}`);
+        btn.innerHTML = `
+          <span class="card-index">${s.idx}/12</span>
+          <span class="card-footer">
+            <span class="card-name">${s.name}</span>
+            <span class="card-hex">${hex}</span>
+          </span>
+        `;
+        btn.addEventListener("click", () => setStyle(s.slug));
+        container.appendChild(btn);
+      }
+    }
+
+    function renderActiveInspector() {
+      const mode = state.resolvedTheme;
+      const current = STYLES.find((s) => s.slug === state.style);
+      const anchorStep = current.anchor[mode];
+      const hex = getHex(current.slug, mode, anchorStep);
+      const rgb = hexToRgb(hex).join(" ");
+      const oklch = OKLCH_MAP[mode][current.slug][anchorStep];
+      const wcag = bestContrastMeta(hex);
+
+      document.getElementById("attr-label").textContent = `data-style="${current.slug}"`;
+      document.getElementById("active-name").textContent = current.name;
+      document.getElementById("active-anchor-var").textContent = `--${current.slug}-${anchorStep}`;
+      document.getElementById("spec-hex").textContent = hex;
+      document.getElementById("spec-rgb").textContent = rgb;
+      document.getElementById("spec-oklch").textContent = oklch;
+      document.getElementById("spec-wcag").textContent = `${wcag.ratio.toFixed(1)}:1 vs ${wcag.target} (${wcag.grade})`;
+
+      const rampEl = document.getElementById("active-ramp");
+      rampEl.innerHTML = "";
+      for (const step of STEPS) {
+        const stepHex = getHex(current.slug, mode, step);
+        const stepInk = inkFor(stepHex);
+        const isAnchor = step === anchorStep;
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "ramp-cell";
+        cell.style.backgroundColor = stepHex;
+        cell.style.color = stepInk;
+        cell.title = `Copy ${current.name} ${step} (${stepHex})`;
+        cell.innerHTML = `
+          <span class="ramp-step">${isAnchor ? '<span class="anchor-dot" aria-hidden="true"></span>' : ""}${step}</span>
+          <span class="ramp-hex">${stepHex}</span>
+        `;
+        cell.addEventListener("click", () => {
+          const val = formatValue(current.slug, mode, step, stepHex);
+          copyText(val);
+        });
+        rampEl.appendChild(cell);
+      }
+    }
+
+    function renderPlaygroundInspector() {
+      const mode = state.resolvedTheme;
+      const current = STYLES.find((s) => s.slug === state.style);
+      document.getElementById("stage-card-title").textContent = `${current.name} workspace surface`;
+      document.getElementById("glass-mode-label").textContent =
+        mode === "light" ? "Macaron Light" : "Morandi Dark";
+
+      const stageComputed = getComputedStyle(document.getElementById("ui-stage"));
+      const inspectVars = [
+        "--style-accent",
+        "--style-solid",
+        "--style-soft",
+        "--style-border",
+        "--style-text",
+        "--style-ink",
+        "--color-canvas",
+        "--color-ink"
+      ];
+
+      const listEl = document.getElementById("resolved-token-list");
+      listEl.innerHTML = "";
+      for (const varName of inspectVars) {
+        const val = stageComputed.getPropertyValue(varName).trim();
+        const li = document.createElement("li");
+        li.className = "token-row";
+        li.innerHTML = `
+          <span class="token-swatch" style="background: ${val};"></span>
+          <span class="token-name">${varName}</span>
+          <span class="token-val">${val}</span>
+        `;
+        listEl.appendChild(li);
+      }
+
+      const baseAttr = state.base === "alabaster" ? "" : ` data-base="${state.base}"`;
+      const snippet = `<section data-theme="${state.themePreference}"${baseAttr} data-style="${current.slug}">\n  <button style="background: var(--style-accent); color: var(--style-ink);">\n    ${current.name} action\n  </button>\n</section>`;
+      document.getElementById("css-snippet").textContent = snippet;
+    }
+
+    function formatValue(slug, mode, step, hex) {
+      if (state.copyFormat === "oklch") return OKLCH_MAP[mode][slug][step];
+      if (state.copyFormat === "var") return `var(--${slug}-${step})`;
+      return hex;
+    }
+
+    function renderMatrix() {
+      const mode = state.resolvedTheme;
+      const grid = document.getElementById("matrix-grid");
+      grid.innerHTML = "";
+
+      const head = document.createElement("div");
+      head.className = "matrix-header";
+      head.innerHTML = `<span>Style</span>${STEPS.map((st) => `<span>${st}</span>`).join("")}`;
+      grid.appendChild(head);
+
+      for (const s of STYLES) {
+        const row = document.createElement("div");
+        row.className = `matrix-row${s.slug === state.style ? " is-active" : ""}`;
+
+        const labelBtn = document.createElement("button");
+        labelBtn.type = "button";
+        labelBtn.className = "matrix-row-label";
+        labelBtn.innerHTML = `<span class="matrix-row-idx">${s.idx}</span><span>${s.name}</span>`;
+        labelBtn.addEventListener("click", () => setStyle(s.slug));
+        row.appendChild(labelBtn);
+
+        const anchorStep = s.anchor[mode];
+        for (const step of STEPS) {
+          const hex = getHex(s.slug, mode, step);
+          const ink = inkFor(hex);
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = "matrix-cell";
+          cell.style.backgroundColor = hex;
+          cell.style.color = ink;
+          cell.title = `${s.name} ${step}: ${hex} · ${OKLCH_MAP[mode][s.slug][step]}`;
+          cell.innerHTML = `${step === anchorStep ? '<span class="anchor-dot" aria-hidden="true"></span>' : ""}${hex.slice(1)}`;
+          cell.addEventListener("click", () => copyText(formatValue(s.slug, mode, step, hex)));
+          row.appendChild(cell);
+        }
+        grid.appendChild(row);
+      }
+    }
+
+    function renderPolarityTable() {
+      const tbody = document.getElementById("polarity-tbody");
+      tbody.innerHTML = "";
+
+      for (const s of STYLES) {
+        const lStep = s.anchor.light;
+        const dStep = s.anchor.dark;
+        const lHex = getHex(s.slug, "light", lStep);
+        const dHex = getHex(s.slug, "dark", dStep);
+        const lOklch = OKLCH_MAP.light[s.slug][lStep].replace("oklch(", "").replace(")", "");
+        const dOklch = OKLCH_MAP.dark[s.slug][dStep].replace("oklch(", "").replace(")", "");
+        const lWcag = bestContrastMeta(lHex);
+        const dWcag = bestContrastMeta(dHex);
+
+        const tr = document.createElement("tr");
+        if (s.slug === state.style) tr.classList.add("is-active");
+        tr.innerHTML = `
+          <td><strong>${s.name}</strong> <span class="mono" style="color: var(--color-muted);">${s.idx}</span></td>
+          <td><span class="polarity-chip"><span class="polarity-dot" style="background: ${lHex};"></span>${lHex} <span style="color: var(--color-muted);">(${lStep})</span></span></td>
+          <td class="mono">${lOklch}</td>
+          <td><span class="wcag-pill">${lWcag.ratio.toFixed(1)} ${lWcag.grade}</span></td>
+          <td><span class="polarity-chip"><span class="polarity-dot" style="background: ${dHex};"></span>${dHex} <span style="color: var(--color-muted);">(${dStep})</span></span></td>
+          <td class="mono">${dOklch}</td>
+          <td><span class="wcag-pill">${dWcag.ratio.toFixed(1)} ${dWcag.grade}</span></td>
+        `;
+        tr.addEventListener("click", () => setStyle(s.slug));
+        tbody.appendChild(tr);
+      }
+    }
+
+    function renderAll() {
+      renderRibbon();
+      renderActiveInspector();
+      renderPlaygroundInspector();
+      renderMatrix();
+      renderPolarityTable();
+    }
+
+    /* Event Wiring */
+    document.querySelectorAll('input[name="theme-mode"]').forEach((input) => {
+      input.addEventListener("change", (e) => {
+        state.themePreference = e.target.value;
+        applyTheme();
+      });
+    });
+
+    mediaDark.addEventListener("change", () => {
+      if (state.themePreference === "auto") applyTheme();
+    });
+
+    document.querySelectorAll('input[name="canvas-base"]').forEach((input) => {
+      input.addEventListener("change", (e) => {
+        setBase(e.target.value);
+      });
+    });
+
+    document.querySelectorAll('input[name="copy-format"]').forEach((input) => {
+      input.addEventListener("change", (e) => {
+        state.copyFormat = e.target.value;
+      });
+    });
+
+    document.getElementById("satin-toggle").addEventListener("change", (e) => {
+      document.getElementById("ribbon-stage").classList.toggle("has-satin", e.target.checked);
+    });
+
+    document.getElementById("copy-attr-btn").addEventListener("click", () => {
+      copyText(`data-style="${state.style}"`);
+    });
+
+    document.getElementById("copy-css-btn").addEventListener("click", () => {
+      copyText(document.getElementById("css-snippet").textContent);
+    });
+
+    document.getElementById("cycle-style-btn").addEventListener("click", () => {
+      const idx = STYLES.findIndex((s) => s.slug === state.style);
+      const next = STYLES[(idx + 1) % STYLES.length];
+      setStyle(next.slug);
+    });
+
+    applyTheme();
+  </script>
+</body>
+</html>
